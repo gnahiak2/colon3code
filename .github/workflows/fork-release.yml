@@ -449,14 +449,12 @@ jobs:
           path: release-assets
 
       - name: Generate AltStore source
-        shell: bash
+        env:
+          VERSION: ${{ needs.preflight.outputs.version }}
         run: |
-          set -euo pipefail
-          version="${{ needs.preflight.outputs.version }}"
-          node scripts/generate-altstore-source.ts \
-            --ipa "release-assets/colon3-code-${version}-ios-unsigned.ipa" \
-            --version "${version}" \
-            --output release-assets/altstore-source.json
+          python3 scripts/generate-altstore-source.py \
+            "release-assets/colon3-code-$VERSION-ios-unsigned.ipa" "$VERSION" \
+            release-assets/altstore-source.json
 
       - name: Write CLI archive checksums
         shell: bash
