@@ -172,7 +172,7 @@ function subscriptionUsageText(
   maxHiddenWindows: number,
 ): SubscriptionUsageText {
   return {
-    refresh: resolve(msg`open ${{ app: "T3" }} to refresh`),
+    refresh: resolve(msg`open ${{ app: ":3 Code" }} to refresh`),
     noSessionLimit: resolve(msg("no session limit reported")),
     noWeeklyLimit: resolve(msg("no weekly limit reported")),
     subscriptionRemaining: resolve(msg("Subscription remaining")),
@@ -182,10 +182,10 @@ function subscriptionUsageText(
     ),
     left: resolve(msg({ context: "follows a bold percentage, as in 40% left" })`left`),
     notApplicable: resolve(msg({ context: "no usage limit for the chosen period" })`N/A`),
-    openApp: resolve(msg`open ${{ app: "T3" }}`),
+    openApp: resolve(msg`open ${{ app: ":3 Code" }}`),
     noLimits: resolve(msg("No subscription limits available.")),
     asOf: resolve(msg`as of ${{ time: "{time}" }}`),
-    tapToConnect: resolve(msg`tap to connect in ${{ app: "T3" }}`),
+    tapToConnect: resolve(msg`tap to connect in ${{ app: ":3 Code" }}`),
     providerAccessibility: resolve(
       // oxlint-disable-next-line colon3code/no-untranslated-copy -- placeholders the widget fills in
       msg`${{ provider: "{provider}" }}. ${{ detail: "{detail}" }}.`,
@@ -201,8 +201,8 @@ function subscriptionUsageText(
           msg`${plural(
             { count: index + 1 },
             {
-              one: part`${{ count: index + 1 }} more in ${{ app: "T3" }}`,
-              other: part`${{ count: index + 1 }} more in ${{ app: "T3" }}`,
+              one: part`${{ count: index + 1 }} more in ${{ app: ":3 Code" }}`,
+              other: part`${{ count: index + 1 }} more in ${{ app: ":3 Code" }}`,
             },
           )}`,
         ),
@@ -268,7 +268,7 @@ function subscriptionUsageProps(
           name,
           colors,
           detail: !fresh
-            ? resolve(msg`open ${{ app: "T3" }} to refresh`)
+            ? resolve(msg`open ${{ app: ":3 Code" }} to refresh`)
             : pool.accounts.length > 1
               ? resolve(
                   msg`${plural(
@@ -349,7 +349,7 @@ export function subscriptionUsageTimeline(snapshot: SubscriptionUsageSnapshot, n
         provider.windows.length > 0 && provider.expiresAt <= date
           ? {
               ...provider,
-              detail: snapshot.text?.refresh ?? m(msg`open ${{ app: "T3" }} to refresh`),
+              detail: snapshot.text?.refresh ?? m(msg`open ${{ app: ":3 Code" }} to refresh`),
               windows: [],
               totalWindows: 0,
             }

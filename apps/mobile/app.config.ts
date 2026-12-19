@@ -115,8 +115,8 @@ const variant = VARIANT_CONFIG[APP_VARIANT];
 
 // The fork release workflow builds the Android APK for a `t3-code-release-<version>`
 // tag and passes that version here so the APK reports the same version as the
-// desktop installers. versionCode must grow for Android to accept a sideloaded
-// upgrade; derive it from the semver so it does without a release counter.
+// desktop installers. versionCode (and the iOS build number) must grow for the
+// OS to accept a sideloaded upgrade; derive it from the semver so it does without a release counter.
 const forkMobileVersion = repoEnv.COLON3CODE_MOBILE_VERSION?.trim() || undefined;
 const forkAndroidVersionCode = forkMobileVersion ? forkVersionCode(forkMobileVersion) : undefined;
 
@@ -275,6 +275,9 @@ const config: ExpoConfig = {
     supportsTablet: true,
     requireFullScreen: process.env.T3_SHOWCASE_CAPTURE_BUILD === "1",
     bundleIdentifier: iosBundleIdentifier,
+    ...(forkAndroidVersionCode !== undefined
+      ? { buildNumber: String(forkAndroidVersionCode) }
+      : {}),
     // Avoid Personal Team fallback: it cannot sign App Groups, Apple sign-in or push entitlements.
     appleTeamId: "ARK85ZXQ4Z",
     associatedDomains: [
@@ -348,6 +351,8 @@ const config: ExpoConfig = {
     favicon: variant.assets.appIcon,
   },
   plugins: [
+    // Mods run in reverse order, so listing this first makes it strip entitlements last, after every other plugin has added its own.
+    ...(isIosPersonalTeamBuild ? ["./plugins/withoutIosPersonalTeamCapabilities.cjs"] : []),
     "expo-asset",
     [
       "expo-font",
@@ -507,7 +512,6 @@ const config: ExpoConfig = {
     "./plugins/withAndroidTabletOrientation.cjs",
     "./plugins/withAndroidReleaseSigning.cjs",
     "./plugins/withAndroidFreshLaunchIntent.cjs",
-    ...(isIosPersonalTeamBuild ? ["./plugins/withoutIosPersonalTeamCapabilities.cjs"] : []),
   ],
   extra: {
     appVariant: APP_VARIANT,
