@@ -1,2 +1,0 @@
-- When delegating implementation to Claude subagents, prefers Haiku for the code-writing work (“only use haiku to write”). Confidence: 0.85
-- Expects entries backed by the same signed-in account to be merged into one, as Claude does, rather than shown separately because credentials or machines differ. Confidence: 0.95

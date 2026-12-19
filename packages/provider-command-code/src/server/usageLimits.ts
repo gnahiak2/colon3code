@@ -52,8 +52,12 @@ const CommandCodeSubscriptionResponse = Schema.Struct({
 });
 
 const CommandCodeWhoamiResponse = Schema.Struct({
-  user: Schema.optional(Schema.Struct({ id: Schema.optional(Schema.String) })),
-  org: Schema.optional(Schema.Struct({ id: Schema.optional(Schema.String) })),
+  user: Schema.optional(
+    Schema.NullOr(Schema.Struct({ id: Schema.optional(Schema.NullOr(Schema.String)) })),
+  ),
+  org: Schema.optional(
+    Schema.NullOr(Schema.Struct({ id: Schema.optional(Schema.NullOr(Schema.String)) })),
+  ),
 });
 
 /** Monthly credit allowance per plan id prefix, as the installed CLI's `/usage` view has it. */
@@ -207,7 +211,7 @@ export const readCommandCodeUsageLimits = Effect.fn("readCommandCodeUsageLimits"
       Effect.flatMap(HttpClientResponse.schemaBodyJson(CommandCodeWhoamiResponse)),
       Effect.orElseSucceed(() => undefined),
     );
-    const orgId = whoami?.org?.id;
+    const orgId = whoami?.org?.id ?? undefined;
     const [credits, subscription] = yield* Effect.all(
       [
         send("/alpha/billing/credits", { orgId }).pipe(

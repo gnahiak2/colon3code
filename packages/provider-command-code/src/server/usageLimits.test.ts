@@ -279,11 +279,15 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("Command Code usa
         expect(first.credentialFingerprint).not.toBe(yield* apiKeyFingerprint("key-a"));
         const otherUser = yield* read("key-a", { user: { id: "user_2" }, org: { id: "org_1" } });
         const otherOrg = yield* read("key-a", { user: { id: "user_1" }, org: { id: "org_2" } });
-        const personal = yield* read("key-a", { user: { id: "user_1" } });
+        const personal = yield* read("key-a", { user: { id: "user_1" }, org: null });
+        const personalOtherKey = yield* read("key-b", { user: { id: "user_1" }, org: null });
         const fingerprints = new Set(
           [first, otherUser, otherOrg, personal].map((limits) => limits.credentialFingerprint),
         );
         expect(fingerprints.size).toBe(4);
+        expect(personalOtherKey.credentialFingerprint).toBe(personal.credentialFingerprint);
+        const missingOrg = yield* read("key-a", { user: { id: "user_1" } });
+        expect(personal.credentialFingerprint).toBe(missingOrg.credentialFingerprint);
         const withoutUserId = yield* read("key-a", { org: { id: "org_1" } });
         expect(withoutUserId.credentialFingerprint).toBe(yield* apiKeyFingerprint("key-a"));
       }),
