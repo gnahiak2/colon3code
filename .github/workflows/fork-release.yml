@@ -5,9 +5,9 @@ name: Fork release
 # this fork has. This workflow builds six desktop installers (two macOS DMGs,
 # two Linux AppImages, two Windows NSIS), the CLI archives on GitHub-hosted
 # runners, unsigned because the fork has no Apple or Windows certificates, plus
-# a signed Android APK. It attaches them to a GitHub Release for the
-# `t3-code-release-<version>` tag. There is no iOS build: it needs a Mac runner
-# and Apple signing.
+# a signed Android APK and an unsigned iOS IPA (fork-ios.yml, sideloaded with a
+# free Apple ID because the fork has no Apple Developer account). It attaches
+# them to a GitHub Release for the `t3-code-release-<version>` tag.
 
 on:
   push:
@@ -375,6 +375,15 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  # Builds the unsigned IPA and launches the app on a simulator first; a crash on
+  # launch fails this job and so holds back the release.
+  ios:
+    name: iOS IPA
+    needs: [preflight]
+    uses: ./.github/workflows/fork-ios.yml
+    with:
+      version: ${{ needs.preflight.outputs.version }}
+
   release:
     name: Publish GitHub Release
     needs:
@@ -387,6 +396,7 @@ jobs:
         desktop_win_x64,
         desktop_win_arm64,
         android,
+        ios,
       ]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -429,6 +439,12 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: android-apk
+          path: release-assets
+
+      - name: Download iOS IPA
+        uses: actions/download-artifact@v8
+        with:
+          name: ios-unsigned-ipa
           path: release-assets
 
       - name: Write CLI archive checksums
@@ -495,6 +511,7 @@ jobs:
             release-assets/*.yml
             release-assets/*.tar.gz
             release-assets/*.apk
+            release-assets/*.ipa
             release-assets/SHA256SUMS
           fail_on_unmatched_files: true
           token: ${{ github.token }}

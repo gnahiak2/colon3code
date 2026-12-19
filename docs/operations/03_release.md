@@ -6,10 +6,11 @@ Unified release workflow: `.github/workflows/release.yml`. Beta is a product lab
 
 The fork ships through `.github/workflows/fork-release.yml`, which upstream's `release.yml` cannot run here.
 
-- **Merges to `main` release automatically.** `auto-release.yml` bumps the patch of the latest `t3-code-release-X.Y.Z` tag (or uses `apps/desktop/package.json`'s version when there is none), then calls `fork-release.yml`. That builds the desktop installers, CLI archives and a signed Android APK, and publishes a GitHub Release. Docs-only pushes are skipped.
+- **Merges to `main` release automatically.** `auto-release.yml` bumps the patch of the latest `t3-code-release-X.Y.Z` tag (or uses `apps/desktop/package.json`'s version when there is none), then calls `fork-release.yml`. That builds the desktop installers, CLI archives, a signed Android APK and an unsigned iOS IPA, and publishes a GitHub Release. Docs-only pushes are skipped.
 - **Skip a release** by putting `[skip release]` in the head commit message.
 - **Minor or major bumps** are manual: `git tag t3-code-release-0.2.0 && git push origin t3-code-release-0.2.0`. The next automatic release then bumps from that tag.
 - **Installers are unsigned** (no Apple or Windows certificates), so Gatekeeper and SmartScreen will warn on first launch.
+- **iOS** is built by `fork-ios.yml` on a GitHub-hosted Mac with `xcodebuild` (no EAS, no Apple account) in the app's personal-team mode, and attached as `colon3-code-<version>-ios-unsigned.ipa` for sideloading. A second job launches the app on a simulator, and a crash there stops the release. The build number is derived from the version like the Android `versionCode`. Pull requests that touch the mobile app run the same workflow.
 - **Android signing** uses the `ANDROID_*` repository secrets. The keystore must stay the same across releases, or installed copies cannot upgrade.
 
 ## Channels and triggers
@@ -48,7 +49,7 @@ Labeling a same-repo PR `relay:preview` deploys stage `pr-<number>` (cleaned up 
 
 ## Mobile releases
 
-- **iOS TestFlight / App Store:** Merges to `main` publish compatible OTAs and build TestFlight prereleases (`testflight` profile at `3.0.0`). To cut an App Store build, dispatch **Mobile EAS Production** (`mode=build`, `profile=production`, `platform=ios`, explicit version). Before shipping `3.0.0` to the App Store, advance `build.testflight.env.COLON3CODE_MOBILE_VERSION` in `apps/mobile/eas.json` to the next unreleased major.
+- **iOS TestFlight / App Store (upstream only; the fork has no Apple account and ships the sideload IPA above):** Merges to `main` publish compatible OTAs and build TestFlight prereleases (`testflight` profile at `3.0.0`). To cut an App Store build, dispatch **Mobile EAS Production** (`mode=build`, `profile=production`, `platform=ios`, explicit version). Before shipping `3.0.0` to the App Store, advance `build.testflight.env.COLON3CODE_MOBILE_VERSION` in `apps/mobile/eas.json` to the next unreleased major.
 - **Android APK mirror:** `.github/workflows/mobile-android-apk.yml` polls Google Play Alpha hourly and mirrors new Play-signed universal APKs to `android-beta-<build-number>` prereleases (`GOOGLE_PLAY_SERVICE_ACCOUNT_JSON`). Nightlies attach the latest internal-testing APK when available.
 
 ## Windows payload topology and update validation
