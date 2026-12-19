@@ -177,8 +177,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          runtime="$(xcrun simctl list runtimes available -j | jq -r '[.runtimes[] | select(.platform == "iOS")] | sort_by(.version | split(".") | map(tonumber)) | last | .identifier')"
-          devicetype="$(xcrun simctl list devicetypes -j | jq -r '[.devicetypes[] | select(.productFamily == "iPhone")][0].identifier')"
+          # Some runtimes only support certain phones, so take the phone from the runtime's own list.
+          read -r runtime devicetype < <(xcrun simctl list runtimes available -j | jq -r '
+            [.runtimes[] | select(.platform == "iOS")
+              | {version, identifier, phones: [.supportedDeviceTypes[]? | select(.productFamily == "iPhone") | .identifier]}
+              | select(.phones | length > 0)]
+            | sort_by([(.version | split(".") | map(tonumber)), (.phones | length)])
+            | last | "\(.identifier) \(.phones[0])"')
           echo "runtime=$runtime devicetype=$devicetype"
           udid="$(xcrun simctl create fork-ios "$devicetype" "$runtime")"
           echo "SIM_UDID=$udid" >> "$GITHUB_ENV"
