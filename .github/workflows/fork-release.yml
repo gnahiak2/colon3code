@@ -5,9 +5,10 @@ name: Fork release
 # this fork has. This workflow builds six desktop installers (two macOS DMGs,
 # two Linux AppImages, two Windows NSIS), the CLI archives on GitHub-hosted
 # runners, unsigned because the fork has no Apple or Windows certificates, plus
-# a signed Android APK and an unsigned iOS IPA (fork-ios.yml, sideloaded with a
-# free Apple ID because the fork has no Apple Developer account). It attaches
-# them to a GitHub Release for the `t3-code-release-<version>` tag.
+# a signed Android APK, an unsigned iOS IPA (fork-ios.yml, sideloaded with a
+# free Apple ID because the fork has no Apple Developer account) and the
+# AltStore/SideStore source feed for the IPA. It attaches them to a GitHub
+# Release for the `t3-code-release-<version>` tag.
 
 on:
   push:
@@ -447,6 +448,14 @@ jobs:
           name: ios-unsigned-ipa
           path: release-assets
 
+      - name: Generate AltStore source
+        env:
+          VERSION: ${{ needs.preflight.outputs.version }}
+        run: |
+          python3 scripts/generate-altstore-source.py \
+            "release-assets/colon3-code-$VERSION-ios-unsigned.ipa" "$VERSION" \
+            release-assets/altstore-source.json
+
       - name: Write CLI archive checksums
         shell: bash
         run: |
@@ -512,6 +521,7 @@ jobs:
             release-assets/*.tar.gz
             release-assets/*.apk
             release-assets/*.ipa
+            release-assets/altstore-source.json
             release-assets/SHA256SUMS
           fail_on_unmatched_files: true
           token: ${{ github.token }}

@@ -11,6 +11,7 @@ The fork ships through `.github/workflows/fork-release.yml`, which upstream's `r
 - **Minor or major bumps** are manual: `git tag t3-code-release-0.2.0 && git push origin t3-code-release-0.2.0`. The next automatic release then bumps from that tag.
 - **Installers are unsigned** (no Apple or Windows certificates), so Gatekeeper and SmartScreen will warn on first launch.
 - **iOS** is built by `fork-ios.yml` on a GitHub-hosted Mac with `xcodebuild` (no EAS, no Apple account) in the app's personal-team mode, and attached as `colon3-code-<version>-ios-unsigned.ipa` for sideloading. A second job launches the app on a simulator, and a crash there stops the release. The build number is derived from the version like the Android `versionCode`. Pull requests that touch the mobile app run the same workflow.
+- **AltStore source feed:** the release job generates `altstore-source.json` from the unsigned IPA and attaches it to the release, so AltStore and SideStore users can add `https://github.com/gnahiak2/colon3code/releases/latest/download/altstore-source.json`. Updates are not silent; users install new versions from the source.
 - **Android signing** uses the `ANDROID_*` repository secrets. The keystore must stay the same across releases, or installed copies cannot upgrade.
 
 ## Channels and triggers
