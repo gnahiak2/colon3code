@@ -174,6 +174,7 @@ export function ThreadHandoffDivider(props: {
   const config = useAtomValue(serverEnvironment.configValueAtom(props.environmentId));
   const { endpoints } = props;
   const endpointProps = {
+    prominent: props.failed !== true,
     providers: (config?.providers ?? []).map((provider) => {
       const rawConfig = config?.settings.providerInstances[provider.instanceId]?.config;
       const instanceConfig =
@@ -196,6 +197,7 @@ export function ThreadHandoffDivider(props: {
       icon="arrow.left.arrow.right"
       iconColor={props.iconColor}
       failed={props.failed}
+      prominent={props.failed !== true}
     >
       <View className="flex-row flex-wrap items-center justify-center gap-1.5">
         {endpoints.from.map((endpoint, index) => (
@@ -223,6 +225,7 @@ export function ThreadHandoffDivider(props: {
 function HandoffEndpoint(props: {
   instanceId: ProviderInstanceId;
   model?: string | undefined;
+  prominent: boolean;
   providers: ReadonlyArray<HandoffProvider>;
   surfaceColor: string;
 }) {
@@ -266,7 +269,14 @@ function HandoffEndpoint(props: {
           size={12}
         />
       )}
-      <Text numberOfLines={1} className="shrink text-xs text-foreground-muted">
+      <Text
+        numberOfLines={1}
+        className={
+          props.prominent
+            ? "shrink text-xs text-foreground"
+            : "shrink text-xs text-foreground-muted"
+        }
+      >
         {label}
       </Text>
     </Pressable>

@@ -87,10 +87,11 @@ export function ThreadContextDivider(props: {
   readonly icon?: string;
   readonly failed?: boolean;
   readonly active?: boolean;
+  readonly prominent?: boolean;
   readonly children?: ReactNode;
 }) {
   const theme = useTheme();
-  const color = props.failed ? theme.danger : theme.muted;
+  const color = props.failed ? theme.danger : props.prominent ? theme.foreground : theme.muted;
   return (
     <View
       layout={{
@@ -241,6 +242,7 @@ export function ThreadHandoffDivider(props: {
   const theme = useTheme();
   const config = useAtomValue(serverEnvironment.configValueAtom(props.environmentId));
   const { endpoints } = props;
+  const prominent = props.failed !== true;
   const providers: ReadonlyArray<HandoffProvider> = (config?.providers ?? []).map((provider) => {
     const rawConfig = config?.settings.providerInstances[provider.instanceId]?.config;
     const instanceConfig =
@@ -260,6 +262,7 @@ export function ThreadHandoffDivider(props: {
       label={props.label}
       icon="arrow.left.arrow.right"
       failed={props.failed === true}
+      prominent={prominent}
     >
       <View
         layout={{
@@ -275,7 +278,7 @@ export function ThreadHandoffDivider(props: {
             key={`${endpoint.instanceId}:${endpoint.model ?? ""}`}
             layout={{ flexDirection: "row", alignItems: "center" }}
           >
-            <HandoffEndpoint {...endpoint} providers={providers} />
+            <HandoffEndpoint {...endpoint} providers={providers} prominent={prominent} />
             {index < endpoints.from.length - 1 ? (
               <Text fontSize={12} color={theme.muted}>
                 ,
@@ -290,7 +293,7 @@ export function ThreadHandoffDivider(props: {
             color={props.failed ? theme.danger : theme.iconSubtle}
           />
         ) : null}
-        <HandoffEndpoint {...endpoints.to} providers={providers} />
+        <HandoffEndpoint {...endpoints.to} providers={providers} prominent={prominent} />
       </View>
     </ThreadContextDivider>
   );
@@ -299,6 +302,7 @@ export function ThreadHandoffDivider(props: {
 function HandoffEndpoint(props: {
   readonly instanceId: ProviderInstanceId;
   readonly model?: string | undefined;
+  readonly prominent: boolean;
   readonly providers: ReadonlyArray<HandoffProvider>;
 }) {
   const theme = useTheme();
@@ -341,7 +345,7 @@ function HandoffEndpoint(props: {
       )}
       <Text
         fontSize={12}
-        color={theme.muted}
+        color={props.prominent ? theme.foreground : theme.muted}
         numberOfLines={1}
         iosRenderer="label"
         layout={{ flexShrink: 1 }}
