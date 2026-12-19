@@ -10,6 +10,8 @@ name: Fork iOS
 # fork-release.yml calls this for every release.
 
 on:
+  push:
+    branches: [feat/ios-app] # TEMP
   workflow_call:
     inputs:
       version:
