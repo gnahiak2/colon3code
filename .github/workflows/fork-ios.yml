@@ -10,8 +10,6 @@ name: Fork iOS
 # fork-release.yml calls this for every release.
 
 on:
-  push:
-    branches: [feat/ios-app] # TEMP
   workflow_call:
     inputs:
       version:
@@ -158,6 +156,8 @@ jobs:
         with:
           version: ${{ inputs.version }}
 
+      # Ad-hoc signed: without a signature the simulator denies keychain access and
+      # the app never gets past its loading screen.
       - name: Build the Release simulator app
         shell: bash
         run: |
@@ -168,7 +168,7 @@ jobs:
             -configuration Release \
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath "$RUNNER_TEMP/derived" \
-            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM="" \
             ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
             build | tee "$RUNNER_TEMP/xcodebuild.log" | tail -n 40
           test -d "$RUNNER_TEMP/derived/Build/Products/Release-iphonesimulator/3Code.app"
@@ -223,6 +223,10 @@ jobs:
             exit 1
           fi
           echo "The app (pid $app_pid) is still running."
+          if grep -q "Keychain access failed" "$proof/app.log"; then
+            echo "::error::the app cannot use the keychain, so it cannot load saved servers"
+            exit 1
+          fi
           [[ "$(stat -f %z "$proof/launch.png")" -gt 20000 ]] || { echo "::error::the screenshot looks blank"; exit 1; }
 
       - name: Upload proof
