@@ -52,6 +52,7 @@ const CommandCodeSubscriptionResponse = Schema.Struct({
 });
 
 const CommandCodeWhoamiResponse = Schema.Struct({
+  user: Schema.optional(Schema.Struct({ id: Schema.optional(Schema.String) })),
   org: Schema.optional(Schema.Struct({ id: Schema.optional(Schema.String) })),
 });
 
@@ -201,12 +202,12 @@ export const readCommandCodeUsageLimits = Effect.fn("readCommandCodeUsageLimits"
         )
         .pipe(Effect.flatMap(HttpClientResponse.filterStatusOk));
     };
-    // Mirrors the CLI: whoami only supplies the org id, so a failed lookup just omits it.
-    const orgId = yield* send("/alpha/whoami", { limits: "1" }).pipe(
+    // A failed whoami just omits the org scope and falls back to keying usage by the API key.
+    const whoami = yield* send("/alpha/whoami", { limits: "1" }).pipe(
       Effect.flatMap(HttpClientResponse.schemaBodyJson(CommandCodeWhoamiResponse)),
-      Effect.map((whoami) => whoami.org?.id),
       Effect.orElseSucceed(() => undefined),
     );
+    const orgId = whoami?.org?.id;
     const [credits, subscription] = yield* Effect.all(
       [
         send("/alpha/billing/credits", { orgId }).pipe(
@@ -220,8 +221,13 @@ export const readCommandCodeUsageLimits = Effect.fn("readCommandCodeUsageLimits"
       { concurrency: "unbounded" },
     );
     const digest = yield* Digest.Digest;
+    const userId = whoami?.user?.id;
+    // The org stays in the identity so an org-scoped quota never merges with the user's personal one.
+    const fingerprintSource = userId
+      ? `command-code-account\0${userId}\0${orgId ?? ""}`
+      : `command-code\0${apiKey}`;
     const credentialFingerprint = yield* digest
-      .digest(Digest.sha256, new TextEncoder().encode(`command-code\0${apiKey}`))
+      .digest(Digest.sha256, new TextEncoder().encode(fingerprintSource))
       .pipe(Effect.map(Hex.encode), Effect.orDie);
     return {
       ...commandCodeUsageToLimits(

@@ -1,10 +1,12 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { describe, expect, it } from "@effect/vitest";
+import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
+import * as Hex from "effect/encoding/Hex";
 import type * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
@@ -184,9 +186,20 @@ const readWith = (
     ),
   );
 
-const healthyApi = (request: HttpClientRequest.HttpClientRequest) => {
+const healthyWhoami = { user: { id: "user_1" }, org: { id: "org_1" } };
+const apiKeyFingerprint = Effect.fn("apiKeyFingerprint")(function* (apiKey: string) {
+  const digest = yield* Digest.Digest;
+  return yield* digest
+    .digest(Digest.sha256, new TextEncoder().encode(`command-code\0${apiKey}`))
+    .pipe(Effect.map(Hex.encode), Effect.orDie);
+});
+
+const healthyApi = (
+  request: HttpClientRequest.HttpClientRequest,
+  whoami: unknown = healthyWhoami,
+) => {
   const { pathname } = new URL(request.url);
-  if (pathname === "/alpha/whoami") return Response.json({ org: { id: "org_1" } });
+  if (pathname === "/alpha/whoami") return Response.json(whoami);
   if (pathname === "/alpha/billing/credits") return Response.json(creditsBody);
   if (pathname === "/alpha/billing/subscriptions") return Response.json(activePro);
   return Response.json({ error: "not found" }, { status: 404 });
@@ -250,7 +263,30 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("Command Code usa
         "https://api.commandcode.ai/alpha/billing/credits",
       ]);
       expect(limits.windows.map((window) => window.id)).toEqual(["five_hour", "weekly"]);
+      expect(limits.credentialFingerprint).toBe(yield* apiKeyFingerprint("env-key"));
     }),
+  );
+
+  it.effect(
+    "keys usage by the whoami account so API keys for one account share a fingerprint",
+    () =>
+      Effect.gen(function* () {
+        const read = (apiKey: string, whoami?: unknown) =>
+          readWith({ COMMAND_CODE_API_KEY: apiKey }, (request) => healthyApi(request, whoami));
+        const first = yield* read("key-a");
+        const second = yield* read("key-b");
+        expect(second.credentialFingerprint).toBe(first.credentialFingerprint);
+        expect(first.credentialFingerprint).not.toBe(yield* apiKeyFingerprint("key-a"));
+        const otherUser = yield* read("key-a", { user: { id: "user_2" }, org: { id: "org_1" } });
+        const otherOrg = yield* read("key-a", { user: { id: "user_1" }, org: { id: "org_2" } });
+        const personal = yield* read("key-a", { user: { id: "user_1" } });
+        const fingerprints = new Set(
+          [first, otherUser, otherOrg, personal].map((limits) => limits.credentialFingerprint),
+        );
+        expect(fingerprints.size).toBe(4);
+        const withoutUserId = yield* read("key-a", { org: { id: "org_1" } });
+        expect(withoutUserId.credentialFingerprint).toBe(yield* apiKeyFingerprint("key-a"));
+      }),
   );
 
   it.effect("reads auth.json unless COMMAND_CODE_API_KEY is set", () =>

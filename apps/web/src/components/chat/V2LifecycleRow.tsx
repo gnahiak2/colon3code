@@ -840,6 +840,7 @@ export function HandoffRow(props: {
       label={props.pending ? gt`context handoff pending` : gt`context handoff`}
       icon={ArrowRightLeftIcon}
       centerDetail
+      prominent
       tone={props.failed ? "danger" : "neutral"}
       detail={
         <span className="inline-flex min-w-0 flex-wrap items-center gap-x-1.5">
