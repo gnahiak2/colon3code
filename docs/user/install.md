@@ -80,6 +80,19 @@ Install from the [App Store](https://apps.apple.com/us/app/colon3-code-remote-cl
 - Store builds work with both Stable and Nightly servers. Optional Android beta APKs are under [Android beta releases](https://github.com/SouthbagHQ/colon3code/releases?q=android-beta-).
 - If the mobile app crashes on launch, open **Settings → Diagnostics** on the next launch to copy recent startup crash reports.
 
+### iOS app from this fork
+
+This fork is not in the App Store. Each [release](https://github.com/gnahiak2/colon3code/releases) has an unsigned `colon3-code-<version>-ios-unsigned.ipa`. Apple only runs apps that are signed, so you sign it yourself with a free Apple ID:
+
+1. Download the `.ipa` from the latest release.
+2. Install it with [AltStore](https://altstore.io), [SideStore](https://sidestore.io) or [Sideloadly](https://sideloadly.io). They sign the app with your Apple ID and put it on your iPhone or iPad.
+3. Open **Settings → General → VPN & Device Management** and trust your Apple ID if iOS asks.
+4. Open :3 Code and pair it with a server (see [Remote access](./remote-access.md)). Scan the QR code, or open a `colon3code://pair?…` link.
+
+A free Apple ID signs the app for 7 days. After that it stops opening until you sign it again. AltStore and SideStore can renew it for you while your phone can reach your computer. To update, install the newer `.ipa` over the old one.
+
+A free Apple ID cannot sign some features, so this build has no home screen widgets, no share extension, no push notifications and no Sign in with Apple. Links to `app.t3.codes` do not open the app. T3 Connect is not set up in this fork, so connect to your server directly.
+
 ## Providers
 
 Open **Settings → Providers** (web or desktop), select the environment, and enable the providers you use. Installation and sign-in always happen on the **environment's machine**.

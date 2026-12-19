@@ -1,0 +1,233 @@
+name: Fork iOS
+
+# The fork's iOS build. No Apple Developer account or EAS is involved: apps/mobile
+# builds in its personal-team mode (no widgets, share extension, push or Sign in
+# with Apple) with xcodebuild on a GitHub-hosted Mac. Two parallel jobs:
+#   ipa:       a Release device build, unsigned, packaged as an .ipa that people
+#              sideload with AltStore, SideStore or Sideloadly and a free Apple ID.
+#   simulator: a Release simulator build that is installed, launched and watched
+#              for a while. A crash fails the job; the screenshot is the proof.
+# fork-release.yml calls this for every release.
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to build. Empty uses apps/desktop/package.json.
+        required: false
+        type: string
+  pull_request:
+    paths:
+      - "apps/mobile/**"
+      - "packages/client-runtime/**"
+      - "packages/contracts/**"
+      - "packages/shared/**"
+      - "pnpm-lock.yaml"
+      - "patches/**"
+      - ".github/workflows/fork-ios.yml"
+      - ".github/actions/fork-ios-project/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-ios-${{ github.ref }}-${{ inputs.version }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  APP_VARIANT: production
+  COLON3CODE_IOS_PERSONAL_TEAM: "1"
+  COLON3CODE_IOS_PERSONAL_TEAM_BUNDLE_ID: cc.southbag.colon3code
+  COLON3CODE_MOBILE_UPDATES_ENABLED: "0"
+  EXPO_NO_GIT_STATUS: "1"
+  NODE_OPTIONS: --max-old-space-size=8192
+
+jobs:
+  ipa:
+    name: Unsigned IPA
+    if: github.repository == 'gnahiak2/colon3code'
+    runs-on: xcode-27
+    timeout-minutes: 75
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            /*
+            !/.repos/
+          sparse-checkout-cone-mode: false
+
+      - name: Prepare the iOS project
+        uses: ./.github/actions/fork-ios-project
+        with:
+          version: ${{ inputs.version }}
+
+      - name: Build the Release device app
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -workspace apps/mobile/ios/3Code.xcworkspace \
+            -scheme 3Code \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/derived" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            build | tee "$RUNNER_TEMP/xcodebuild.log" | tail -n 40
+          test -d "$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/3Code.app"
+
+      - name: Package the IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ipa/Payload" release-assets
+          ditto "$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/3Code.app" "$RUNNER_TEMP/ipa/Payload/3Code.app"
+          ipa="$PWD/release-assets/colon3-code-$COLON3CODE_MOBILE_VERSION-ios-unsigned.ipa"
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$ipa" Payload)
+          ls -la release-assets
+
+      - name: Verify the IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          ipa="release-assets/colon3-code-$COLON3CODE_MOBILE_VERSION-ios-unsigned.ipa"
+          dir="$RUNNER_TEMP/verify"
+          rm -rf "$dir" && mkdir -p "$dir"
+          unzip -q "$ipa" -d "$dir"
+          app="$dir/Payload/3Code.app"
+          plist="$app/Info.plist"
+          read_key() { plutil -extract "$1" raw -o - "$plist"; }
+          fail=0
+          expect() {
+            actual="$(read_key "$1")"
+            if [[ "$actual" != "$2" ]]; then
+              echo "::error::$1 is '$actual', expected '$2'"
+              fail=1
+            else
+              echo "ok  $1 = $actual"
+            fi
+          }
+          expect CFBundleIdentifier "$COLON3CODE_IOS_PERSONAL_TEAM_BUNDLE_ID"
+          expect CFBundleDisplayName ":3 Code"
+          expect CFBundleShortVersionString "$COLON3CODE_MOBILE_VERSION"
+          expect CFBundleVersion "$COLON3CODE_IOS_BUILD_NUMBER"
+          echo "MinimumOSVersion = $(read_key MinimumOSVersion)"
+          [[ -s "$app/main.jsbundle" ]] || { echo "::error::main.jsbundle is missing"; fail=1; }
+          archs="$(lipo -archs "$app/3Code")"
+          [[ " $archs " == *" arm64 "* ]] || { echo "::error::binary archs are '$archs', expected arm64"; fail=1; }
+          [[ ! -e "$app/embedded.mobileprovision" ]] || { echo "::error::the app unexpectedly has a provisioning profile"; fail=1; }
+          [[ ! -d "$app/PlugIns" ]] || { echo "::error::the app unexpectedly embeds extensions"; fail=1; }
+          if ! plutil -p "$plist" | grep -q '"colon3code"'; then
+            echo "::error::the colon3code:// URL scheme is missing"
+            fail=1
+          fi
+          exit "$fail"
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-unsigned-ipa
+          path: release-assets/*.ipa
+          if-no-files-found: error
+          retention-days: 7
+
+  simulator:
+    name: Simulator launch check
+    if: github.repository == 'gnahiak2/colon3code'
+    runs-on: xcode-27
+    timeout-minutes: 75
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            /*
+            !/.repos/
+          sparse-checkout-cone-mode: false
+
+      - name: Prepare the iOS project
+        uses: ./.github/actions/fork-ios-project
+        with:
+          version: ${{ inputs.version }}
+
+      - name: Build the Release simulator app
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -workspace apps/mobile/ios/3Code.xcworkspace \
+            -scheme 3Code \
+            -configuration Release \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/derived" \
+            CODE_SIGNING_ALLOWED=NO \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            build | tee "$RUNNER_TEMP/xcodebuild.log" | tail -n 40
+          test -d "$RUNNER_TEMP/derived/Build/Products/Release-iphonesimulator/3Code.app"
+
+      - name: Boot a simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          runtime="$(xcrun simctl list runtimes available -j | jq -r '[.runtimes[] | select(.platform == "iOS")] | sort_by(.version | split(".") | map(tonumber)) | last | .identifier')"
+          devicetype="$(xcrun simctl list devicetypes -j | jq -r '[.devicetypes[] | select(.productFamily == "iPhone")][0].identifier')"
+          echo "runtime=$runtime devicetype=$devicetype"
+          udid="$(xcrun simctl create fork-ios "$devicetype" "$runtime")"
+          echo "SIM_UDID=$udid" >> "$GITHUB_ENV"
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+
+      - name: Install, launch and watch the app
+        shell: bash
+        run: |
+          set -euo pipefail
+          proof="$PWD/proof"
+          mkdir -p "$proof"
+          bundle_id="$COLON3CODE_IOS_PERSONAL_TEAM_BUNDLE_ID"
+          xcrun simctl install "$SIM_UDID" "$RUNNER_TEMP/derived/Build/Products/Release-iphonesimulator/3Code.app"
+
+          # Own the log stream's PID so it can be stopped without matching by name.
+          xcrun simctl spawn "$SIM_UDID" log stream --level debug --style compact \
+            --predicate 'process == "3Code"' > "$proof/app.log" 2>&1 &
+          log_pid=$!
+          trap 'kill "$log_pid" 2>/dev/null || true' EXIT
+
+          launch="$(xcrun simctl launch "$SIM_UDID" "$bundle_id")"
+          echo "$launch"
+          app_pid="${launch##*: }"
+          [[ "$app_pid" =~ ^[0-9]+$ ]] || { echo "::error::launch did not report a PID"; exit 1; }
+
+          alive() { ps -p "$app_pid" > /dev/null; }
+          # Release builds start their JS bundle within a few seconds; 45s of staying up covers it.
+          for second in $(seq 1 45); do
+            if ! alive; then
+              echo "::error::the app exited $second seconds after launch"
+              break
+            fi
+            sleep 1
+          done
+
+          xcrun simctl io "$SIM_UDID" screenshot "$proof/launch.png"
+          cp ~/Library/Logs/DiagnosticReports/3Code* "$proof/" 2>/dev/null || true
+          if ! alive; then
+            ls "$proof"
+            tail -n 60 "$proof/app.log" || true
+            exit 1
+          fi
+          echo "The app (pid $app_pid) is still running."
+          [[ "$(stat -f %z "$proof/launch.png")" -gt 20000 ]] || { echo "::error::the screenshot looks blank"; exit 1; }
+
+      - name: Upload proof
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-simulator-proof
+          path: proof/*
+          if-no-files-found: warn
+          retention-days: 7

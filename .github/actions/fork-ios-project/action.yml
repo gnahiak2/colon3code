@@ -1,0 +1,66 @@
+name: Prepare fork iOS project
+description: Install mobile dependencies, generate the iOS project with expo prebuild and run pod install, for the fork's unsigned personal-team build. Call it after checkout; it sets COLON3CODE_MOBILE_VERSION and COLON3CODE_IOS_BUILD_NUMBER for the later steps.
+inputs:
+  version:
+    description: Release version. Empty uses apps/desktop/package.json.
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Setup Vite+
+      uses: voidzero-dev/setup-vp@v1
+      with:
+        node-version-file: package.json
+        cache: true
+        run-install: |
+          args:
+            - --filter=@t3tools/mobile...
+
+    - name: Expose pnpm
+      shell: bash
+      run: |
+        pnpm_version="$(node --print "require('./package.json').packageManager.split('@').pop()")"
+        vp_pnpm_bin="$HOME/.vite-plus/package_manager/pnpm/$pnpm_version/pnpm/bin"
+        echo "$vp_pnpm_bin" >> "$GITHUB_PATH"
+        "$vp_pnpm_bin/pnpm" --version
+
+    - name: Resolve version
+      shell: bash
+      env:
+        VERSION_INPUT: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+        version="${VERSION_INPUT:-$(node --print "require('./apps/desktop/package.json').version")}"
+        if [[ ! "$version" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)(-[0-9A-Za-z.]+)?$ ]]; then
+          echo "Version '$version' must be semver (X.Y.Z with an optional -prerelease)." >&2
+          exit 1
+        fi
+        # Same formula as forkVersionCode in apps/mobile/app.config.ts, so the build number grows with every release.
+        build=$((BASH_REMATCH[1] * 1000000 + BASH_REMATCH[2] * 1000 + BASH_REMATCH[3]))
+        echo "COLON3CODE_MOBILE_VERSION=$version" >> "$GITHUB_ENV"
+        echo "COLON3CODE_IOS_BUILD_NUMBER=$build" >> "$GITHUB_ENV"
+        echo "Building $version (build $build)"
+
+    - name: Select Xcode 27.1
+      shell: bash
+      run: |
+        sudo xcode-select -s /Applications/Xcode_27.1.app/Contents/Developer
+        xcodebuild -version
+
+    - name: Generate the iOS project
+      shell: bash
+      working-directory: apps/mobile
+      run: pnpm exec expo prebuild --clean --platform ios --no-install
+
+    - name: Cache CocoaPods downloads
+      uses: actions/cache@v5
+      with:
+        path: ~/Library/Caches/CocoaPods
+        key: cocoapods-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: cocoapods-${{ runner.os }}-${{ runner.arch }}-
+
+    - name: Install pods
+      shell: bash
+      working-directory: apps/mobile/ios
+      run: pod install
