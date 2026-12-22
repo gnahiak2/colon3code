@@ -11,6 +11,7 @@ export function ThreadContextDivider(props: {
   iconColor: ColorValue;
   active?: boolean;
   failed?: boolean;
+  prominent?: boolean;
   children?: ReactNode;
 }) {
   return (
@@ -37,7 +38,9 @@ export function ThreadContextDivider(props: {
               className={
                 props.failed
                   ? "shrink font-t3-medium text-xs text-danger-foreground"
-                  : "shrink font-t3-medium text-xs text-foreground-muted"
+                  : props.prominent
+                    ? "shrink font-t3-medium text-xs text-foreground"
+                    : "shrink font-t3-medium text-xs text-foreground-muted"
               }
             >
               {props.label}
