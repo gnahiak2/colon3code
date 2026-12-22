@@ -1,0 +1,160 @@
+name: AltStore iOS
+
+# Builds the fork's unsigned iOS IPA in personal-team mode (no widgets, share
+# extension, push or Sign in with Apple) and publishes it as `colon3code.ipa`
+# on an `ios-v<version>-<run_number>` GitHub release. The AltStore/SideStore
+# source feed is `source.json` on the orphan `altstore` branch:
+# https://raw.githubusercontent.com/gnahiak2/colon3code/altstore/source.json
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to build. Empty uses the latest t3-code-release-* tag.
+        required: false
+        type: string
+  push:
+    tags:
+      - "ios-v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: altstore-ios
+  cancel-in-progress: false
+
+env:
+  APP_VARIANT: production
+  COLON3CODE_IOS_PERSONAL_TEAM: "1"
+  COLON3CODE_IOS_PERSONAL_TEAM_BUNDLE_ID: com.gnahiak2.colon3code
+  COLON3CODE_MOBILE_UPDATES_ENABLED: "0"
+  EXPO_NO_GIT_STATUS: "1"
+  NODE_OPTIONS: --max-old-space-size=8192
+
+jobs:
+  release:
+    name: Build and publish AltStore release
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          sparse-checkout: |
+            /*
+            !/.repos/
+          sparse-checkout-cone-mode: false
+
+      - name: Resolve version and tag
+        id: meta
+        shell: bash
+        env:
+          VERSION_INPUT: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "push" && "$GITHUB_REF_NAME" == ios-v* ]]; then
+            tag="$GITHUB_REF_NAME"
+            version="$(sed -E 's/^ios-v([0-9]+\.[0-9]+\.[0-9]+).*/\1/' <<< "$tag")"
+          else
+            version="$VERSION_INPUT"
+            if [[ -z "$version" ]]; then
+              latest="$(git tag --list 't3-code-release-*' --sort=-v:refname | head -1)"
+              version="${latest#t3-code-release-}"
+            fi
+            if [[ -z "$version" ]]; then
+              version="$(node --print "require('./apps/desktop/package.json').version")"
+            fi
+            tag="ios-v$version-${{ github.run_number }}"
+          fi
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
+            echo "Version '$version' must be semver (X.Y.Z with an optional -prerelease)." >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "Building $version ($tag)"
+
+      - name: Prepare the iOS project
+        uses: ./.github/actions/fork-ios-project
+        with:
+          version: ${{ steps.meta.outputs.version }}
+
+      - name: Build the Release device app
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -workspace apps/mobile/ios/3Code.xcworkspace \
+            -scheme 3Code \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/derived" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            build | tee "$RUNNER_TEMP/xcodebuild.log" | tail -n 40
+          test -d "$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/3Code.app"
+
+      - name: Package colon3code.ipa
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/ipa"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          ditto "$RUNNER_TEMP/derived/Build/Products/Release-iphoneos/3Code.app" \
+            "$RUNNER_TEMP/ipa/Payload/3Code.app"
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$GITHUB_WORKSPACE/colon3code.ipa" Payload)
+          ls -lh colon3code.ipa
+
+      - name: Publish GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" colon3code.ipa --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            args=(
+              --repo "$GITHUB_REPOSITORY"
+              --title ":3 Code $VERSION (iOS)"
+              --notes "Unsigned iOS build for AltStore, SideStore or Sideloadly. Sign it with a free Apple ID."
+            )
+            if [[ "$GITHUB_EVENT_NAME" != "push" ]]; then
+              args+=(--target "$GITHUB_SHA")
+            fi
+            gh release create "$TAG" colon3code.ipa "${args[@]}"
+          fi
+
+      - name: Checkout AltStore feed branch
+        uses: actions/checkout@v6
+        with:
+          ref: altstore
+          path: altstore-feed
+          sparse-checkout: source.json
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+
+      - name: Update the AltStore source
+        shell: bash
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          python3 scripts/update-altstore-source.py \
+            colon3code.ipa "$TAG" altstore-feed/source.json altstore-feed/source.json
+          cd altstore-feed
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source.json
+          if git diff --cached --quiet; then
+            echo "The AltStore source is unchanged."
+          else
+            git commit -m "chore: publish iOS $VERSION ($TAG)"
+            git push origin HEAD:altstore
+          fi
