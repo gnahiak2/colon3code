@@ -45,7 +45,7 @@ export function SharedThreadsSettings({
               {title}
             </Link>
           }
-          description={guestName === null ? gt`Guest link active` : gt`${{ guestName }} is a guest`}
+          description={guestName === null ? gt`guest link active` : gt`${{ guestName }} is a guest`}
           control={
             <StopSharingButton
               threadRef={scopeThreadRef(environmentId, threadId)}

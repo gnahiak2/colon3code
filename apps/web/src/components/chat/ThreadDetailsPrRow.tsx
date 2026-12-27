@@ -199,7 +199,7 @@ export function ThreadDetailsPrRow({
       : resolveThreadPanelPullRequestAction(detail);
   const mergeBlockedReason =
     rowAction === "merge" && detail?.unresolvedThreadsBlockMerge
-      ? gt`Resolve all threads before merging`
+      ? gt`resolve all threads before merging`
       : null;
   if (confirmingMerge && (rowAction !== "merge" || mergeBlockedReason !== null)) {
     setConfirmingMerge(false);

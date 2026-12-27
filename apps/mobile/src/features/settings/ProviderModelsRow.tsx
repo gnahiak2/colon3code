@@ -29,7 +29,7 @@ export function ProviderModelsRow(props: {
   return (
     <SettingsSection>
       <ListRow
-        label={gt`Models`}
+        label={gt`models`}
         detail={m(shownModelsLabel(lists))}
         onPress={() =>
           pushSettingsPage(navigation, "SettingsProviderModels", {

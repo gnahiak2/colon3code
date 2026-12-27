@@ -178,7 +178,7 @@ function DraftGroupNote(props: {
         type="monochrome"
       />
       <Text className="min-w-0 shrink text-sm text-foreground-muted" numberOfLines={1}>
-        {gt`In group ${{ name }}`}
+        {gt`in group ${{ name }}`}
       </Text>
     </View>
   );

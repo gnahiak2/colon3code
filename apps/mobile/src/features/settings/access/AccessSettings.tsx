@@ -102,7 +102,7 @@ export function AccessSettingsSection(props: {
     props.environments.some(({ environmentId }) => environmentId === environment.environmentId),
   );
   return (
-    <SettingsSection separated title={gt`Settings`}>
+    <SettingsSection separated title={gt`settings`}>
       {ACCESS_SETTINGS.map(({ id, label, description }) => {
         const account = id === "tunnel" || id === "activity" || id === "webhooks";
         const presence = accessSettingPresence(id, settings);
@@ -113,7 +113,7 @@ export function AccessSettingsSection(props: {
               key={id}
               icon={ICONS[id]}
               label={messages(label)}
-              detail={gt`Sign in`}
+              detail={gt`sign in`}
               onPress={openAccount}
             />
           ) : null;
@@ -123,7 +123,7 @@ export function AccessSettingsSection(props: {
             key={id}
             id={id}
             label={messages(label)}
-            description={presence === "checking" ? gt`Checking…` : messages(description)}
+            description={presence === "checking" ? gt`checking…` : messages(description)}
             settings={settings}
           />
         );
@@ -132,13 +132,13 @@ export function AccessSettingsSection(props: {
         <ListRow
           key={environmentId}
           icon="exclamationmark.triangle"
-          label={gt`Tunnel not working`}
+          label={gt`tunnel not working`}
           description={label}
           oneLine
           onPress={() =>
-            Dialog.alert(gt`Tunnel not working`, message, [
-              { text: gt`Close`, style: "cancel" },
-              { text: gt`More info`, onPress: () => void Linking.openURL(helpUrl) },
+            Dialog.alert(gt`tunnel not working`, message, [
+              { text: gt`close`, style: "cancel" },
+              { text: gt`more info`, onPress: () => void Linking.openURL(helpUrl) },
             ])
           }
         />
@@ -148,18 +148,18 @@ export function AccessSettingsSection(props: {
           <ListRow
             key={environmentId}
             icon="exclamationmark.triangle"
-            label={gt`Couldn't check T3 Connect`}
-            description={linkFailure.retrying ? gt`Checking…` : label}
+            label={gt`couldn't check T3 Connect`}
+            description={linkFailure.retrying ? gt`checking…` : label}
             oneLine
             disabled={linkFailure.retrying}
             onPress={() =>
               Dialog.alert(
-                gt`Couldn't check T3 Connect`,
+                gt`couldn't check T3 Connect`,
                 errorDisplayMessage(linkFailure.error, messages) ??
                   gt`The environment request failed.`,
                 [
-                  { text: gt`Close`, style: "cancel" },
-                  { text: gt`Try again`, onPress: () => refreshLink(environmentId) },
+                  { text: gt`close`, style: "cancel" },
+                  { text: gt`try again`, onPress: () => refreshLink(environmentId) },
                 ],
               )
             }
@@ -190,9 +190,9 @@ function AccessSwitch(props: {
     const failure = environmentWriteFailure(outcome, messages);
     if (failure === null) return;
     Dialog.alert(failure.title, failure.message, [
-      { text: messages(msg("Close")), style: "cancel" },
+      { text: messages(msg("close")), style: "cancel" },
       {
-        text: messages(msg("Try again")),
+        text: messages(msg("try again")),
         onPress: () =>
           void save(
             outcome.failed.map(({ environment }) => environment),

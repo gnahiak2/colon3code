@@ -24,7 +24,7 @@ export function useFileDownload(environmentId: EnvironmentId | null) {
         title:
           count > 1
             ? gt`${plural({ count }, { one: part`Downloading ${{ count }} file…`, other: part`Downloading ${{ count }} files…` })}`
-            : m(msg("Downloading file…")),
+            : m(msg("downloading file…")),
       });
     };
     // A file on this computer is usually done before a toast could be read.
@@ -55,8 +55,8 @@ export function useFileDownload(environmentId: EnvironmentId | null) {
           type: "error",
           title:
             count > 1
-              ? gt`Could not download ${{ name: failed.slice(0, 3).join(", ") + (failed.length > 3 ? "…" : "") }}`
-              : gt`Could not download file`,
+              ? gt`couldn't download ${{ name: failed.slice(0, 3).join(", ") + (failed.length > 3 ? "…" : "") }}`
+              : gt`aw, couldn't download file 3:`,
           description: thrownErrorMessage(cause, m) ?? gt`Please try again.`,
         }),
       );

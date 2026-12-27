@@ -64,7 +64,7 @@ export function UpdateAllProviders({
     <SettingsSection footer={footer ?? undefined}>
       <ListActionRow
         icon="arrow.up.circle"
-        label={updating === null ? gt`Update all` : gt`Updating…`}
+        label={updating === null ? gt`update all` : gt`updating…`}
         problem={failure?.title}
         loading={updating !== null}
         onPress={press}

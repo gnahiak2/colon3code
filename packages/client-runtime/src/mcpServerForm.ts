@@ -124,7 +124,7 @@ export const transportHasStoredSecrets = (transport: McpServerTransport): boolea
   ) ||
   (transport.type === "http" && transport.oauth?.clientSecret?.valueRedacted === true);
 
-export const STARTUP_LABEL = msg("Start with every session");
+export const STARTUP_LABEL = msg("start with every session");
 export const STARTUP_HINT = msg(
   "Agents otherwise start it when they first use one of its tools. Turn this on for a server that watches files or opens a port.",
 );

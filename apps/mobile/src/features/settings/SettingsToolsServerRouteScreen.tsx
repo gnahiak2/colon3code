@@ -237,11 +237,11 @@ function ServerSections(props: {
     onConfirm: () => void,
   ) =>
     void Dialog.confirm({
-      title: gt`Remove ${{ server: row.name }}?`,
+      title: gt`remove ${{ server: row.name }}?`,
       message: toolRemovalCopy(cells, kept, !single)
         .map((line) => m(line))
         .join("\n"),
-      confirmText: gt`Remove`,
+      confirmText: gt`remove`,
       destructive: true,
       onConfirm,
     });
@@ -290,8 +290,8 @@ function ServerSections(props: {
                   definitions.length > 1
                     ? [...new Set(cells.map((cell) => cell.environment.label))].join(", ")
                     : transport?.type === "stdio"
-                      ? gt`Command`
-                      : gt({ context: "an MCP server's URL" })`Address`
+                      ? gt`command`
+                      : gt({ context: "an MCP server's URL" })`address`
                 }
                 note={{ tone: "muted", text: summary }}
                 chevron={edit !== null}
@@ -300,13 +300,13 @@ function ServerSections(props: {
             );
           })}
           {row.project === undefined ? null : (
-            <MatrixListRow title={gt`Project`} value={row.project.label} />
+            <MatrixListRow title={gt`project`} value={row.project.label} />
           )}
         </SettingsSection>
       ) : null}
       <SettingsSection
         separated
-        {...(single ? {} : { title: gt`Environments` })}
+        {...(single ? {} : { title: gt`environments` })}
         {...(environmentsFooter.length > 0 ? { footer: environmentsFooter.join("\n") } : {})}
       >
         {shownEnvironments.flatMap((environment) => {
@@ -320,7 +320,7 @@ function ServerSections(props: {
               tintColorClassName="accent-icon-muted"
             />
           );
-          const title = single ? gt`Status` : environment.label;
+          const title = single ? gt`status` : environment.label;
           return cells.length === 0
             ? [
                 <MatrixListRow
@@ -352,14 +352,14 @@ function ServerSections(props: {
         {addTargets === null ? null : (
           <MatrixListRow
             tone="action"
-            title={gt`Add to all ${{ count: online.length }} connected`}
+            title={gt`add to all ${{ count: online.length }} connected`}
             disabled={addTargets.some((target) => busy.has(target.environmentId))}
             onPress={() => add(addTargets)}
           />
         )}
       </SettingsSection>
       {row.overrides.length > 0 ? (
-        <SettingsSection separated title={gt`Projects`}>
+        <SettingsSection separated title={gt`projects`}>
           {row.overrides.map((override) => (
             <MatrixListRow
               key={`${override.environment.environmentId}:${override.projectId}`}
@@ -367,7 +367,7 @@ function ServerSections(props: {
               note={single ? null : { tone: "muted", text: override.environment.label }}
               value={
                 override.kind === "own"
-                  ? gt`Its own server`
+                  ? gt`its own server`
                   : m(matrixStateLabel({ kind: override.kind }))
               }
               chevron={override.kind === "own"}
@@ -381,7 +381,7 @@ function ServerSections(props: {
       {agents.length > 0 ? (
         <SettingsSection
           separated
-          title={gt`Found in your agents`}
+          title={gt`found in your agents`}
           footer={toolAgentsCopy(row, projectSelected)
             .map((line) => m(line))
             .join("\n")}
@@ -405,7 +405,7 @@ function ServerSections(props: {
         <SettingsSection>
           <MatrixListRow
             tone="danger"
-            title={gt`Remove server`}
+            title={gt`remove server`}
             disabled={removal.cells.some((cell) => busy.has(cell.environment.environmentId))}
             onPress={() => {
               const targets = [...new Set(removal.cells.map((cell) => cell.environment))];
@@ -475,7 +475,7 @@ function CellRow(props: {
     primary === null
       ? undefined
       : primary === "recheck" && cell.environment.gateway.pending
-        ? gt`Checking…`
+        ? gt`checking…`
         : label(primary);
   const primaryDisabled = busy || (primary === "recheck" && cell.environment.gateway.pending);
 
@@ -516,7 +516,7 @@ function CellRow(props: {
             <Menu actions={actions} onPressAction={onPressAction}>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={gt`Actions for ${{ title }}`}
+                accessibilityLabel={gt`actions for ${{ title }}`}
                 className="size-11 items-center justify-center active:opacity-60"
               >
                 <SymbolView

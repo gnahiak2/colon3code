@@ -105,16 +105,16 @@ export function ProviderVersionSection({
     } else if (failure === null) {
       update(does.targetVersion);
     } else {
-      showReason(gt`Update failed`, failure, () => update(does.targetVersion));
+      showReason(gt`update failed`, failure, () => update(does.targetVersion));
     }
   };
   return (
     <SettingsSection footer={row.footer ?? undefined}>
       <ListActionRow
         icon={PROVIDER_VERSION_ICONS[does.kind]}
-        label={does.kind === "copy" && copied === does.command ? gt`Copied` : row.label}
+        label={does.kind === "copy" && copied === does.command ? gt`copied` : row.label}
         loading={row.isUpdating}
-        problem={failure === null || does.kind !== "update" ? undefined : gt`Update failed`}
+        problem={failure === null || does.kind !== "update" ? undefined : gt`update failed`}
         onPress={press}
       />
     </SettingsSection>
@@ -186,7 +186,7 @@ export function ProviderProgramSection({
     void Dialog.confirm({
       title: gt`Remove the downloaded ${{ provider: name }} runtime from ${{ environment: environment.label }}?`,
       message: gt`Your sign-in and thread history are kept.`,
-      confirmText: gt`Remove`,
+      confirmText: gt`remove`,
       destructive: true,
       onConfirm: () => void run(() => remove(target!)),
     });
@@ -200,7 +200,7 @@ export function ProviderProgramSection({
   if (!hasRows) return null;
   return (
     <SettingsSection
-      title={gt`Runtime`}
+      title={gt`runtime`}
       separated
       footer={[...(program?.notes ?? []), footer].filter(Boolean).join("\n") || undefined}
     >
@@ -208,21 +208,21 @@ export function ProviderProgramSection({
         <ListRowLayout key="status" label={program.name} description={program.status} />
       )}
       {problem === null ? null : (
-        <ProblemRow key="problem" title={gt`Something went wrong`} reason={problem} />
+        <ProblemRow key="problem" title={gt`something went wrong`} reason={problem} />
       )}
       {program?.running ? (
         <Progress
           key="progress"
           className="px-4 py-3"
           percent={program.running.percent ?? undefined}
-          label={gt`Installing ${{ provider: program.name }}`}
+          label={gt`installing ${{ provider: program.name }}`}
         />
       ) : null}
       {operationId ? (
         <ListActionRow
           key="cancel"
           icon="xmark.circle"
-          label={gt`Cancel installation`}
+          label={gt`cancel installation`}
           disabled={pending}
           onPress={() =>
             void run(() => cancel({ environmentId, input: { ...target!.input, operationId } }))
@@ -243,7 +243,7 @@ export function ProviderProgramSection({
           key="remove"
           icon="trash"
           tone="danger"
-          label={gt`Remove downloaded runtime`}
+          label={gt`remove downloaded runtime`}
           disabled={disabled}
           onPress={() => confirmRemoval(program.name)}
         />

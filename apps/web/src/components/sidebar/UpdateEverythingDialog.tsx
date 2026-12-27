@@ -285,7 +285,7 @@ function UpdateEverythingDialogContent({
               </Collapsible>
             ) : null}
             {releaseNotes !== null ? (
-              <section aria-label={gt`Update release notes`} className="border-t pt-3">
+              <section aria-label={gt`update release notes`} className="border-t pt-3">
                 {releaseNotes}
               </section>
             ) : null}

@@ -451,7 +451,7 @@ function sortAgentMcpServers(
 /** The filter's value for servers from every agent. */
 export const ALL_AGENTS = "all";
 
-/** What "Found in your agents" lists for the chosen agent. `servers` is null until they're read. */
+/** What "found in your agents" lists for the chosen agent. `servers` is null until they're read. */
 export function agentMcpServerList(
   servers: ReadonlyArray<AgentMcpServer> | null,
   settings: Pick<
@@ -526,9 +526,9 @@ export function formatAgentSourcesDetail(sources: ReadonlyArray<AgentMcpServerSo
 }
 
 export const MCP_SERVER_GROUP_LABELS: Readonly<Record<McpServerGroup, string | Msg>> = {
-  "signed-in": msg({ context: "MCP server group heading" })`Signed in`,
-  "needs-sign-in": msg({ context: "MCP server group heading" })`Needs sign-in`,
-  other: msg({ context: "MCP server group heading" })`Other servers`,
+  "signed-in": msg({ context: "MCP server group heading" })`signed in`,
+  "needs-sign-in": msg({ context: "MCP server group heading" })`needs sign-in`,
+  other: msg({ context: "MCP server group heading" })`other servers`,
 };
 
 export const GATEWAY_OFF_MESSAGES: Readonly<
@@ -550,17 +550,17 @@ export function mcpServerNoteCopy(
   switch (note.kind) {
     case "signed-in-turned-off":
       return {
-        label: msg({ context: "MCP server status" })`Turned off`,
+        label: msg({ context: "MCP server status" })`turned off`,
         detail: msg("Turned off in settings. :3 Code still holds its sign-in."),
       };
     case "signed-in-local":
       return {
-        label: msg({ context: "MCP server runs locally as a command" })`Local`,
+        label: msg({ context: "MCP server runs locally as a command" })`local`,
         detail: msg("Runs on this machine. :3 Code still holds its sign-in."),
       };
     case "signed-in-insecure":
       return {
-        label: msg({ context: "MCP server uses unencrypted HTTP" })`Plain HTTP`,
+        label: msg({ context: "MCP server uses unencrypted HTTP" })`plain HTTP`,
         detail: msg(
           "Plain HTTP to another machine; :3 Code won't send it a sign-in. :3 Code still holds its sign-in.",
         ),
@@ -568,43 +568,43 @@ export function mcpServerNoteCopy(
     case "unreachable":
       if (note.unreachableReason === "untrusted-certificate") {
         return {
-          label: msg({ context: "MCP server status" })`Untrusted certificate`,
+          label: msg({ context: "MCP server status" })`untrusted certificate`,
           detail: msg(
             ":3 Code couldn't verify the MCP server's TLS certificate when checking for sign-in. If you use a private CA, set NODE_EXTRA_CA_CERTS to its PEM file and restart the :3 Code server.",
           ),
         };
       }
       return {
-        label: msg({ context: "MCP server did not answer" })`Unreachable`,
+        label: msg({ context: "MCP server did not answer" })`unreachable`,
         detail: msg("Couldn't reach it to check for a sign-in."),
       };
     case "headers":
       return {
-        label: msg({ context: "MCP server authenticates via custom HTTP headers" })`Uses headers`,
+        label: msg({ context: "MCP server authenticates via custom HTTP headers" })`uses headers`,
         detail: project
           ? msg("Uses the headers set here. Every agent in this project gets it.")
           : msg("Uses the headers set here. Every agent gets it."),
       };
     case "no-sign-in":
       return {
-        label: msg({ context: "MCP server needs no OAuth sign-in" })`No sign-in`,
+        label: msg({ context: "MCP server needs no OAuth sign-in" })`no sign-in`,
         detail: project
           ? msg("Needs no sign-in. Every agent in this project gets it.")
           : msg("Needs no sign-in. Every agent gets it."),
       };
     case "local":
       return {
-        label: msg({ context: "MCP server runs locally as a command" })`Local`,
+        label: msg({ context: "MCP server runs locally as a command" })`local`,
         detail: msg("Runs on this machine."),
       };
     case "insecure":
       return {
-        label: msg({ context: "MCP server uses unencrypted HTTP" })`Plain HTTP`,
+        label: msg({ context: "MCP server uses unencrypted HTTP" })`plain HTTP`,
         detail: msg("Plain HTTP to another machine; :3 Code won't send it a sign-in."),
       };
     case "turned-off":
       return {
-        label: msg({ context: "MCP server status" })`Turned off`,
+        label: msg({ context: "MCP server status" })`turned off`,
         detail: msg("Turned off in settings."),
       };
   }

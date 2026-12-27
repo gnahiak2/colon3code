@@ -151,11 +151,11 @@ function WrappedWebViewStage({
     } else if (payload.type === "share-png" && payload.dataUrl) {
       void writePng(payload.dataUrl, filename)
         .then((uri) => Sharing.shareAsync(uri, { mimeType: "image/png" }))
-        .catch(() => Alert.alert(gt`Could not share file`));
+        .catch(() => Alert.alert(gt`could not share file`));
     } else if (payload.type === "save-png" && payload.dataUrl) {
       void writePng(payload.dataUrl, filename)
         .then((uri) => saveToMediaLibrary(uri, "image/png", filename))
-        .catch(() => Alert.alert(gt`Could not save image`));
+        .catch(() => Alert.alert(gt`could not save image`));
     }
   };
 
@@ -307,7 +307,7 @@ export function WrappedRouteScreen() {
       >
         <UsageAccessCard prompts={live.accessPrompts} />
         <View className="mt-6">
-          <Button label={gt`Back`} fullWidth onPress={handleClose} />
+          <Button label={gt`back`} fullWidth onPress={handleClose} />
         </View>
       </ScrollView>
     );
@@ -365,7 +365,7 @@ export function WrappedRouteScreen() {
               <Pressable
                 key={machine.environmentId}
                 accessibilityRole="button"
-                accessibilityLabel={gt`Connect ${{ machine: machine.label }}`}
+                accessibilityLabel={gt`connect ${{ machine: machine.label }}`}
                 accessibilityState={{ busy: connecting, disabled: connecting }}
                 disabled={connecting}
                 hitSlop={{ left: 24, right: 24 }}
@@ -380,7 +380,7 @@ export function WrappedRouteScreen() {
                   {machine.label}
                 </Text>
                 <Text style={{ color: START.accent, fontSize: 14, fontWeight: "600" }}>
-                  {connecting ? <T>Connecting…</T> : <T>Connect</T>}
+                  {connecting ? <T>connecting…</T> : <T>connect</T>}
                 </Text>
               </Pressable>
             );
@@ -392,7 +392,7 @@ export function WrappedRouteScreen() {
             onPress={() => navigation.navigate("SettingsEnvironments")}
           >
             <Text style={{ color: START.accent, fontSize: 14, fontWeight: "600" }}>
-              <T>Connect devices</T>
+              <T>connect devices</T>
             </Text>
           </Pressable>
         </View>
@@ -408,26 +408,26 @@ export function WrappedRouteScreen() {
         }}
       >
         <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-          <SlideButton label={gt`Back`} onPress={handleClose} />
+          <SlideButton label={gt`back`} onPress={handleClose} />
 
-          {unread.length > 0 ? <SlideButton label={gt`Reconnect`} onPress={reconnect} /> : null}
+          {unread.length > 0 ? <SlideButton label={gt`reconnect`} onPress={reconnect} /> : null}
 
           {live.isLoading && !isBusy && !isTooFew && live.report !== null ? (
-            <SlideButton label={gt`Start anyway`} onPress={() => setPlaying(live.report)} />
+            <SlideButton label={gt`start anyway`} onPress={() => setPlaying(live.report)} />
           ) : null}
         </View>
 
         <View style={{ marginLeft: "auto" }}>
           {isTooFew ? null : machines.length === 0 && connectable.machines.length > 0 ? (
             <SlideButton
-              label={gt`Connect all`}
+              label={gt`connect all`}
               primary
               disabled={connectable.connectingIds.size > 0}
               onPress={() => connectable.machines.forEach(connectable.connect)}
             />
           ) : (
             <SlideButton
-              label={isBusy || live.isLoading ? gt`Reading your year…` : gt`Start`}
+              label={isBusy || live.isLoading ? gt`reading your year…` : gt`start`}
               primary
               disabled={isBusy || live.isLoading || live.report === null}
               onPress={() => setPlaying(live.report)}

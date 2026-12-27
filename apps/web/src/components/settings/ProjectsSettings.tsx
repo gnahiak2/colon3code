@@ -117,7 +117,7 @@ function ProjectList() {
               <Button
                 size="icon-xs"
                 variant="ghost-destructive"
-                aria-label={gt`Remove ${{ name: scopedGroup.displayName }}`}
+                aria-label={gt`remove ${{ name: scopedGroup.displayName }}`}
                 onClick={() =>
                   void removeProjectMembers(members, scopedGroup, group.memberProjects)
                 }
@@ -125,8 +125,8 @@ function ProjectList() {
             }
             label={
               members.length < group.memberProjects.length
-                ? gt`Remove checkout`
-                : gt`Remove project`
+                ? gt`remove checkout`
+                : gt`remove project`
             }
           >
             <Trash2Icon />

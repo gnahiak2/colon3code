@@ -61,9 +61,9 @@ export function SettingsUsageSourceRouteScreen({
   const remove = () => {
     const last = editable.length === row?.cells.length;
     void Dialog.confirm({
-      title: gt`Remove ${{ label: page.name }}?`,
+      title: gt`remove ${{ label: page.name }}?`,
       message: gt`The saved connection and its credentials are removed from ${{ environments: editable.map(({ environment }) => environment.label).join(", ") }}.`,
-      confirmText: gt`Remove`,
+      confirmText: gt`remove`,
       destructive: true,
       onConfirm: () => {
         setRemoving(true);
@@ -77,7 +77,7 @@ export function SettingsUsageSourceRouteScreen({
     });
   };
   return (
-    <SettingsScreen title={page.name || gt`Usage source`}>
+    <SettingsScreen title={page.name || gt`usage source`}>
       <ScreenScrollView
         contentInsetAdjustmentBehavior="automatic"
         className="flex-1"
@@ -94,7 +94,7 @@ export function SettingsUsageSourceRouteScreen({
           <>
             <SettingsSection separated>
               <ScopedSettingSwitch
-                label={gt`Enabled`}
+                label={gt`enabled`}
                 targets={usageSourceSwitchTargets(row)}
                 write={(environment, on) =>
                   setUsageSourceEnabled(row, environment, on, updateUsageSources)
@@ -109,7 +109,7 @@ export function SettingsUsageSourceRouteScreen({
                 }
               />
             </SettingsSection>
-            <SettingsSection separated title={gt`Environments`}>
+            <SettingsSection separated title={gt`environments`}>
               {sortMatrixEnvironments(row, environments).map((environment) => {
                 const cell = cellOn(environment);
                 const lock = cell === undefined ? null : usageSourceLock(environment, cell.id);
@@ -151,7 +151,7 @@ export function SettingsUsageSourceRouteScreen({
                 <ListActionRow
                   icon="trash"
                   tone="danger"
-                  label={gt`Remove usage source`}
+                  label={gt`remove usage source`}
                   loading={removing}
                   onPress={remove}
                 />

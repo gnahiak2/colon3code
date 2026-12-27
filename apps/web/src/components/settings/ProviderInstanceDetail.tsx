@@ -128,8 +128,8 @@ function ManualCommand({
         stackedThreadToast({
           type: "error",
           title: installs
-            ? gt`Could not copy ${{ provider: name }} install command`
-            : gt`Could not copy ${{ provider: name }} update command`,
+            ? gt`couldn't copy ${{ provider: name }} install command 3:`
+            : gt`couldn't copy ${{ provider: name }} update command 3:`,
           description: thrownErrorMessage(error, m) ?? error.message,
         }),
       );
@@ -147,12 +147,12 @@ function ManualCommand({
             size="icon-xs"
             variant="ghost-muted"
             onClick={() => copyToClipboard(command)}
-            aria-label={installs ? gt`Copy install command` : gt`Copy update command`}
+            aria-label={installs ? gt`copy install command` : gt`copy update command`}
           >
             <CopyIcon />
           </Button>
         }
-        label={gt`Copy command`}
+        label={gt`copy command`}
       />
     </div>
   );
@@ -364,9 +364,9 @@ export function ProviderInstanceDetail({
                 <span aria-hidden> · </span>
                 <RedactedSensitiveText
                   value={email}
-                  ariaLabel={gt`Toggle account email visibility`}
-                  revealTooltip={gt`Click to reveal email`}
-                  hideTooltip={gt`Click to hide email`}
+                  ariaLabel={gt`toggle account email visibility`}
+                  revealTooltip={gt`click to reveal email`}
+                  hideTooltip={gt`click to hide email`}
                   className="inline-block max-w-full truncate align-bottom"
                 />
               </>
@@ -390,12 +390,12 @@ export function ProviderInstanceDetail({
                         <Button
                           size="icon-sm"
                           variant="ghost-muted"
-                          aria-label={gt`More actions for ${{ name }}`}
+                          aria-label={gt`more actions for ${{ name }}`}
                         />
                       }
                     />
                   }
-                  label={gt`More actions`}
+                  label={gt`more actions`}
                 >
                   <MoreVertical />
                 </SharedTooltipTrigger>
@@ -418,9 +418,9 @@ export function ProviderInstanceDetail({
                       onClick={onRemove.run}
                     >
                       {onRemove.kind === "remove" ? (
-                        <T>Remove provider</T>
+                        <T>remove provider</T>
                       ) : (
-                        <T>Reset to defaults</T>
+                        <T>reset to defaults</T>
                       )}
                     </MenuItem>
                   ) : null}
@@ -461,7 +461,7 @@ export function ProviderInstanceDetail({
                   disabled={readOnly}
                   onClick={() => void onUpdate(withProviderEnabled(instance, true))}
                 >
-                  {gt({ context: "verb, enables a provider" })`Turn on`}
+                  {gt({ context: "verb, enables a provider" })`turn on`}
                 </Button>
               </ManagedControl>
             </AlertAction>
@@ -472,7 +472,7 @@ export function ProviderInstanceDetail({
           <Alert variant="warning">
             <LogInIcon />
             <AlertTitle>
-              <T>Sign in to continue</T>
+              <T>sign in to continue</T>
             </AlertTitle>
             <AlertDescription>
               <p>
@@ -496,7 +496,7 @@ export function ProviderInstanceDetail({
                 variant="outline"
               >
                 <ExternalLinkIcon />
-                <T>Continue authentication</T>
+                <T>continue authentication</T>
               </Button>
             </AlertAction>
           </Alert>
@@ -527,7 +527,7 @@ export function ProviderInstanceDetail({
                     document.getElementById(`provider-instance-${instanceId}-binaryPath`)?.focus()
                   }
                 >
-                  <T>Edit command</T>
+                  <T>edit command</T>
                 </Button>
               </AlertAction>
             ) : null}
@@ -590,7 +590,7 @@ export function ProviderInstanceDetail({
       </div>
 
       <SettingsSection
-        title={gt`Account`}
+        title={gt`account`}
         hideTitle
         className="has-[>[data-slot=settings-group]:empty]:hidden"
       >
@@ -614,7 +614,7 @@ export function ProviderInstanceDetail({
           <SettingsRow
             title={
               <>
-                <T>Show in Usage</T>
+                <T>show in usage</T>
                 <SaveMark status={usageSave.status} />
               </>
             }
@@ -628,14 +628,14 @@ export function ProviderInstanceDetail({
                     onUpdate({ ...instance, usageAccess: checked ? "allowed" : "denied" }),
                   )
                 }
-                aria-label={gt`Show ${{ provider: name }} in Usage`}
+                aria-label={gt`show ${{ provider: name }} in usage`}
               />
             }
           />
         ) : null}
       </SettingsSection>
 
-      <SettingsSection title={gt`Launch settings`} {...inertWhenReadOnly}>
+      <SettingsSection title={gt`launch settings`} {...inertWhenReadOnly}>
         {managedRuntime ??
           (driverOption ? (
             <ProviderSettingsForm
@@ -651,7 +651,7 @@ export function ProviderInstanceDetail({
             />
           ) : (
             <SettingsRow
-              title={gt`Not supported`}
+              title={gt`not supported`}
               description={
                 (instance.driver === "grok" ? provider?.unavailableReason : undefined) ?? (
                   <T>
@@ -695,11 +695,11 @@ export function ProviderInstanceDetail({
         </div>
       </SettingsSection>
 
-      <SettingsSection title={gt`Appearance`}>
+      <SettingsSection title={gt`appearance`}>
         <SettingsRow
           title={
             <>
-              <T>Display name</T>
+              <T>display name</T>
               <SaveMark status={nameSave.status} />
             </>
           }
@@ -722,14 +722,14 @@ export function ProviderInstanceDetail({
               />
               <DraftInput
                 id={`provider-instance-${instanceId}-display-name`}
-                aria-label={gt`Display name`}
+                aria-label={gt`display name`}
                 size="sm"
                 className="min-w-0 flex-1 @min-[32rem]/settings-row:w-56"
                 value={instance.displayName ?? ""}
                 onCommit={(value) =>
                   nameSave.track(onUpdate(withProviderDisplayName(instance, value)))
                 }
-                placeholder={driverOption?.label ?? gt`Provider name`}
+                placeholder={driverOption?.label ?? gt`provider name`}
                 spellCheck={false}
               />
             </div>

@@ -181,7 +181,7 @@ export function buildUsageSourceRows(
           ...cells.map((cell): readonly [EnvironmentId, MatrixState] => [
             cell.environment.environmentId,
             usageSourceError(cell) !== undefined
-              ? { kind: "failed", text: msg("Couldn't read limits") }
+              ? { kind: "failed", text: msg("couldn't read limits") }
               : { kind: cell.source.enabled ? "on" : "off" },
           ]),
         ]),

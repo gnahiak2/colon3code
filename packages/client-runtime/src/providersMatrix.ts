@@ -271,7 +271,7 @@ function matchAccounts(cells: ReadonlyArray<ProviderCell>): ReadonlyArray<Match>
 
 const MIXED: MatrixState = {
   kind: "off",
-  text: msg({ context: "on in some checkouts, off in others" })`Mixed`,
+  text: msg({ context: "on in some checkouts, off in others" })`mixed`,
 };
 
 export function providerCellState(
@@ -281,7 +281,7 @@ export function providerCellState(
   if (!enabled && !mixed) return { kind: "off" };
   if (provider === undefined) return { kind: "unknown", failed: false };
   if (!isProviderAvailable(provider)) {
-    return { kind: "failed", text: msg({ context: "provider status" })`Unavailable` };
+    return { kind: "failed", text: msg({ context: "provider status" })`unavailable` };
   }
   if (provider.status === "disabled") {
     // The device has it off, so nothing checked it for the project that turns it on.
@@ -291,16 +291,16 @@ export function providerCellState(
   if (provider.driver !== "acpRegistry" && isProviderCheckPending(provider)) {
     return { kind: "unknown", failed: false };
   }
-  if (!provider.installed) return { kind: "failed", text: msg("Not installed") };
+  if (!provider.installed) return { kind: "failed", text: msg("not installed") };
   if (provider.auth.status === "unauthenticated") return { kind: "sign-in" };
   const status = getProviderStatusKey({ ...provider, enabled: true });
   if (status === "error") {
-    return { kind: "failed", text: msg({ context: "provider status" })`Unavailable` };
+    return { kind: "failed", text: msg({ context: "provider status" })`unavailable` };
   }
-  if (status === "warning") return { kind: "failed", text: msg("Needs attention") };
+  if (status === "warning") return { kind: "failed", text: msg("needs attention") };
   return mixed
     ? MIXED
-    : { kind: "on", text: msg({ context: "a provider that can be used" })`Ready` };
+    : { kind: "on", text: msg({ context: "a provider that can be used" })`ready` };
 }
 
 /** The agents of the ACP Registry are providers of their own. */
@@ -626,7 +626,7 @@ export function providerRowVersion(row: ProviderAccountRow, resolve: M): MatrixA
 
 /** Why a session can't change a setting of an environment's providers, in one short line, or null. */
 export function providerSettingLock({ canManage, config }: ProvidersEnvironment, path: string) {
-  if (!canManage) return msg("View only");
+  if (!canManage) return msg("view only");
   const policy = config?.managedPolicy;
   return policy !== undefined && isManagedSettingPath(policy, path)
     ? msg`Managed by ${{ organization: policy.organization }}.`

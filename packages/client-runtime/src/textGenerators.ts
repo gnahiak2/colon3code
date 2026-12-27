@@ -76,7 +76,7 @@ export const TEXT_GENERATOR_PRESETS: ReadonlyArray<TextGeneratorPreset> = [
   },
   {
     id: "custom",
-    label: msg("Custom (OpenAI-compatible)"),
+    label: msg("custom (OpenAI-compatible)"),
     kind: "openaiCompatible",
     baseUrl: "",
   },

@@ -96,7 +96,7 @@ export function ProviderSignInKeyRow({
           />
           {variable === undefined ? (
             <Button size="sm" variant="ghost" onClick={onClose}>
-              <T>Cancel</T>
+              <T>cancel</T>
             </Button>
           ) : (
             <ClearFieldButton field={signInKey.label} onClick={() => save.track(onClose())} />
@@ -168,7 +168,7 @@ function EnvironmentVariableRow({
     onCommit: (value: string) => onChange({ value }),
     placeholder: gt({ context: "placeholder for an environment variable value" })`value`,
     spellCheck: false,
-    "aria-label": gt`Environment variable value ${{ number }}`,
+    "aria-label": gt`environment variable value ${{ number }}`,
   } as const;
 
   return (
@@ -185,7 +185,7 @@ function EnvironmentVariableRow({
           disabled={stored}
           placeholder={ENVIRONMENT_VARIABLE_NAME_PLACEHOLDER}
           spellCheck={false}
-          aria-label={gt`Environment variable name ${{ number }}`}
+          aria-label={gt`environment variable name ${{ number }}`}
           aria-invalid={(!stored && problem !== null) || undefined}
           aria-describedby={hint === null ? undefined : messageId}
         />
@@ -227,7 +227,7 @@ function EnvironmentVariableRow({
                     });
                   }}
                   aria-pressed={variable.sensitive}
-                  aria-label={gt`Mark environment variable ${{ name: label }} as sensitive`}
+                  aria-label={gt`mark environment variable ${{ name: label }} as sensitive`}
                 >
                   {variable.sensitive ? (
                     <LockIcon className="size-3.5" />
@@ -255,12 +255,12 @@ function EnvironmentVariableRow({
               size="icon-sm"
               variant="ghost-destructive"
               onClick={onRemove}
-              aria-label={gt`Remove environment variable ${{ name: label }}`}
+              aria-label={gt`remove environment variable ${{ name: label }}`}
             >
               <XIcon className="size-3.5" />
             </Button>
           }
-          label={gt`Remove variable`}
+          label={gt`remove variable`}
         />
       </div>
       {hint === null ? null : (
@@ -328,7 +328,7 @@ export function ProviderEnvironmentSection(props: ProviderEnvironmentSectionProp
     <SettingsRow
       title={
         <>
-          <T>Environment variables</T>
+          <T>environment variables</T>
           <SaveMark
             status={save.status === "failed" && !failed ? "idle" : save.status}
             onRetry={() => updateRows(rows)}
@@ -339,7 +339,7 @@ export function ProviderEnvironmentSection(props: ProviderEnvironmentSectionProp
       control={
         <Button type="button" size="sm" variant="outline" onClick={addVariable}>
           <PlusIcon />
-          <T>Add variable</T>
+          <T>add variable</T>
         </Button>
       }
     >

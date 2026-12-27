@@ -222,7 +222,7 @@ export async function confirmAndInstallLocalUpdate(
         initialFocus: "confirm",
         details:
           state.releaseNotes.length > 0 ? (
-            <section aria-label={m(msg("Update release notes"))} className="border-t pt-3">
+            <section aria-label={m(msg("update release notes"))} className="border-t pt-3">
               <SidebarUpdateReleaseNotes embedded shell={bridge} state={state} />
             </section>
           ) : null,
@@ -369,7 +369,7 @@ function SidebarUpdateControl() {
       : null;
   const tooltip = runsEverything
     ? showsRefusalOnly
-      ? gt`Update available`
+      ? gt`update available`
       : everything.summary
     : showUpdateDetails
       ? state

@@ -123,7 +123,7 @@ function ProviderCustomColorPicker(props: {
       }}
     >
       <SharedTooltipTrigger
-        label={gt`Accent color`}
+        label={gt`accent color`}
         render={
           <PopoverTrigger
             render={

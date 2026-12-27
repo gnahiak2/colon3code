@@ -131,7 +131,7 @@ export function formatRelativeTimeSentence(
 }
 
 export const openedAgo = ({ unit, count }: ElapsedUnit): string | Msg =>
-  msg`Opened ${select(
+  msg`opened ${select(
     { unit },
     {
       now: "just now",
@@ -142,7 +142,7 @@ export const openedAgo = ({ unit, count }: ElapsedUnit): string | Msg =>
   )}`;
 
 export const closedAgo = ({ unit, count }: ElapsedUnit): string | Msg =>
-  msg`Closed ${select(
+  msg`closed ${select(
     { unit },
     {
       now: "just now",
@@ -153,7 +153,7 @@ export const closedAgo = ({ unit, count }: ElapsedUnit): string | Msg =>
   )}`;
 
 export const updatedAgo = ({ unit, count }: ElapsedUnit): string | Msg =>
-  msg`Updated ${select(
+  msg`updated ${select(
     { unit },
     {
       now: "just now",
@@ -164,7 +164,7 @@ export const updatedAgo = ({ unit, count }: ElapsedUnit): string | Msg =>
   )}`;
 
 export const requestedAgo = ({ unit, count }: ElapsedUnit): string | Msg =>
-  msg`Requested ${select(
+  msg`requested ${select(
     { unit },
     {
       now: "just now",
@@ -251,11 +251,11 @@ export function formatExpiresInLabel(
   const timestamp = Date.parse(isoDate);
   if (Number.isNaN(timestamp)) return "";
   const diffMs = timestamp - nowMs;
-  if (diffMs <= 0) return resolve(msg("Expired"));
+  if (diffMs <= 0) return resolve(msg("expired"));
 
   const totalSeconds = Math.floor(diffMs / 1000);
-  if (totalSeconds < 5) return resolve(msg("Expires in a moment"));
-  const expiresIn = (parts: string[]) => resolve(msg`Expires in ${{ duration: parts.join(" ") }}`);
+  if (totalSeconds < 5) return resolve(msg("expires in a moment"));
+  const expiresIn = (parts: string[]) => resolve(msg`expires in ${{ duration: parts.join(" ") }}`);
   if (totalSeconds < 60) return expiresIn([secondsLabel(totalSeconds, resolve)]);
 
   if (totalSeconds < 3600) {

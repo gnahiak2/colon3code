@@ -211,7 +211,7 @@ export function useFileContextMenu(environmentId: EnvironmentId | null) {
     const canCopy = copyFile !== null && absolutePath !== null && target.isDirectory !== true;
     const menu = [
       ...items,
-      ...(canCopy ? [{ id: "copy-file" as const, label: resolve(msg("Copy file")) }] : []),
+      ...(canCopy ? [{ id: "copy-file" as const, label: resolve(msg("copy file")) }] : []),
     ];
     if (menu.length === 0 || api === undefined) return;
     const clicked = await api.contextMenu.show(menu, position, source);

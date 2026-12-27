@@ -87,7 +87,7 @@ export function useProviderModels(
       );
       if (result._tag === "Success") return;
       Dialog.alert(
-        gt`Model preferences not saved`,
+        gt`model preferences not saved`,
         providerInstanceFailureText(result, m) ?? gt`The connection dropped before this finished.`,
       );
     },

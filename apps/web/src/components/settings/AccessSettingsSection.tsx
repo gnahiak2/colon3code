@@ -122,7 +122,7 @@ export function AccessSettingsSection() {
       {environments.length === 0 ? null : (
         <SettingsSection
           id={ACCESS_SETTINGS_SECTION_ID}
-          title={gt`Settings`}
+          title={gt`settings`}
           description={gt`A change applies to every environment that is connected and allows it.`}
         >
           {ACCESS_SETTINGS.map(({ id }) => {
@@ -144,7 +144,7 @@ export function AccessSettingsSection() {
                 key={id}
                 id={id}
                 title={title}
-                description={presence === "checking" ? gt`Checking…` : descriptions[id]}
+                description={presence === "checking" ? gt`checking…` : descriptions[id]}
                 settings={settings}
               />
             );
@@ -152,7 +152,7 @@ export function AccessSettingsSection() {
           {tunnelProblems(settings, m).map(({ environmentId, label, message, helpUrl }) => (
             <SettingsRow
               key={environmentId}
-              title={gt`Tunnel not working`}
+              title={gt`tunnel not working 3:`}
               description={label}
               status={
                 <span className="block whitespace-pre-line text-destructive">
@@ -163,7 +163,7 @@ export function AccessSettingsSection() {
                     rel="noreferrer"
                     className="underline underline-offset-2"
                   >
-                    <T>More info</T>
+                    <T>more info</T>
                   </a>
                 </span>
               }
@@ -173,7 +173,7 @@ export function AccessSettingsSection() {
             linkFailure === null ? null : (
               <SettingsRow
                 key={environmentId}
-                title={gt`Couldn't check T3 Connect`}
+                title={gt`couldn't check T3 Connect 3:`}
                 description={label}
                 status={
                   <span className="block text-destructive">
@@ -188,18 +188,18 @@ export function AccessSettingsSection() {
                     disabled={linkFailure.retrying}
                     onClick={() => refreshLink(environmentId)}
                   >
-                    {linkFailure.retrying ? gt`Checking…` : gt`Try again`}
+                    {linkFailure.retrying ? gt`checking…` : gt`try again`}
                   </Button>
                 }
               />
             ),
           )}
           <SettingsRow
-            title={gt`Your permissions`}
-            description={summary === null ? gt`Checking…` : m(summary)}
+            title={gt`your permissions`}
+            description={summary === null ? gt`checking…` : m(summary)}
             control={
               <Button size="sm" variant="outline" onClick={() => setShowsPermissions(true)}>
-                <T>Show</T>
+                <T>show</T>
               </Button>
             }
           />
@@ -208,7 +208,7 @@ export function AccessSettingsSection() {
       <Dialog open={showsPermissions} onOpenChange={setShowsPermissions}>
         <DialogPopup className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>{gt`Your permissions`}</DialogTitle>
+            <DialogTitle>{gt`your permissions`}</DialogTitle>
             <DialogDescription>{gt`What this client may do on each environment.`}</DialogDescription>
           </DialogHeader>
           <DialogPanel>
@@ -225,7 +225,7 @@ function SignInButton() {
   const { openAuthPrompt } = useT3ConnectAuthPrompt();
   return (
     <Button size="sm" variant="outline" onClick={openAuthPrompt}>
-      <T>Sign in</T>
+      <T>sign in</T>
     </Button>
   );
 }
@@ -238,10 +238,10 @@ function Permissions({
   const gt = useGT();
   const m = useMessages();
   return (
-    <Table aria-label={gt`Your permissions`}>
+    <Table aria-label={gt`your permissions`}>
       <TableHeader>
         <TableRow>
-          <TableHead scope="col">{gt`Permission`}</TableHead>
+          <TableHead scope="col">{gt`permission`}</TableHead>
           {environments.map(({ environmentId, label }) => (
             <TableHead key={environmentId} scope="col">
               <span dir={textDirection(label)}>{label}</span>
@@ -290,7 +290,7 @@ function AccessSwitch(props: {
         title: failure.title,
         description: failure.message,
         actionProps: {
-          children: gt`Try again`,
+          children: gt`try again`,
           onClick: () =>
             void save(
               outcome.failed.map(({ environment }) => environment),

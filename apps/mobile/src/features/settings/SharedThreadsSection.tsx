@@ -26,7 +26,7 @@ export function SharedThreadsSection(props: { readonly environmentId: Environmen
   const { stopSharing, busy } = useStopGuestSharing(refresh);
   if (error === null && !data?.shares.length) return null;
   return (
-    <SettingsSection title={gt`Shared threads`}>
+    <SettingsSection title={gt`shared threads`}>
       {error === null ? null : <Text className="p-4 text-sm text-danger-foreground">{error}</Text>}
       {(error === null ? data?.shares : null)?.map(({ threadId, shareId, title, guestName }) => (
         <View key={threadId} className="flex-row items-center gap-3 p-4">
@@ -35,11 +35,11 @@ export function SharedThreadsSection(props: { readonly environmentId: Environmen
               {title}
             </Text>
             <Text numberOfLines={1} className="text-sm text-foreground-muted">
-              {guestName === null ? gt`Guest link active` : gt`${{ guestName }} is a guest`}
+              {guestName === null ? gt`guest link active` : gt`${{ guestName }} is a guest`}
             </Text>
           </View>
           <Button
-            label={gt`Stop sharing`}
+            label={gt`stop sharing`}
             tone="text"
             disabled={busy || !canOperate}
             onPress={() => stopSharing(scopeThreadRef(environmentId, threadId), shareId)}

@@ -27,7 +27,7 @@ export function FormEnvironments<Environment extends MatrixEnvironment>(props: {
   return (
     <ListSection
       separated
-      title={gt`Environments`}
+      title={gt`environments`}
       problem={environmentFormProblem(targets, props.attempted && !saving, m)}
       footer={fixedNote === null ? undefined : m(fixedNote)}
     >

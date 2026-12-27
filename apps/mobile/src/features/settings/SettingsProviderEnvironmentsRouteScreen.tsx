@@ -37,7 +37,7 @@ export function SettingsProviderEnvironmentsRouteScreen({
   const [name, setName] = useState(row?.name);
   if (row !== undefined && row.name !== name) setName(row.name);
   return (
-    <SettingsScreen title={name ?? gt`Account`}>
+    <SettingsScreen title={name ?? gt`account`}>
       <ScreenScrollView
         contentInsetAdjustmentBehavior="automatic"
         className="flex-1"
@@ -70,7 +70,7 @@ function AccountEnvironments(props: {
   return (
     <SettingsSection
       separated
-      title={gt`Environments`}
+      title={gt`environments`}
       {...(readOnly === undefined ? {} : { footer: m(readOnly) })}
     >
       {sortMatrixEnvironments(row, environments).map((environment) => {

@@ -27,7 +27,7 @@ describe("getProviderSummary", () => {
         message: "The provider process failed to start.",
       }),
     ).toEqual({
-      headline: "Unavailable",
+      headline: "unavailable",
       detail: "The provider process failed to start.",
     });
   });
@@ -41,7 +41,7 @@ describe("getProviderSummary", () => {
         message: "Run codex login.",
       }),
     ).toEqual({
-      headline: "Not signed in",
+      headline: "not signed in",
       detail: "Run codex login.",
     });
   });

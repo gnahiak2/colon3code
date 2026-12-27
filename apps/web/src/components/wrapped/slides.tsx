@@ -823,7 +823,7 @@ function StartedSlide({ report, vp }: SlideProps) {
             color="var(--hg-accent)"
             detail={format.longDay(since, locale)}
           >
-            <T>You</T>
+            <T>you</T>
           </ChartMark>
         </div>
         {milestones.map(({ share, day }) => (
@@ -853,7 +853,7 @@ function StartedSlide({ report, vp }: SlideProps) {
       </div>
       <div style={{ padding: `12px ${vp.m}px 0`, flex: "none" }}>
         <Label vp={vp}>
-          <T>How many of today’s people were already here</T>
+          <T>how many of today’s people were already here</T>
         </Label>
       </div>
     </Slide>
@@ -993,7 +993,7 @@ export function FamiliesSlide({ report, vp }: SlideProps) {
               <Logo family={family} />
             )}
             <Label vp={vp} strong style={{ fontSize: key, letterSpacing: "-0.025em" }}>
-              {family === "other" ? <T>Others</T> : familyName(family)}
+              {family === "other" ? <T>others</T> : familyName(family)}
             </Label>
           </span>
         ))}
@@ -1536,7 +1536,7 @@ export function SpendSlide({ report, vp }: SlideProps) {
           {
             key: "__rest__",
             family: null,
-            label: gt`The rest`,
+            label: gt`the rest`,
             usd: spend.restUsd,
             share: spend.restUsd / Math.max(1, spend.totalUsd),
           },
@@ -2207,7 +2207,7 @@ export function LaunchesSlide({ report, vp }: SlideProps) {
         <div style={{ position: "absolute", inset: 0, width: track }}>
           <span style={{ position: "absolute", left: 0 }}>
             <Label vp={vp}>
-              <T>Launch</T>
+              <T>launch</T>
             </Label>
           </span>
           {LAUNCH_TICKS.filter(([hours]) => hours <= most && (hours > 1 || !portrait)).map(
@@ -2394,7 +2394,7 @@ export function HandoffsSlide({ report, vp }: SlideProps) {
       <div
         role="img"
         aria-label={[
-          gt`Tasks each model handed to another`,
+          gt`tasks each model handed to another`,
           ...pairs.map(
             (pair) => `${pair.from.name} → ${pair.to.name}: ${format.count(pair.tasks, locale)}`,
           ),
@@ -2927,7 +2927,7 @@ export function RankingSlide({ report, vp }: SlideProps) {
           fill="var(--hg-accent)"
           style={d(OUT_DELAY + OUT_DURATION)}
         >
-          {gt`You`}
+          {gt`you`}
         </text>
         {Array.from({ length: 100 }, (_, index) => {
           const own = index < mine;
@@ -2949,7 +2949,7 @@ export function RankingSlide({ report, vp }: SlideProps) {
       </svg>
       <div style={{ display: "flex", justifyContent: "space-between", marginTop: 12, gap: 16 }}>
         <Label vp={vp}>
-          <T>Everyone in :3 Code</T>
+          <T>everyone in :3 Code</T>
         </Label>
         <ComparedDays report={report} vp={vp} />
       </div>

@@ -84,7 +84,7 @@ describe("HtmlRenderDocument", () => {
     );
     const revenue = page.frameLocator(screen.getByTitle("Chart")).getByText("Revenue");
     await revenue.dblClick();
-    const cite = screen.getByRole("button", { name: "Cite selection in composer" });
+    const cite = screen.getByRole("button", { name: "cite selection in composer" });
     // The page forwards the Cite shortcut only once it has heard of it, which can be after the menu shows.
     const selectRevenue = async () => {
       await vi.waitFor(() => expect(canCite).toBe(false));
@@ -93,11 +93,11 @@ describe("HtmlRenderDocument", () => {
       await vi.waitFor(() => expect(canCite).toBe(true));
     };
     await expect.element(cite).toBeVisible();
-    const menu = screen.getByRole("toolbar", { name: "Selection actions" });
+    const menu = screen.getByRole("toolbar", { name: "selection actions" });
     expect(menu.element().getBoundingClientRect().bottom).toBeLessThanOrEqual(
       screen.getByTestId("scrollport").element().getBoundingClientRect().bottom,
     );
-    await menu.getByRole("button", { name: "Ask in side chat" }).click();
+    await menu.getByRole("button", { name: "ask in side chat" }).click();
     expect(onAskInSideChat).toHaveBeenCalledWith("Revenue");
     expect(onCite).not.toHaveBeenCalled();
     await expect.element(menu).not.toBeInTheDocument();
@@ -153,7 +153,7 @@ describe("HtmlRenderDocument", () => {
       <HtmlRenderDocument src={src} title="Chart" onCite={() => true} />,
     );
     await page.frameLocator(screen.getByTitle("Chart")).getByText("Revenue").dblClick();
-    const cite = screen.getByRole("button", { name: "Cite selection in composer" });
+    const cite = screen.getByRole("button", { name: "cite selection in composer" });
     await expect.element(cite).toBeVisible();
     await userEvent.keyboard("{Escape}");
     await vi.waitFor(() => expect(pressed).toHaveBeenCalledWith("Escape"));
@@ -184,7 +184,7 @@ describe("HtmlRenderDocument", () => {
     );
     const frame = screen.getByTitle("Chart");
     await page.frameLocator(frame).getByText("Revenue").dblClick();
-    const cite = screen.getByRole("button", { name: "Cite selection in composer" });
+    const cite = screen.getByRole("button", { name: "cite selection in composer" });
     await expect.element(cite).toBeVisible();
     await userEvent.tab();
     await expect.element(cite).toHaveFocus();

@@ -82,7 +82,7 @@ export function PairingLinkDetails(props: {
     if (result._tag === "Success") return props.onRevoked();
     if (isAtomCommandInterrupted(result)) return;
     Dialog.alert(
-      gt`Could not revoke pairing link`,
+      gt`could not revoke pairing link`,
       accessFailureMessage(squashAtomCommandFailure(result), environment.label, m) ??
         gt`The action could not be completed. Try again.`,
     );
@@ -95,7 +95,7 @@ export function PairingLinkDetails(props: {
           {option === null ? null : <PairingQrCode url={option.url} />}
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={gt`Copy code`}
+            accessibilityLabel={gt`copy code`}
             accessibilityValue={{ text: credential }}
             hitSlop={8}
             onPress={() => copyTextWithHaptic(credential, { target: "pairing code" })}
@@ -128,7 +128,7 @@ export function PairingLinkDetails(props: {
         ].join(" ")}
       >
         <SettingsSelectRow
-          label={gt`Environment`}
+          label={gt`environment`}
           value={environment.label}
           valueIcon={
             <EnvironmentMachineSymbol
@@ -141,15 +141,15 @@ export function PairingLinkDetails(props: {
           onSelect={() => {}}
         />
         <SettingsSelectRow
-          label={gt`Label`}
-          value={link.label ?? gt`None`}
+          label={gt`label`}
+          value={link.label ?? gt`none`}
           actions={[]}
           onSelect={() => {}}
         />
         <MatrixListRow
-          title={gt`Permissions`}
+          title={gt`permissions`}
           value={m(grantedPermissionsLabel(link.scopes))}
-          accessibilityLabel={[gt`Permissions`, m(grantedPermissionsLabel(link.scopes))].join(", ")}
+          accessibilityLabel={[gt`permissions`, m(grantedPermissionsLabel(link.scopes))].join(", ")}
           trailing={
             <View className="min-h-11 justify-center pr-3">
               <SymbolView
@@ -162,10 +162,10 @@ export function PairingLinkDetails(props: {
           }
           onPress={() => setShowsPermissions(!showsPermissions)}
         />
-        <SettingsSelectRow label={gt`Expires`} value={m(left)} actions={[]} onSelect={() => {}} />
+        <SettingsSelectRow label={gt`expires`} value={m(left)} actions={[]} onSelect={() => {}} />
         {option !== null && options.length > 1 ? (
           <SettingsSelectRow
-            label={gt`Address`}
+            label={gt`address`}
             value={option.label}
             actions={options.map((candidate) => ({
               id: candidate.id,
@@ -184,14 +184,14 @@ export function PairingLinkDetails(props: {
         {option === null ? null : (
           <ListActionRow
             icon="doc.on.doc"
-            label={gt`Copy link`}
+            label={gt`copy link`}
             onPress={() => copyTextWithHaptic(option.url, { target: "pairing link" })}
           />
         )}
         {option === null ? null : (
           <ListActionRow
             icon="square.and.arrow.up"
-            label={gt({ context: "verb, opens the system share sheet" })`Share link`}
+            label={gt({ context: "verb, opens the system share sheet" })`share link`}
             onPress={() => {
               // Android ignores `url`. The rejection is dropped: it could repeat the link.
               Share.share(
@@ -203,7 +203,7 @@ export function PairingLinkDetails(props: {
         {credential === null && environment.online && environment.canCreateLink ? (
           <ListActionRow
             icon="plus"
-            label={gt`New pairing link`}
+            label={gt`new pairing link`}
             onPress={() => props.onCreateLink(environmentId)}
           />
         ) : null}
@@ -211,13 +211,13 @@ export function PairingLinkDetails(props: {
           <ListActionRow
             icon="xmark.circle"
             tone="danger"
-            label={revoking ? gt`Revoking…` : gt`Revoke link`}
+            label={revoking ? gt`revoking…` : gt`revoke link`}
             loading={revoking}
             onPress={() =>
               void Dialog.confirm({
-                title: gt`Revoke this pairing link?`,
+                title: gt`revoke this pairing link?`,
                 message: gt`Nobody can pair with this link anymore.`,
-                confirmText: gt`Revoke`,
+                confirmText: gt`revoke`,
                 destructive: true,
                 onConfirm: () => void revoke(),
               })

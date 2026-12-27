@@ -92,9 +92,9 @@ export function providerAccountStatus(
   if (isProviderSignedIn(provider, auth)) return resolve(msg("Signed in."));
   if (!provider.enabled) return resolve(msg`Turn on ${{ provider: name }} to sign in.`);
   if (checking || isProviderCheckPending(provider)) {
-    return resolve(msg`Checking ${{ provider: name }}…`);
+    return resolve(msg`checking ${{ provider: name }}…`);
   }
-  if (discovering) return resolve(msg("Checking how to sign in…"));
+  if (discovering) return resolve(msg("checking how to sign in…"));
   if (signsInOutsideApp(provider, auth)) {
     return resolve(
       provider.auth.status === "unauthenticated"

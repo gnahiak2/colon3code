@@ -5,24 +5,24 @@ export function useWrappedTitle(title: WrappedTitle): string {
   const gt = useGT();
   switch (title) {
     case "airTrafficController":
-      return gt`Air Traffic Controller`;
+      return gt`air traffic controller`;
     case "middleManager":
-      return gt`Middle Manager`;
+      return gt`middle manager`;
     case "absenteeBoss":
-      return gt`Absentee Boss`;
+      return gt`absentee boss`;
     case "speedrunner":
-      return gt`Sprinter`;
+      return gt`sprinter`;
     case "nightShift":
-      return gt`Night Shift`;
+      return gt`night shift`;
     case "openingShift":
-      return gt`Opening Shift`;
+      return gt`opening shift`;
     case "weekendWarrior":
-      return gt`Weekend Shift`;
+      return gt`weekend shift`;
     case "remoteWorker":
-      return gt`Remote Worker`;
+      return gt`remote worker`;
     case "freeAgent":
-      return gt`Free Agent`;
+      return gt`free agent`;
     case "regular":
-      return gt`Regular`;
+      return gt`regular`;
   }
 }

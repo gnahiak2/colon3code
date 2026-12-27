@@ -110,7 +110,7 @@ export function providerVersionRow(
   const failure = isUpdating ? null : (error ?? version.problem);
   if (isUpdating) {
     return {
-      label: resolve(msg("Updating…")),
+      label: resolve(msg("updating…")),
       does: { kind: "update" },
       isUpdating,
       failure,
@@ -133,7 +133,7 @@ export function providerVersionRow(
       label:
         run.targetVersion !== undefined || isReinstall || latest === null
           ? run.label
-          : resolve(msg`Update to ${{ version: latest }}`),
+          : resolve(msg`update to ${{ version: latest }}`),
       does: {
         kind: "update",
         ...(run.targetVersion === undefined ? {} : { targetVersion: run.targetVersion }),
@@ -145,7 +145,7 @@ export function providerVersionRow(
   }
   return run === null && advisory.updateCommand !== null
     ? {
-        label: resolve(msg("Copy update command")),
+        label: resolve(msg("copy update command")),
         does: { kind: "copy", command: advisory.updateCommand },
         isUpdating,
         failure,

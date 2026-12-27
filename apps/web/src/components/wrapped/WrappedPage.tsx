@@ -31,13 +31,11 @@ import { useAtomCommand } from "../../state/use-atom-command";
 import { useWrapped } from "../../state/wrapped";
 import { useNavigateToMainApp } from "../sidebar/mainAppLocation";
 import { UsageAccessDialog } from "../usage/UsageAccessDialog";
-import { T3_WORDMARK_PATH, T3_WORDMARK_VIEWBOX } from "../t3WordmarkPath";
+import { Colon3Wordmark } from "../Colon3Wordmark";
 import { Button } from "../ui/button";
 import { ENDING } from "./slides";
 import { cssVars } from "./stage";
 import { WrappedStory } from "./WrappedStory";
-
-const MARK_BOX = `${T3_WORDMARK_VIEWBOX.x} ${T3_WORDMARK_VIEWBOX.y} ${T3_WORDMARK_VIEWBOX.width} ${T3_WORDMARK_VIEWBOX.height}`;
 
 const START_CSS = `
 .wr-mark{animation:wrMark 720ms cubic-bezier(.22,1,.36,1) both}
@@ -49,18 +47,15 @@ const START_CSS = `
 
 function Mark({ className }: { readonly className: string }) {
   return (
-    <svg
-      viewBox={MARK_BOX}
+    <Colon3Wordmark
       preserveAspectRatio="xMinYMax meet"
       aria-hidden="true"
       className={cn("block h-[clamp(132px,33vh,420px)] w-auto max-w-full fill-current", className)}
-    >
-      <path d={T3_WORDMARK_PATH} />
-    </svg>
+    />
   );
 }
 
-/** The first slide: a sentence, the T3 on its own reflection, and what to do next. */
+/** The first slide: a sentence, the :3 on its own reflection, and what to do next. */
 function StartSlide({
   title,
   machines,
@@ -280,7 +275,7 @@ function StartPage({
                   disabled={connecting.has(env.environmentId)}
                   onClick={() => void connect(env)}
                 >
-                  {connecting.has(env.environmentId) ? <T>Connecting…</T> : <T>Connect</T>}
+                  {connecting.has(env.environmentId) ? <T>connecting…</T> : <T>connect</T>}
                 </Button>
               </p>
             ))}
@@ -290,11 +285,11 @@ function StartPage({
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end">
             <div className="flex justify-between gap-2 max-sm:-mx-3.5">
               <Button size="lg" variant="ghost" onClick={close}>
-                <T>Back</T>
+                <T>back</T>
               </Button>
               {canRetry && (canStart || isTooFew) ? (
                 <Button size="lg" variant="ghost" onClick={reconnect}>
-                  <T>Reconnect</T>
+                  <T>reconnect</T>
                 </Button>
               ) : null}
               <Button
@@ -302,12 +297,12 @@ function StartPage({
                 variant="ghost"
                 onClick={() => void navigate({ to: "/settings/connections" })}
               >
-                <T>Connect devices</T>
+                <T>connect devices</T>
               </Button>
             </div>
             {isTooFew ? null : canRetry && !canStart && !isBusy ? (
               <Button size="lg" onClick={reconnect}>
-                <T>Reconnect</T>
+                <T>reconnect</T>
               </Button>
             ) : machines.length === 0 && addable.length > 0 ? (
               <Button
@@ -315,17 +310,17 @@ function StartPage({
                 disabled={connecting.size > 0}
                 onClick={() => addable.forEach((env) => void connect(env))}
               >
-                <T>Connect all</T>
+                <T>connect all</T>
               </Button>
             ) : (
               <>
                 {canStart && live.isLoading ? (
                   <Button size="lg" variant="ghost" onClick={start}>
-                    <T>Start anyway</T>
+                    <T>start anyway</T>
                   </Button>
                 ) : null}
                 <Button size="lg" disabled={!canStart || live.isLoading} onClick={start}>
-                  {isBusy || live.isLoading ? <T>Reading your year…</T> : <T>Start</T>}
+                  {isBusy || live.isLoading ? <T>reading your year…</T> : <T>start</T>}
                 </Button>
               </>
             )}

@@ -117,8 +117,8 @@ export function ProviderModelList(props: {
     ? {
         value: props.query,
         onChangeText: props.onQuery,
-        placeholder: gt`Filter models`,
-        clearAccessibilityLabel: gt`Clear search`,
+        placeholder: gt`filter models`,
+        clearAccessibilityLabel: gt`clear search`,
       }
     : undefined;
   const paddingBottom = useSearchListBottomInset(search);
@@ -138,9 +138,9 @@ export function ProviderModelList(props: {
   useEffect(() => scroller.stop, [scroller]);
 
   const titles = {
-    favorite: gt`Favorites`,
-    visible: favoriteCount > 0 ? gt({ context: "group of all visible models" })`All` : null,
-    hidden: gt`Hidden from picker`,
+    favorite: gt`favorites`,
+    visible: favoriteCount > 0 ? gt({ context: "group of all visible models" })`all` : null,
+    hidden: gt`hidden from picker`,
   };
   const items = placeInGroups(shown).flatMap((place): ListItem[] => {
     const { model, group } = place.row;
@@ -225,7 +225,7 @@ export function ProviderModelList(props: {
     />
   );
   return (
-    <SettingsScreen title={gt`Models`} search={search ?? null}>
+    <SettingsScreen title={gt`models`} search={search ?? null}>
       <View ref={container} collapsable={false} className="flex-1">
         <LegendList
           ref={(next) => scroller.attach(next)}
@@ -255,7 +255,7 @@ export function ProviderModelList(props: {
                   {customModels === null ? null : (
                     <ListActionRow
                       icon="plus"
-                      label={gt`Add custom model`}
+                      label={gt`add custom model`}
                       disabled={!customModels}
                       onPress={props.onAdd}
                     />
@@ -263,7 +263,7 @@ export function ProviderModelList(props: {
                   {builtIn.length === 0 ? null : (
                     <ListActionRow
                       icon={allBuiltInHidden ? "eye" : "eye.slash"}
-                      label={allBuiltInHidden ? gt`Show all` : gt`Hide all`}
+                      label={allBuiltInHidden ? gt`show all` : gt`hide all`}
                       disabled={!canHide}
                       onPress={() => props.onHideAll(!allBuiltInHidden)}
                     />
@@ -419,8 +419,8 @@ function ModelRow(props: {
         accessibilityRole="button"
         accessibilityLabel={
           favorite
-            ? gt`Remove ${{ name: model.name }} from favorites`
-            : gt`Add ${{ name: model.name }} to favorites`
+            ? gt`remove ${{ name: model.name }} from favorites`
+            : gt`add ${{ name: model.name }} to favorites`
         }
         accessibilityState={{ selected: favorite, disabled: !canStar }}
         disabled={!canStar}
@@ -441,13 +441,13 @@ function ModelRow(props: {
       <Pressable
         accessibilityRole={model.isCustom ? "button" : "checkbox"}
         accessibilityLabel={[
-          model.isCustom ? gt`Edit ${{ name: model.name }}` : model.name,
+          model.isCustom ? gt`edit ${{ name: model.name }}` : model.name,
           details,
         ]
           .filter(Boolean)
           .join(", ")}
         {...(model.isCustom
-          ? { accessibilityHint: gt`Custom models are always shown in the picker` }
+          ? { accessibilityHint: gt`custom models are always shown in the picker` }
           : {})}
         accessibilityState={{ disabled, ...(model.isCustom ? {} : { checked: !hidden }) }}
         accessibilityActions={moves.map(({ id, title }) => ({ name: id, label: m(title) }))}

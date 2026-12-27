@@ -271,7 +271,7 @@ const isUnanswered = ({ environment }: AccessPlace) => environment.read !== "rea
 export const accessPlaceLabel = (place: AccessPlace, nowMs: number, resolve: M): string =>
   resolve(
     isUnanswered(place)
-      ? msg({ context: "whether a client still has access" })`Unknown`
+      ? msg({ context: "whether a client still has access" })`unknown`
       : accessPlaceState(place, nowMs, resolve).text,
   );
 
@@ -282,11 +282,11 @@ function accessPlaceState(
   resolve: M,
 ): { readonly kind: "on"; readonly text: string | Msg } | Extract<MatrixState, { kind: "time" }> {
   if (isLive(place)) {
-    return { kind: "time", now: true, text: msg({ context: "a client is connected" })`Now` };
+    return { kind: "time", now: true, text: msg({ context: "a client is connected" })`now` };
   }
   const last = place.sessions[0]?.lastConnectedAt;
   return last == null
-    ? { kind: "on", text: msg("Can connect") }
+    ? { kind: "on", text: msg("can connect") }
     : {
         kind: "time",
         now: false,
@@ -308,7 +308,7 @@ export function accessPlaceDetails(
     kind === "sessions" ? null : accessPlaceName(place, resolve),
     address,
     kind === "sessions" && session !== undefined
-      ? resolve(msg`Paired ${{ date: formatDate(session.issuedAt) }}`)
+      ? resolve(msg`paired ${{ date: formatDate(session.issuedAt) }}`)
       : null,
     place.sessions.length > 1 ? sessionCount(place.sessions.length, resolve) : null,
   ]
@@ -326,7 +326,7 @@ export function accessPlaceSummary(
   const [session] = sessions;
   if (session === undefined) return null;
   return kind === "sessions"
-    ? resolve(msg`Paired ${{ date: formatDate(session.issuedAt) }}`)
+    ? resolve(msg`paired ${{ date: formatDate(session.issuedAt) }}`)
     : sessions.length > 1
       ? sessionCount(sessions.length, resolve)
       : (session.client.ipAddress ?? null);
@@ -452,7 +452,7 @@ export function buildAccessClientRows(
       columns.map((environment) => [
         environment.environmentId,
         environment.read === "ready"
-          ? (has(environment) ?? { kind: "none", text: msg("No access") })
+          ? (has(environment) ?? { kind: "none", text: msg("no access") })
           : { kind: "unknown", failed: environment.read === "failed" },
       ]),
     );
@@ -475,13 +475,13 @@ export function buildAccessClientRows(
         key: `request:${environment.environmentId}:${link.id}`,
         kind: "request",
         name: deviceName({ client }, resolve),
-        detail: resolve(msg("Wants access")),
+        detail: resolve(msg("wants access")),
         detailTone: "warning",
         note: {
           tone: "warning",
           text: single
-            ? resolve(msg("Wants access"))
-            : resolve(msg`Wants access to ${{ environment: environment.label }}`),
+            ? resolve(msg("wants access"))
+            : resolve(msg`wants access to ${{ environment: environment.label }}`),
         },
         link,
         count: null,
@@ -495,11 +495,11 @@ export function buildAccessClientRows(
     }
     for (const link of openLinks(environment, nowMs)) {
       const left = openLinkLeft(Date.parse(link.expiresAt) - serverNow(environment, nowMs));
-      const open = resolve(msg("Pairing link open"));
+      const open = resolve(msg("pairing link open"));
       links.push({
         key: linkRowKey(environment.environmentId, link.id),
         kind: "link",
-        name: link.label ?? resolve(msg("Pairing link")),
+        name: link.label ?? resolve(msg("pairing link")),
         detail: open,
         note: { tone: "muted", text: single ? open : `${open} · ${resolve(left)}` },
         count: single ? left : environment.label,
@@ -524,14 +524,14 @@ export function buildAccessClientRows(
       places.every(({ sessions }) => !sessions.some(canOperate));
     const marks = [
       ...(linked !== null
-        ? [resolve(msg("Linked machine"))]
+        ? [resolve(msg("linked machine"))]
         : kind === "sessions" && places.length > 1
           ? [sessionCount(places.length, resolve)]
           : []),
-      ...(limited ? [resolve(msg({ context: "a client with few permissions" })`Limited`)] : []),
+      ...(limited ? [resolve(msg({ context: "a client with few permissions" })`limited`)] : []),
     ];
     const has = new Set(places.map(({ environment }) => environment.environmentId));
-    const thisDevice = resolve(msg("This device"));
+    const thisDevice = resolve(msg("this device"));
     return {
       key,
       kind,
@@ -648,8 +648,8 @@ function activityLabel(place: AccessPlace, nowMs: number, resolve: M): string {
   const state = accessPlaceState(place, nowMs, resolve);
   if (state.kind === "on") return resolve(state.text);
   return state.now
-    ? resolve(msg("Connected now"))
-    : resolve(msg`Last connected ${{ time: resolve(state.text) }}`);
+    ? resolve(msg("connected now"))
+    : resolve(msg`last connected ${{ time: resolve(state.text) }}`);
 }
 
 const openRequests = (environment: AccessEnvironment, nowMs: number) =>
@@ -731,7 +731,7 @@ export function emptyAccessNote(
   environments: ReadonlyArray<AccessEnvironment>,
 ): string | Msg | null {
   const columns = accessColumns(environments);
-  if (columns.some(({ read }) => read === "pending")) return msg("Checking…");
+  if (columns.some(({ read }) => read === "pending")) return msg("checking…");
   if (!environments.some(({ online }) => online)) return msg("No connected environments.");
   const hidden = hiddenAccessNote(environments);
   if (hidden !== null) return hidden;
@@ -745,7 +745,7 @@ export function offlineAccessNote(
   const offline = environments.filter(({ online }) => !online);
   return offline.length === 0
     ? null
-    : msg`Not shown while offline: ${{ environments: labels(offline) }}`;
+    : msg`not shown while offline: ${{ environments: labels(offline) }}`;
 }
 
 const labels = (environments: ReadonlyArray<MatrixEnvironment>) =>
@@ -858,8 +858,8 @@ export function deviceRevocationCopy(
   const single = targets.length === 1;
   return {
     title: single
-      ? resolve(msg`Revoke ${{ name }} on ${{ environment: targets[0]!.label }}?`)
-      : resolve(msg`Revoke ${{ name }} on ${{ count: targets.length }} environments?`),
+      ? resolve(msg`revoke ${{ name }} on ${{ environment: targets[0]!.label }}?`)
+      : resolve(msg`revoke ${{ name }} on ${{ count: targets.length }} environments?`),
     message: [
       resolve(msg`This signs this client out of ${{ environments: labels(targets) }}.`),
       ...(lookAlike
@@ -876,7 +876,7 @@ export function deviceRevocationCopy(
           ]
         : []),
     ].join("\n\n"),
-    confirm: single ? resolve(msg("Revoke")) : resolve(msg`Revoke on ${{ count: targets.length }}`),
+    confirm: single ? resolve(msg("revoke")) : resolve(msg`revoke on ${{ count: targets.length }}`),
   };
 }
 
@@ -922,7 +922,7 @@ export function sessionRevocationCopy(
   const address = session.client.ipAddress;
   const paired = formatDate(session.issuedAt);
   return {
-    title: resolve(msg`Revoke this session on ${{ environment: environment.label }}?`),
+    title: resolve(msg`revoke this session on ${{ environment: environment.label }}?`),
     message: [
       address === undefined
         ? resolve(msg`${{ name }}, paired ${{ date: paired }}.`)
@@ -952,7 +952,7 @@ export function permissionsSummary(
   if (first === undefined) return null;
   const key = (scopes: ReadonlyArray<string>) => scopes.join();
   return others.some((scopes) => key(scopes) !== key(first))
-    ? msg({ context: "values differ across targets" })`Mixed`
+    ? msg({ context: "values differ across targets" })`mixed`
     : grantedPermissionsLabel(first);
 }
 
@@ -968,7 +968,7 @@ export const permissionRows = (
         scopes === null
           ? { kind: "unknown", failed: read === "failed" }
           : scopes.includes(scope)
-            ? { kind: "on", text: msg({ context: "a permission a client has" })`Allowed` }
+            ? { kind: "on", text: msg({ context: "a permission a client has" })`allowed` }
             : { kind: "none", text: msg({ context: "a permission a client lacks" })`Not granted` },
       ],
     );
@@ -998,16 +998,16 @@ export const permissionDetails = (
 export function grantedPermissionsLabel(scopes: ReadonlyArray<AuthEnvironmentScope>): string | Msg {
   const known = AUTH_SCOPE_OPTIONS.map(({ scope }) => scope);
   if (known.every((scope) => scopes.includes(scope))) {
-    return msg({ context: "a client with every permission" })`Full`;
+    return msg({ context: "a client with every permission" })`full`;
   }
   const granted = known.filter((scope) => scopes.includes(scope));
   switch (matchingPairingScopePreset(granted, known)) {
     case "standard":
-      return msg({ context: "standard permission preset" })`Standard`;
+      return msg({ context: "standard permission preset" })`standard`;
     case "read-only":
-      return msg("Read only");
+      return msg("read only");
     case null:
-      return msg({ context: "permissions that match no preset" })`Custom`;
+      return msg({ context: "permissions that match no preset" })`custom`;
   }
 }
 
@@ -1053,8 +1053,8 @@ export const otherClientsTargets = (
 /** Where "sign out all other clients" applies, for the line under it. */
 export const otherClientsScope = (environments: ReadonlyArray<AccessEnvironment>): string | Msg =>
   environments.length === 1
-    ? msg`On ${{ environment: environments[0]!.label }}`
-    : msg`On ${{ count: environments.length }} environments`;
+    ? msg`on ${{ environment: environments[0]!.label }}`
+    : msg`on ${{ count: environments.length }} environments`;
 
 /** Shown before every other client is revoked, which also cancels unused pairing links. */
 export function otherClientsRevocationCopy(
@@ -1103,4 +1103,4 @@ export function otherClientsRevocationCopy(
 export const otherClientsRevocationFailure = (
   outcome: EnvironmentWriteOutcome<MatrixEnvironment>,
   resolve: M,
-) => writeFailure(outcome, resolve(msg("Could not revoke other clients")), resolve);
+) => writeFailure(outcome, resolve(msg("could not revoke other clients")), resolve);

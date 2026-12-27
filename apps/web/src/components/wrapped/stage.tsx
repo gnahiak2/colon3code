@@ -286,18 +286,18 @@ export function CardStage({
 
   const gridEdge = portrait ? Math.min(edge, (w - MIN_GRID_WIDTH) / 2) : cx;
   const saveLabel = shareImage
-    ? gt`Share`
+    ? gt`share`
     : bar
-      ? gt`Save PNG`
+      ? gt`save PNG`
       : gt({ context: "button, saves the share card" })`Save`;
   const copyLabel = saveImage
     ? gt({ context: "button, saves the share card" })`Save`
     : bar
-      ? gt`Copy Image`
+      ? gt`copy image`
       : gt({ context: "button, copies the share card" })`Copy`;
   // On a narrow phone, long words leave icons alone.
   const widest = Math.max(
-    ...[gt`Close`, copyLabel, saveLabel].map((label) => 42 + measure(label, 13, 500, 0)),
+    ...[gt`close`, copyLabel, saveLabel].map((label) => 42 + measure(label, 13, 500, 0)),
   );
   const iconsOnly = !bar && widest * 3 + 16 > w - 2 * gridEdge;
   const size = bar ? "lg" : "touch";
@@ -305,20 +305,20 @@ export function CardStage({
     note?.action === action
       ? note.ok
         ? action === "copy"
-          ? gt`Copied`
-          : gt`Saved`
-        : gt`Failed`
+          ? gt`copied`
+          : gt`saved`
+        : gt`failed`
       : iconsOnly
         ? null
         : label;
 
   const close = (
     <Button variant="secondary" size={size} onClick={onClose}>
-      <T>Close</T>
+      <T>close</T>
     </Button>
   );
   const frames = (
-    <div className="hz-themes" role="group" aria-label={gt`Card frame`}>
+    <div className="hz-themes" role="group" aria-label={gt`card frame`}>
       {(
         [
           ["dark", "#0B0D12", gt({ context: "share card colour" })`Dark`],
@@ -342,7 +342,7 @@ export function CardStage({
     <Button
       variant="secondary"
       size={size}
-      aria-label={saveImage ? gt`Save image` : gt`Copy Image`}
+      aria-label={saveImage ? gt`save image` : gt`copy image`}
       onClick={() => void copyImage()}
     >
       {saveImage ? <DownloadIcon /> : <CopyIcon />}
@@ -408,13 +408,13 @@ export function CardStage({
             {copy}
             {saveButton}
           </div>
-          <Button variant="secondary" size={size} aria-label={gt`Previous`} onClick={onBack}>
+          <Button variant="secondary" size={size} aria-label={gt`previous`} onClick={onBack}>
             <ChevronLeftIcon />
-            {iconsOnly ? null : <T>Back</T>}
+            {iconsOnly ? null : <T>back</T>}
           </Button>
           {frames}
-          <Button variant="secondary" size={size} aria-label={gt`Replay`} onClick={onReplay}>
-            {iconsOnly ? null : <T>Replay</T>}
+          <Button variant="secondary" size={size} aria-label={gt`replay`} onClick={onReplay}>
+            {iconsOnly ? null : <T>replay</T>}
             <RotateCwIcon />
           </Button>
         </div>

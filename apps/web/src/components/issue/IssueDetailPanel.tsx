@@ -887,7 +887,7 @@ export function IssueDetailPanel({
                   cwd={cwd}
                   environmentId={environmentId}
                   threadRef={threadRef}
-                  label={gt`Description`}
+                  label={gt`description`}
                   completionScope={null}
                   saving={saving}
                   allowEmpty

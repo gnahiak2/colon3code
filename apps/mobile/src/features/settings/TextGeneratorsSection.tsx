@@ -76,7 +76,7 @@ export function TextGeneratorsSection(props: {
     <>
       {props.hidden ? null : (
         <EnvironmentMatrix
-          title={gt`Text generators`}
+          title={gt`text generators`}
           rows={rows}
           environments={online}
           renderIcon={({ config }) => <TextGeneratorIcon config={config} />}
@@ -89,14 +89,14 @@ export function TextGeneratorsSection(props: {
           {rows.length > 0 ? null : (
             <Text textRole="body" className="px-4 py-3 text-foreground-muted">
               {online.some(({ config }) => config === null)
-                ? gt`Loading…`
-                : gt`No text generators yet`}
+                ? gt`loading…`
+                : gt`no text generators yet`}
             </Text>
           )}
           {online.some((environment) => textGeneratorLock(environment) === null) ? (
             <ListActionRow
               icon="plus"
-              label={gt`Add text generator`}
+              label={gt`add text generator`}
               onPress={() => setAdding(true)}
             />
           ) : null}
@@ -166,17 +166,17 @@ export function TextGeneratorSheet(props: {
   const keyLabel = needsKey ? gt`API key` : gt`API key (optional)`;
   return (
     <Sheet
-      title={editing === null ? gt`Add text generator` : gt`Edit text generator`}
+      title={editing === null ? gt`add text generator` : gt`edit text generator`}
       fullHeight
       open={!done}
       dismissDisabled={saving}
       onCloseRequest={
         hasTextGeneratorInput(form) && !targets.complete
           ? () =>
-              Dialog.alert(gt`Discard changes?`, gt`Your unsaved changes will be lost.`, [
-                { text: gt`Keep editing`, style: "cancel" },
+              Dialog.alert(gt`discard changes?`, gt`Your unsaved changes will be lost.`, [
+                { text: gt`keep editing`, style: "cancel" },
                 {
-                  text: gt`Discard changes`,
+                  text: gt`discard changes`,
                   style: "destructive",
                   onPress: () => setClosed(true),
                 },
@@ -184,7 +184,7 @@ export function TextGeneratorSheet(props: {
           : undefined
       }
       confirm={{
-        label: editing === null ? gt`Add` : gt`Save`,
+        label: editing === null ? gt`add` : gt`save`,
         loading: saving,
         disabled: targets.chosen.length === 0 && targets.waiting.length > 0,
         onPress: () => void save(),
@@ -206,12 +206,12 @@ export function TextGeneratorSheet(props: {
           />
         ) : null}
         {editing === null ? (
-          <ListSection title={gt`Service`} separated>
+          <ListSection title={gt`service`} separated>
             {TEXT_GENERATOR_PRESETS.map((preset) => (
               <ListChoiceRow
                 key={preset.id}
                 leading={<TextGeneratorIcon config={preset} />}
-                label={preset.id === "custom" ? gt`Custom` : m(preset.label)}
+                label={preset.id === "custom" ? gt`custom` : m(preset.label)}
                 selected={form.preset === preset.id}
                 disabled={fixed}
                 onPress={() => change({ preset: preset.id })}
@@ -223,7 +223,7 @@ export function TextGeneratorSheet(props: {
           {asksBaseUrl ? (
             <ListInputRow
               label={gt`URL`}
-              accessibilityLabel={gt`Base URL`}
+              accessibilityLabel={gt`base URL`}
               keyboard="url"
               placeholder="http://localhost:11434/v1"
               value={form.baseUrl}
@@ -232,9 +232,9 @@ export function TextGeneratorSheet(props: {
             />
           ) : null}
           <ListInputRow
-            label={gt`Name`}
-            accessibilityLabel={gt`Name (optional)`}
-            placeholder={gt({ context: "a field that can be left empty" })`Optional`}
+            label={gt`name`}
+            accessibilityLabel={gt`name (optional)`}
+            placeholder={gt({ context: "a field that can be left empty" })`optional`}
             value={form.label}
             disabled={fixed}
             onChangeText={(label) => change({ label })}

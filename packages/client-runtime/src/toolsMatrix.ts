@@ -569,11 +569,11 @@ export function toolRowNote(
           ? state.text
           : failed.length === 1
             ? unreachable
-              ? msg`Unreachable on ${{ environment: failed[0]!.label }}`
-              : msg`Failed to start on ${{ environment: failed[0]!.label }}`
+              ? msg`unreachable on ${{ environment: failed[0]!.label }}`
+              : msg`failed to start on ${{ environment: failed[0]!.label }}`
             : unreachable
-              ? msg`Unreachable on ${{ count: failed.length }} environments`
-              : msg`Failed to start on ${{ count: failed.length }} environments`,
+              ? msg`unreachable on ${{ count: failed.length }} environments`
+              : msg`failed to start on ${{ count: failed.length }} environments`,
     };
   }
   const signIn = matrixSignInNote(row, online);
@@ -873,32 +873,32 @@ export function toolActionLabel(
   named: boolean,
 ): string | Msg {
   // Next to T3's own server, "Turn off" alone would read as that one's switch.
-  if (config !== undefined && action === "agent-on") return msg("Turn on the agents' own copy");
-  if (config !== undefined && action === "agent-off") return msg("Turn off the agents' own copy");
+  if (config !== undefined && action === "agent-on") return msg("turn on the agents' own copy");
+  if (config !== undefined && action === "agent-off") return msg("turn off the agents' own copy");
   switch (action) {
     case "sign-in":
     case "session-sign-in":
-      return msg("Sign in");
+      return msg("sign in");
     case "open-thread":
-      return msg("Open thread");
+      return msg("open thread");
     case "recheck":
-      return msg("Check again");
+      return msg("check again");
     case "add":
-      return msg({ context: "verb, adds an agent's MCP server to :3 Code" })`Add`;
+      return msg({ context: "verb, adds an agent's MCP server to :3 Code" })`add`;
     case "add-copy":
-      return msg("Add the agents' own copy");
+      return msg("add the agents' own copy");
     case "turn-on":
     case "agent-on":
-      return msg({ context: "lets agents load an MCP server again" })`Turn on`;
+      return msg({ context: "lets agents load an MCP server again" })`turn on`;
     case "turn-off":
     case "agent-off":
-      return msg({ context: "stops agents loading an MCP server" })`Turn off`;
+      return msg({ context: "stops agents loading an MCP server" })`turn off`;
     case "edit":
-      return msg("Edit");
+      return msg("edit");
     case "sign-out":
-      return msg("Sign out");
+      return msg("sign out");
     case "remove":
-      return named ? msg`Remove from ${{ environment: environment.label }}` : msg("Remove");
+      return named ? msg`remove from ${{ environment: environment.label }}` : msg("remove");
   }
 }
 
@@ -1373,8 +1373,8 @@ export const unreadToolsEnvironments = (environments: ReadonlyArray<ToolsEnviron
             pending: environment.gateway.pending || environment.agents.pending,
             title:
               environment.gateway.failure === null && environment.agents.failure !== null
-                ? msg("Couldn't read your agents' configs")
-                : msg("Couldn't check your MCP servers"),
+                ? msg("couldn't read your agents' configs")
+                : msg("couldn't check your MCP servers"),
           },
         ];
   });

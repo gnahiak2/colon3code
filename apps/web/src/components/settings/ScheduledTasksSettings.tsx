@@ -1160,7 +1160,7 @@ function ScheduledTaskThreadLink({
 }) {
   const gt = useGT();
   const ref = threadReferenceRef(reference, environmentId);
-  const title = useThreadTitle(ref, environmentId) || reference.title?.trim() || gt`Open thread`;
+  const title = useThreadTitle(ref, environmentId) || reference.title?.trim() || gt`open thread`;
   const open = useLinkedThreadOpen(environmentId, ref.environmentId);
   const linkProps = {
     className: "max-w-64 truncate underline underline-offset-2 hover:text-foreground",
@@ -1861,7 +1861,7 @@ function ScheduledTaskEditorForm({
     ) {
       const parsedFilters = parseWebhookFilterDrafts(draft.filters, messages);
       if ("error" in parsedFilters) {
-        reportFailure(gt`Invalid filter`, parsedFilters.error);
+        reportFailure(gt`invalid filter`, parsedFilters.error);
         return;
       }
     }

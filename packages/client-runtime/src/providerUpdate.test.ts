@@ -112,13 +112,13 @@ it("gives a phone one row: update it, or copy the command where :3 Code can't", 
     });
   expect(row(provider)).toBeNull();
   expect(row(behind)).toMatchObject({
-    label: "Update to v2.0.0",
+    label: "update to v2.0.0",
     does: { kind: "update" },
     footer: null,
   });
   const byHand = { ...behind.versionAdvisory, canUpdate: false };
   expect(row({ ...behind, versionAdvisory: byHand })).toMatchObject({
-    label: "Copy update command",
+    label: "copy update command",
     does: { kind: "copy", command: "npm install -g fixture@latest" },
     footer: "Run it on Mac mini.",
   });

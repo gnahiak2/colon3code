@@ -465,7 +465,7 @@ export function useUpdateEnvironmentModelPreferences(environmentId: EnvironmentI
       const error = squashAtomCommandFailure(result);
       toastManager.add({
         type: "error",
-        title: m(msg("Model preferences not saved")),
+        title: m(msg("model preferences not saved")),
         description:
           error instanceof Error ? (errorDisplayMessage(error, m) ?? error.message) : undefined,
       });

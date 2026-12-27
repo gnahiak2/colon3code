@@ -126,7 +126,7 @@ export function useVoiceModels(environmentId: EnvironmentId, label: string) {
     statusWaiting: statusResult.waiting,
     unload: () => {
       if (!ready) return;
-      void run(gt`Could not unload the model`, () =>
+      void run(gt`could not unload the model`, () =>
         runSpeech(unloadEnvironmentSpeechModel(connection)),
       );
     },
@@ -371,10 +371,10 @@ export function ModelMemorySection(props: {
   }, [tracked, disabled, focused, statusWaiting, refreshStatus]);
   if (!voice.connection || !tracked) return null;
   return (
-    <SettingsSection title={gt`Model memory`}>
+    <SettingsSection title={gt`model memory`}>
       <ListActionRow
         icon="brain"
-        label={gt`Unload now`}
+        label={gt`unload now`}
         description={
           loadState === "busy"
             ? gt`The speech engine is busy.`

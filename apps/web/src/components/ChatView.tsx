@@ -3009,14 +3009,14 @@ export default function ChatView(props: ChatViewProps) {
       return {
         kind: origin.kind,
         title,
-        description: gt`Open workflow run: ${{ title }}`,
+        description: gt`open workflow run: ${{ title }}`,
         open: (): void => void navigate({ to: "/workflows", search: { env, run } }),
       };
     }
     const { ref } = origin;
     const isSource = origin.kind === "fork" || origin.kind === "launched";
     const title =
-      originTitle || origin.title?.trim() || (isSource ? gt`Source thread` : gt`Parent thread`);
+      originTitle || origin.title?.trim() || (isSource ? gt`source thread` : gt`parent thread`);
     // Embedded, the parent is the view around it.
     const showsOrigin =
       (embedded && origin.kind === "side-chat") ||
@@ -3026,10 +3026,10 @@ export default function ChatView(props: ChatViewProps) {
       title,
       description:
         origin.kind === "fork"
-          ? gt`Forked from ${{ title }}`
+          ? gt`forked from ${{ title }}`
           : origin.kind === "launched"
-            ? gt`Started by ${{ title }}`
-            : gt`Open parent thread: ${{ title }}`,
+            ? gt`started by ${{ title }}`
+            : gt`open parent thread: ${{ title }}`,
       ...(originEnvironmentId !== null
         ? { environmentLabel: originEnvironmentLabel ?? activeThread?.linkOrigin?.label ?? "" }
         : {}),

@@ -85,7 +85,7 @@ export function AddCodexAccountDialog({
       if (closed.current) {
         toastManager.add({
           type: "error",
-          title: gt`Could not add ${{ provider: displayName }}`,
+          title: gt`couldn't add ${{ provider: displayName }} 3:`,
           description: message,
         });
       } else {
@@ -164,7 +164,7 @@ export function AddCodexAccountDialog({
           ) : (
             <>
               <Button size="sm" variant="ghost" onClick={close}>
-                <T>Cancel</T>
+                <T>cancel</T>
               </Button>
               <Button
                 size="sm"
@@ -175,10 +175,10 @@ export function AddCodexAccountDialog({
                 {pending ? (
                   <>
                     <Spinner aria-hidden />
-                    <T>Adding…</T>
+                    <T>adding…</T>
                   </>
                 ) : (
-                  <T>Add provider</T>
+                  <T>add provider</T>
                 )}
               </Button>
             </>

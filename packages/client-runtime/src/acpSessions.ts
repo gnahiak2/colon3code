@@ -45,7 +45,7 @@ export function acpSessionText(
   resolve: M = mSource,
 ): { readonly name: string; readonly line: string } {
   return {
-    name: title?.trim() || resolve(msg("Untitled session")),
+    name: title?.trim() || resolve(msg("untitled session")),
     line:
       (updatedAt === null ? "" : formatRelativeTimeSentence(updatedAt, updatedAgo, resolve)) ||
       sessionId,

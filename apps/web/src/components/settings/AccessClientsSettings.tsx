@@ -178,14 +178,14 @@ export function AccessClientsSettings(props: {
     <>
       <SettingsSection
         id={ALL_CLIENTS_SECTION_ID}
-        title={gt`Clients`}
+        title={gt`clients`}
         description={gt`Every device and browser that can connect, and when each environment last saw it.`}
         headerAction={
           <div className="flex flex-wrap items-center justify-end gap-2">
             {single === null ? null : (
               <Button size="xs" variant="outline" onClick={() => openUseInAnotherApp(single)}>
                 <PlugIcon aria-hidden className="size-3" />
-                <T>Use in another app (MCP)</T>
+                <T>use in another app (MCP)</T>
               </Button>
             )}
             {revocable.length === 0 ? null : (
@@ -200,13 +200,13 @@ export function AccessClientsSettings(props: {
                       revocable.some(({ lists }) => revokesConnectDevices(lists)),
                       m,
                     ),
-                    confirm: gt`Sign out all other clients`,
+                    confirm: gt`sign out all other clients`,
                     failed: false,
                     run: otherClientsRevokeRun(revocable, m),
                   })
                 }
               >
-                {gt`Sign out all other clients`}
+                {gt`sign out all other clients`}
               </Button>
             )}
             {single !== null ? (
@@ -215,7 +215,7 @@ export function AccessClientsSettings(props: {
               <Menu>
                 <MenuTrigger render={<Button size="xs" />}>
                   <PlusIcon aria-hidden className="size-3" />
-                  <T>Create link</T>
+                  <T>create link</T>
                 </MenuTrigger>
                 <MenuPopup align="end">
                   {linkable.map(({ environmentId, label, machine }) => (
@@ -234,7 +234,7 @@ export function AccessClientsSettings(props: {
           <SettingsRow
             key={environmentId}
             title={label}
-            description={gt`Couldn't check who has access`}
+            description={gt`couldn't check who has access 3:`}
             status={
               <span className="block text-destructive">
                 {errorDisplayMessage(failure?.error, m) ?? gt`The environment request failed.`}
@@ -247,7 +247,7 @@ export function AccessClientsSettings(props: {
                 disabled={retrying}
                 onClick={() => refreshAccess(environmentId)}
               >
-                {retrying ? gt`Checking…` : gt`Try again`}
+                {retrying ? gt`checking…` : gt`try again`}
               </Button>
             }
           />
@@ -296,15 +296,15 @@ function ClientsTable(props: {
   const { environments } = props;
   const groups = [
     {
-      title: gt`Devices`,
+      title: gt`devices`,
       rows: props.rows.filter(({ kind }) => kind !== "sessions" && kind !== "link"),
     },
     {
-      title: gt`Other clients`,
+      title: gt`other clients`,
       rows: props.rows.filter(({ kind }) => kind === "sessions"),
     },
     {
-      title: gt`Pairing links`,
+      title: gt`pairing links`,
       rows: props.rows.filter(({ kind }) => kind === "link"),
     },
   ].filter(({ rows }) => rows.length > 0);
@@ -313,7 +313,7 @@ function ClientsTable(props: {
       className="overflow-hidden rounded-[inherit] [--table-min-width:calc(10rem+var(--environments)*8rem)] sm:[--table-min-width:calc(18rem+var(--environments)*8rem)]"
       style={{ "--environments": environments.length } as CSSProperties}
     >
-      <Table layout="fixed" aria-label={gt`Clients`}>
+      <Table layout="fixed" aria-label={gt`clients`}>
         <colgroup>
           <col className="w-40 sm:w-72" />
           {environments.map(({ environmentId }) => (
@@ -322,7 +322,7 @@ function ClientsTable(props: {
         </colgroup>
         <TableHeader>
           <TableRow>
-            <StickyCell header>{gt`Client`}</StickyCell>
+            <StickyCell header>{gt`client`}</StickyCell>
             {environments.map((environment) => (
               <TableHead key={environment.environmentId} scope="col">
                 <SharedTooltipTrigger
@@ -525,7 +525,7 @@ function LinkDetails(props: {
     toastManager.add(
       stackedThreadToast({
         type: "error",
-        title: gt`Could not revoke pairing link`,
+        title: gt`couldn't revoke pairing link 3:`,
         description:
           accessFailureMessage(squashAtomCommandFailure(result), label, m) ??
           gt`Failed to revoke pairing link.`,
@@ -535,7 +535,7 @@ function LinkDetails(props: {
   return (
     <>
       <DialogHeader>
-        <DialogTitle>{gt`Pairing link`}</DialogTitle>
+        <DialogTitle>{gt`pairing link`}</DialogTitle>
         <DialogDescription dir={textDirection(label)}>{label}</DialogDescription>
       </DialogHeader>
       <DialogPanel>
@@ -599,7 +599,7 @@ function ClientDetails(props: {
       <>
         <DialogHeader>
           <DialogTitle dir={name === undefined ? undefined : textDirection(name)}>
-            {name ?? gt`Client`}
+            {name ?? gt`client`}
           </DialogTitle>
           <DialogDescription>
             {props.clientKey.startsWith("link:")
@@ -637,7 +637,7 @@ function ClientDetails(props: {
       step: {
         ...sessionRevocationCopy(place, deviceKey, formatDate, m),
         ...offerApproval([place.environment], isConnectClientSession(place.sessions[0]!), m),
-        confirm: gt`Revoke`,
+        confirm: gt`revoke`,
         failed: false,
         run: sessionRevokeRun(place, m),
       },
@@ -651,8 +651,8 @@ function ClientDetails(props: {
         <DialogTitle dir={textDirection(row.name)}>{row.name}</DialogTitle>
         <DialogDescription>
           {row.kind === "sessions" && row.places.length > 1
-            ? gt`Separate sessions with the same name`
-            : gt`What each environment says about this client`}
+            ? gt`separate sessions with the same name`
+            : gt`what each environment says about this client`}
         </DialogDescription>
       </DialogHeader>
       <DialogPanel>
@@ -694,7 +694,7 @@ function ClientDetails(props: {
             variant="destructive-outline"
             onClick={() => revokeOn(revocation, revocation.targets)}
           >
-            {gt`Revoke on ${{ count: revocation.targets.length }} environments`}
+            {gt`revoke on ${{ count: revocation.targets.length }} environments`}
           </Button>
         </DialogFooter>
       ) : null}
@@ -731,7 +731,7 @@ function PlaceRow(props: {
           {props.scopes.length === 0 ? null : (
             <>
               <span aria-hidden> · </span>
-              <AccessScopeSummary scopes={props.scopes} label={gt`Client scopes`} />
+              <AccessScopeSummary scopes={props.scopes} label={gt`client scopes`} />
             </>
           )}
         </p>
@@ -741,10 +741,10 @@ function PlaceRow(props: {
         <Button
           size="xs"
           variant="destructive-outline"
-          aria-label={gt`Revoke on ${{ environment: environment.label }}`}
+          aria-label={gt`revoke on ${{ environment: environment.label }}`}
           onClick={props.onRevoke}
         >
-          {gt`Revoke`}
+          {gt`revoke`}
         </Button>
       )}
     </div>

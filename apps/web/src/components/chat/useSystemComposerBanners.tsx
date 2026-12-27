@@ -219,7 +219,7 @@ export function useSystemComposerBanners(input: SystemComposerBannersInput) {
         title: awaitingApproval
           ? gt`${{ environment: activeEnvironmentUnavailableState.label }} is waiting to approve this device`
           : signInMissing
-            ? gt`T3 Connect sign-in did not load`
+            ? gt`T3 Connect sign-in didn't load 3:`
             : environmentReconnecting
               ? gt`${{ environment: activeEnvironmentUnavailableState.label }} is reconnecting`
               : gt`${{ environment: activeEnvironmentUnavailableState.label }} is offline`,
@@ -247,7 +247,7 @@ export function useSystemComposerBanners(input: SystemComposerBannersInput) {
                     )
               }
             >
-              {signInMissing ? gt`Reload` : environmentReconnecting ? gt`Retry now` : gt`Reconnect`}
+              {signInMissing ? gt`reload` : environmentReconnecting ? gt`retry now` : gt`reconnect`}
             </Button>
           </>
         ),

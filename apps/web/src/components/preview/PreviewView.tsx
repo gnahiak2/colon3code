@@ -319,13 +319,13 @@ export function PreviewView({
   const environmentMachine = useEnvironmentMachine(threadRef.environmentId);
   const serverBrowserName =
     (threadRef.environmentId === primaryEnvironmentId ? null : environmentLabel) ??
-    messages(msg("Server"));
+    messages(msg("server"));
   const profileLocation =
     !isElectron || snapshot === null
       ? null
       : isServerTab
         ? serverBrowserName
-        : messages(msg("Desktop app"));
+        : messages(msg("desktop app"));
   const profileLabel = (
     <>
       <bdi>{activeProfileName}</bdi>

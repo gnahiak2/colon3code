@@ -74,29 +74,29 @@ export function SettingsItemRow({
                 <Button
                   size="icon-sm"
                   variant="ghost-muted"
-                  aria-label={gt`More actions for ${{ name }}`}
+                  aria-label={gt`more actions for ${{ name }}`}
                 />
               }
             />
           }
-          label={gt`More actions`}
+          label={gt`more actions`}
         >
           <MoreVertical />
         </SharedTooltipTrigger>
         <MenuPopup align="end">
           <MenuItem onClick={onEdit}>
-            <T>Edit</T>
+            <T>edit</T>
           </MenuItem>
           {menuItems}
           <MenuItem variant="destructive" onClick={onRemove}>
-            <T>Remove</T>
+            <T>remove</T>
           </MenuItem>
         </MenuPopup>
       </Menu>
       <Switch
         checked={enabled}
         onCheckedChange={onEnabledChange}
-        aria-label={gt`Enable ${{ name }}`}
+        aria-label={gt`enable ${{ name }}`}
       />
     </div>
   );
@@ -119,7 +119,7 @@ export function SettingsItemRow({
       {readOnly ? (
         enabled ? null : (
           <span className="shrink-0 text-xs text-muted-foreground">
-            <T context="a saved connection that is turned off">Off</T>
+            <T context="a saved connection that is turned off">off</T>
           </span>
         )
       ) : policy !== undefined && isManagedSettingPath(policy, settingPath) ? (
@@ -156,7 +156,7 @@ export function RemoveSettingsItemDialog({
     setRemoving(false);
     if (!removed) return;
     onClose();
-    toastManager.add({ type: "success", title: gt`Removed ${{ name }}` });
+    toastManager.add({ type: "success", title: gt`removed ${{ name }}` });
   };
   return (
     <AlertDialog
@@ -169,14 +169,14 @@ export function RemoveSettingsItemDialog({
         <AlertDialogHeader>
           <AlertDialogTitle>
             <T>
-              Remove <Var>{name}</Var>?
+              remove <Var>{name}</Var>?
             </T>
           </AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <Button variant="ghost" onClick={onClose}>
-            <T>Cancel</T>
+            <T>cancel</T>
           </Button>
           <Button
             variant="destructive"
@@ -185,7 +185,7 @@ export function RemoveSettingsItemDialog({
             onClick={() => void remove()}
           >
             {removing ? <Spinner /> : null}
-            {removing ? gt`Removing` : gt`Remove`}
+            {removing ? gt`removing` : gt`remove`}
           </Button>
         </AlertDialogFooter>
       </AlertDialogPopup>

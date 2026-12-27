@@ -318,7 +318,7 @@ function TextGeneratorWizard({
     if (!config.value.enabled) {
       // Pickers leave out a generator that is off, so there is nothing to switch to it.
       onClose();
-      toastManager.add({ type: "success", title: gt`Saved ${{ name }}` });
+      toastManager.add({ type: "success", title: gt`saved ${{ name }}` });
       return;
     }
     setSavedId(id);

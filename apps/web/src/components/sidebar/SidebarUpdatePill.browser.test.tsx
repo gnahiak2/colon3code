@@ -208,7 +208,7 @@ describe("SidebarUpdatePill install", () => {
     await expect
       .element(
         page
-          .getByRole("region", { name: "Update release notes" })
+          .getByRole("region", { name: "update release notes" })
           .getByText("Faster sidebar scrolling."),
       )
       .toBeVisible();

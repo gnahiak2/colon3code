@@ -66,10 +66,10 @@ export function SettingsTextGeneratorModelsRouteScreen({
   };
   return (
     <PullRequestSearchSheet
-      title={gt`Models`}
-      placeholder={gt`Search models`}
-      closeAccessibilityLabel={gt`Close models`}
-      clearAccessibilityLabel={gt`Clear model search`}
+      title={gt`models`}
+      placeholder={gt`search models`}
+      closeAccessibilityLabel={gt`close models`}
+      clearAccessibilityLabel={gt`clear model search`}
       query={query}
       onQueryChange={setQuery}
     >
@@ -98,7 +98,7 @@ export function SettingsTextGeneratorModelsRouteScreen({
               <View className="pb-4">
                 <SettingsSection>
                   <ProblemRow
-                    title={gt`Couldn't load the models`}
+                    title={gt`couldn't load the models`}
                     reason={problem}
                     retry={() => void refresh()}
                   />
@@ -122,13 +122,13 @@ export function SettingsTextGeneratorModelsRouteScreen({
               <AppActivityIndicator className="my-8" />
             ) : cells.length === 0 ? (
               <EmptyState
-                title={gt`No models`}
+                title={gt`no models`}
                 detail={gt`Connect an environment that has this text generator turned on.`}
                 variant="plain"
               />
             ) : problem !== null ? null : (
               <EmptyState
-                title={query.trim() === "" ? gt`No models` : gt`No models match`}
+                title={query.trim() === "" ? gt`no models` : gt`no models match`}
                 detail={query.trim() === "" ? gt`The service lists none.` : gt`Try another name.`}
                 variant="plain"
               />
@@ -155,7 +155,7 @@ function ModelRow({ model }: { readonly model: TextGeneratorModelRow }) {
     if (await tryCopyTextWithHaptic(id, { target: "model-id" })) {
       setCopied({ id, untilMs: Date.now() + 1_200 });
     } else {
-      Dialog.alert(gt`Could not copy`, gt`Try again.`);
+      Dialog.alert(gt`could not copy`, gt`Try again.`);
     }
   };
   return (
@@ -176,7 +176,7 @@ function ModelRow({ model }: { readonly model: TextGeneratorModelRow }) {
           />
         </View>
       }
-      accessibilityLabel={showsCopied ? gt`Copied` : gt`${{ name }}, copy model ID ${{ id }}`}
+      accessibilityLabel={showsCopied ? gt`copied` : gt`${{ name }}, copy model ID ${{ id }}`}
       onPress={() => void copy()}
     />
   );

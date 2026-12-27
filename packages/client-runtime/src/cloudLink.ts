@@ -130,7 +130,7 @@ export const readCloudLinkState = Effect.fn("cloudLink.readCloudLinkState")(func
     {
       message: msg("Could not read environment cloud link state."),
       withDetail: ({ detail }: { detail: string }) =>
-        msg`Could not read environment cloud link state: ${{ detail }}`,
+        msg`could not read environment cloud link state: ${{ detail }}`,
     },
   );
 });
@@ -203,7 +203,7 @@ const preparedEndpoint = (target: CloudLinkTarget, m: M) =>
       environmentApiError({
         message: msg("Could not reach the environment."),
         withDetail: ({ detail }: { detail: string }) =>
-          msg`Could not reach the environment: ${{ detail }}`,
+          msg`could not reach the environment: ${{ detail }}`,
       }),
     ),
     Effect.flatMap(
@@ -237,7 +237,7 @@ const checkCloudReachability = Effect.fn("linkEnvironment.checkCloudReachability
       {
         message: msg("Could not check T3 Connect."),
         withDetail: ({ detail }: { detail: string }) =>
-          msg`Could not check T3 Connect: ${{ detail }}`,
+          msg`could not check T3 Connect: ${{ detail }}`,
       },
     );
   },
@@ -260,7 +260,7 @@ const updateCloudPreferences = Effect.fn("linkEnvironment.updateCloudPreferences
       {
         message: msg("Could not update environment cloud preferences."),
         withDetail: ({ detail }: { detail: string }) =>
-          msg`Could not update environment cloud preferences: ${{ detail }}`,
+          msg`could not update environment cloud preferences: ${{ detail }}`,
       },
     );
   },
@@ -287,7 +287,7 @@ export const unlinkEnvironmentFromCloud = Effect.fn("linkEnvironment.unlinkEnvir
       {
         message: msg("Could not unlink the environment from cloud."),
         withDetail: ({ detail }: { detail: string }) =>
-          msg`Could not unlink the environment from cloud: ${{ detail }}`,
+          msg`could not unlink the environment from cloud: ${{ detail }}`,
       },
       input.throughTunnel === true ? TUNNEL_UNLINK_TIMEOUT_MS : CLOUD_LINK_REQUEST_TIMEOUT_MS,
     );
@@ -390,7 +390,7 @@ const linkEnvironmentToCloud = Effect.fn("linkEnvironment.linkEnvironmentToCloud
     {
       message: msg("Could not obtain environment link proof."),
       withDetail: ({ detail }: { detail: string }) =>
-        msg`Could not obtain environment link proof: ${{ detail }}`,
+        msg`could not obtain environment link proof: ${{ detail }}`,
     },
   );
   const link = yield* relayClient
@@ -441,7 +441,7 @@ const linkEnvironmentToCloud = Effect.fn("linkEnvironment.linkEnvironmentToCloud
     {
       message: msg("Could not configure environment relay access."),
       withDetail: ({ detail }: { detail: string }) =>
-        msg`Could not configure environment relay access: ${{ detail }}`,
+        msg`could not configure environment relay access: ${{ detail }}`,
     },
   );
 });
@@ -686,7 +686,7 @@ export function cloudLinkChangeFailure(change: CloudLinkChange, resolve: M): str
         (change.reason === undefined ? null : resolve(change.reason)) ??
         relayFailureReason(change.cause, resolve) ??
         thrownErrorMessage(change.cause, resolve) ??
-        resolve(msg("Could not update T3 Connect access."))
+        resolve(msg("could not update T3 Connect access."))
       );
   }
 }

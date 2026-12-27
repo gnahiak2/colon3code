@@ -1361,12 +1361,12 @@ describe("buildThreadFeed", () => {
       ]).flatMap((entry) => (entry.type === "activity-group" ? entry.activities : []))[0]!;
 
     const running = activityFor("running");
-    expect(workEntryRowLabel(running.workEntry)).toBe("Retrying provider (2)");
+    expect(workEntryRowLabel(running.workEntry)).toBe("retrying provider (2)");
     expect(workEntryRowLabel(running.workEntry, true)).toBe(
       `${message} Waiting 3600s before retry.`,
     );
     const recovered = activityFor("completed");
-    expect(workEntryRowLabel(recovered.workEntry)).toBe("Provider recovered (2 retries)");
+    expect(workEntryRowLabel(recovered.workEntry)).toBe("provider recovered (2 retries)");
   });
 
   it("names the fold that hides a progress message, with or without a run", () => {
@@ -4212,7 +4212,7 @@ it("names the running command while a Read sent with it waits its turn", () => {
 
   expect(feed.find((entry) => entry.type === "work-toggle")).toMatchObject({
     live: true,
-    summary: "Running vp",
+    summary: "running vp",
   });
 });
 

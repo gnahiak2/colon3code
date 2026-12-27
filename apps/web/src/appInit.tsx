@@ -307,7 +307,7 @@ export function startAppServices(): AppRouter {
       const panel = document.getElementById("boot-shell-progress");
       if (!panel) return;
       const m = await getMessages();
-      panel.dataset.connecting = m(msg("Connecting to environment"));
+      panel.dataset.connecting = m(msg("connecting to environment"));
     };
     void writeConnectionLabel();
     void ensureClientSettingsHydrated().then(writeConnectionLabel, () => undefined);

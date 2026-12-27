@@ -252,7 +252,7 @@ export function HtmlRenderWebView(props: {
           onPress={() => {
             if (selected.length > ASSISTANT_CITATION_MAX_TEXT_LENGTH) {
               Dialog.alert(
-                gt`Quote is too long`,
+                gt`quote is too long`,
                 gt`Select up to ${{ max: ASSISTANT_CITATION_MAX_TEXT_LENGTH.toLocaleString(locale) }} characters to cite.`,
               );
               return;
@@ -262,7 +262,7 @@ export function HtmlRenderWebView(props: {
         >
           <Text className="text-foreground">{gt({
             context: "verb, quote selected text",
-          })`Cite`}</Text>
+          })`cite`}</Text>
         </Pressable>
       ) : null}
       {loaded ? null : (

@@ -298,15 +298,15 @@ it("reports a first send that stopped because the user left, and keeps the draft
     expect(app.router.state.location.pathname).toBe(`/${ENVIRONMENT_ID}/${other.id}`),
   );
   workspace.resolve({ envMode: "worktree", startFromOrigin: false });
-  await expect.element(page.getByText("Message not sent")).toBeVisible();
-  await userEvent.click(page.getByRole("button", { name: "Open draft", exact: true }));
+  await expect.element(page.getByText("message not sent")).toBeVisible();
+  await userEvent.click(page.getByRole("button", { name: "open draft", exact: true }));
   await expect.element(editor).toHaveTextContent("send after leaving");
   expect(launch).not.toHaveBeenCalled();
 
   await userEvent.click(editor);
   await userEvent.keyboard("{Enter}");
   await vi.waitFor(() => expect(launch).toHaveBeenCalledOnce());
-  await expect.element(page.getByText("Message not sent")).not.toBeInTheDocument();
+  await expect.element(page.getByText("message not sent")).not.toBeInTheDocument();
 });
 
 it("a waiting send follows Auto balance to another machine, but not a project switch", async () => {
@@ -382,7 +382,7 @@ it("a waiting send follows Auto balance to another machine, but not a project sw
   busy = ENVIRONMENT_ID;
   await userEvent.keyboard("{Enter}");
   await vi.waitFor(() => expect(launchedOn).toEqual([other]));
-  expect(page.getByText("Message not sent").query()).toBeNull();
+  expect(page.getByText("message not sent").query()).toBeNull();
 
   using _files = answerRpc(WS_METHODS.projectsReadFile, () =>
     Effect.succeed({
@@ -1933,7 +1933,7 @@ it("the Cite shortcut quotes HTML preview text when the last input in the chat w
   await userEvent.click(page.getByText("ran the tests"));
   await userEvent.dblClick(chart, { position: { x: 20, y: 10 } });
   await expect
-    .element(page.getByRole("button", { name: "Cite selection in composer" }))
+    .element(page.getByRole("button", { name: "cite selection in composer" }))
     .toBeVisible();
   await vi.waitFor(() => expect(canCite).toBe(true));
 

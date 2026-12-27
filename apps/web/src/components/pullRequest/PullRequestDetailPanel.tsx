@@ -1903,7 +1903,7 @@ export function PullRequestDetailPanel({
                 mergeBlockedReason={
                   mergeBlockedReason ??
                   (primaryAction === "merge" && detail.unresolvedThreadsBlockMerge
-                    ? gt`Resolve all threads before merging`
+                    ? gt`resolve all threads before merging`
                     : null)
                 }
                 pullRequestKey={pullRequestKey}

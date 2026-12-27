@@ -942,7 +942,7 @@ export function CodexManagedRuntimeFields({
         title={gt`command`}
         description={gt`The copy of Codex that :3 Code installed.`}
         path={installation.data?.executablePath}
-        missing={installation.error ? gt`could not read runtime path` : gt`Not installed`}
+        missing={installation.error ? gt`could not read runtime path` : gt`not installed`}
       />
       <ManagedPathRow
         title={gt`config folder`}

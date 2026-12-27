@@ -133,9 +133,9 @@ export async function runDeviceRevoke(
     return;
   }
   Dialog.alert(failure.title, failure.message, [
-    { text: m(msg("Close")), style: "cancel" },
+    { text: m(msg("close")), style: "cancel" },
     {
-      text: m(msg("Try again")),
+      text: m(msg("try again")),
       onPress: () =>
         void runDeviceRevoke(
           revocation,
@@ -168,16 +168,16 @@ export async function confirmRevokeOthers(
     const failure = otherClientsRevocationFailure(outcome, m);
     if (failure === null) return;
     Dialog.alert(failure.title, failure.message, [
-      { text: m(msg("Close")), style: "cancel" },
+      { text: m(msg("close")), style: "cancel" },
       {
-        text: m(msg("Try again")),
+        text: m(msg("try again")),
         onPress: () => void run(outcome.failed.map(({ environment }) => environment)),
       },
     ]);
   };
   await Dialog.confirm({
     ...otherClientsRevocationCopy(environments, m),
-    confirmText: m(msg("Sign out")),
+    confirmText: m(msg("sign out")),
     destructive: true,
     onConfirm: () => void run(environments),
   });
@@ -192,7 +192,7 @@ export async function reviewAccessRequest({ name, link, places }: AccessClientRo
   const note = waitingDevicesNote(environment);
   if (note !== null) {
     const code = link.connectDeviceRequest?.verificationCode ?? "";
-    Dialog.alert(name, [m(msg`Code ${{ code }}`), m(note)].join("\n\n"));
+    Dialog.alert(name, [m(msg`code ${{ code }}`), m(note)].join("\n\n"));
     return;
   }
   const event = AsyncResult.getOrElse(

@@ -3860,7 +3860,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
             {scopedProjectGroups.length > 0 && !showEmptyState ? (
               <div className="mt-1 flex px-2">
                 <SharedTooltipTrigger
-                  label={<T>Show all projects</T>}
+                  label={<T>show all projects</T>}
                   render={
                     <Button
                       variant="outline"
@@ -3875,7 +3875,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                   }
                 >
                   <span className="sr-only">
-                    <T>Show all projects</T>
+                    <T>show all projects</T>
                   </span>
                   <ListFilterIcon aria-hidden />
                   <span className="truncate" dir="auto">

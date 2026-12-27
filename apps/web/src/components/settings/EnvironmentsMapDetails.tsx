@@ -628,7 +628,7 @@ function Reconnect({ environment }: { readonly environment: EnvironmentPresentat
         disabled={phase === "connecting"}
         onClick={signInMissing ? retryClerkLoad : () => void retryNow(environment.environmentId)}
       >
-        {signInMissing ? gt`Reload` : gt`Reconnect`}
+        {signInMissing ? gt`reload` : gt`reconnect`}
       </Button>
     </div>
   );

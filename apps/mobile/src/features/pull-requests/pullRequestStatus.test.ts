@@ -53,7 +53,7 @@ describe("mobile overview review status", () => {
       { reviewers: [author] },
       { ...activity([{ ...approved, approvalConfirmed: false }]), currentApprovers: [author] },
     );
-    expect(partial.title).toBe("Approved by julius");
+    expect(partial.title).toBe("approved by julius");
     const result = pullRequestReviewSummary(
       { reviewers: [author] },
       {

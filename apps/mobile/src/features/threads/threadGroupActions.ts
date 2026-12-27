@@ -198,6 +198,6 @@ export function runThreadGroupHeadingAction(
       if (typeof choice !== "string") void actions.snoozeThreads(plan.threads, choice.snoozedUntil);
       return;
     case "cannot-snooze":
-      Dialog.alert(m(msg("Could not snooze group")), m(plan.reason));
+      Dialog.alert(m(msg("could not snooze group")), m(plan.reason));
   }
 }

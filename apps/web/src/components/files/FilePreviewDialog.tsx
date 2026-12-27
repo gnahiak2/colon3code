@@ -228,7 +228,7 @@ export function FilePreviewDialogHost(props: {
                 onClick={() => openInPanel(file.relativePath, file.line)}
               >
                 <PanelRightIcon />
-                <T>Open in panel</T>
+                <T>open in panel</T>
               </Button>
             </div>
             <FileLinkOpenerContext value={openFileLinkFromChat}>

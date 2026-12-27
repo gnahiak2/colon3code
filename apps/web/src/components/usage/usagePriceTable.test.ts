@@ -108,8 +108,8 @@ describe("price table edits", () => {
       usagePriceTableErrors([target("a", {}), target("b", {})], [newRow, notANumber], "en"),
     ).toEqual(
       new Map([
-        ["new:1", { message: "Output is required.", incomplete: true }],
-        ["new:2", { message: "Use non-negative numbers for prices.", incomplete: false }],
+        ["new:1", { message: "output is required.", incomplete: true }],
+        ["new:2", { message: "prices need to be zero or more ^w^", incomplete: false }],
       ]),
     );
     const errors = usagePriceTableErrors(
@@ -119,7 +119,7 @@ describe("price table edits", () => {
     );
     expect(errors.get("model:example")).toEqual({
       message:
-        'Input is required on a and c. b maps this model. Remove it from "Apply to" or clear its mapping first.',
+        'input is required on a and c. b maps this model. Remove it from "apply to" or clear its mapping first.',
       incomplete: false,
     });
   });

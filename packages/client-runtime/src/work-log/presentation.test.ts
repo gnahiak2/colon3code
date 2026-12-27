@@ -192,7 +192,7 @@ describe("resolveWorkEntryToolPresentation", () => {
         toolLifecycleStatus: "completed",
         toolData: { input, output: compactDynamicToolOutput(output) },
       })?.displayName;
-    expect(watchCall({ watching: true })).toBe("Watching PR #12");
+    expect(watchCall({ watching: true })).toBe("watching PR #12");
     expect(watchCall({ watching: false, state })).not.toMatch(/^Watching/);
     const group = summarizeToolGroup([
       {
@@ -315,11 +315,11 @@ describe("summarizeToolGroup steps that did not happen", () => {
     step("command_execution", status, { structuredPayload: commandItem(fields) });
 
   it.each<[string, ReadonlyArray<WorkLogPresentationEntry>]>([
-    ["Tried to change 2 files", [edit("a", "failed"), edit("b", "declined"), edit("a", "failed")]],
-    ["Changed 1 file", [edit("a", "failed"), edit("b", "failed"), edit("a", "completed")]],
-    ["Changed 3 files", [edit("a", "inProgress"), edit("b", "stopped"), edit("c")]],
-    ["Tried to run 1 command", [command("failed", { toolNonExecutionKind: "user-rejected" })]],
-    ["Ran 1 command", [command("failed", { exitCode: 1 }), command("declined")]],
+    ["tried to change 2 files", [edit("a", "failed"), edit("b", "declined"), edit("a", "failed")]],
+    ["scratched a file", [edit("a", "failed"), edit("b", "failed"), edit("a", "completed")]],
+    ["scratched 3 files", [edit("a", "inProgress"), edit("b", "stopped"), edit("c")]],
+    ["tried to run 1 command", [command("failed", { toolNonExecutionKind: "user-rejected" })]],
+    ["pounced on a command", [command("failed", { exitCode: 1 }), command("declined")]],
   ])("says %s", (summary, entries) => {
     expect(summarizeToolGroup(entries).summary).toBe(summary);
   });

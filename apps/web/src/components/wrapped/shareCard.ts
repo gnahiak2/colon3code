@@ -14,7 +14,6 @@ import {
   formatHourLabel,
   type Rect,
   type Scene,
-  T3_MARK,
   text,
 } from "./scene";
 import * as format from "./format";
@@ -92,17 +91,8 @@ export function buildShareCard(
   const nameDim = frame === "light" ? "rgba(11,13,18,.62)" : "rgba(244,239,230,.66)";
   const nameSize = capH / CAP_HEIGHT;
   const nameBase = edge + (band - capH) / 2 - 7 + capH;
-  const markScale = capH / T3_MARK.h;
-  const codeX = edge + 8 + T3_MARK.w * markScale + capH * 0.3;
-  o.push({
-    k: "mark",
-    mark: T3_MARK,
-    x: edge + 8,
-    y: nameBase - capH,
-    scale: markScale,
-    fill: nameInk,
-  });
-  o.push(text(codeX, nameBase, "Code", nameSize, 600, nameInk, { track: NAME_TRACK }));
+  // The fork's name in place of upstream's T3 mark.
+  o.push(text(edge + 8, nameBase, ":3 Code", nameSize, 600, nameInk, { track: NAME_TRACK }));
   o.push(
     text(W - edge - 8, nameBase, copy.wrapped, port ? 40 : 34, 600, nameDim, {
       anchor: "end",

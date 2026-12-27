@@ -34,7 +34,7 @@ export function SessionPermissions({
     <>
       <ListActionRow
         icon="checkmark.circle"
-        label={gt`Your permissions`}
+        label={gt`your permissions`}
         onPress={() => setOpen((value) => !value)}
       />
       {open ? (

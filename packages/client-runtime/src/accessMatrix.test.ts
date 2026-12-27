@@ -149,8 +149,8 @@ describe("access clients", () => {
         places.map((p) => p.sessions.length),
       ]),
     ).toEqual([
-      ["cups", "laptop", [1, 1]],
       [":3 Code · cups", null, [1]],
+      ["cups", "laptop", [1, 1]],
     ]);
     expect(otherClientsRevocationCopy(environments, mSource).message).toContain(
       "Links from other machines stop working: cups.",

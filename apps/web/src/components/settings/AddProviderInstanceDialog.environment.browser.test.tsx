@@ -253,8 +253,8 @@ describe("AddProviderInstanceDialog environment routing", () => {
       if (argument) await type(`input[aria-label="argument ${index + 1}"]`, argument);
     }
     await click("advanced");
-    await click("Add variable");
-    await type('input[aria-label="Environment variable name 1"]', "DSH_PROFILE");
+    await click("add variable");
+    await type('input[aria-label="environment variable name 1"]', "DSH_PROFILE");
     await act(async () =>
       document
         .querySelector<HTMLButtonElement>(
@@ -262,7 +262,7 @@ describe("AddProviderInstanceDialog environment routing", () => {
         )!
         .click(),
     );
-    await type('input[aria-label="Environment variable value 1"]', "work");
+    await type('input[aria-label="environment variable value 1"]', "work");
     await click("add provider uwu");
 
     expect(settingsHooks.useMutation).toHaveBeenCalledWith(remoteEnvironmentId);

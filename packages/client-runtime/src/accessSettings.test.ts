@@ -59,7 +59,7 @@ describe("scopedSwitch", () => {
       [target("mac", true), target("mini", true), target("hetzner-1", false)],
       mSource,
     );
-    expect(state).toMatchObject({ value: false, note: "Mixed · off on hetzner-1" });
+    expect(state).toMatchObject({ value: false, note: "mixed · off on hetzner-1" });
     expect(names(state.writes(true))).toEqual(["hetzner-1"]);
   });
 
@@ -73,7 +73,7 @@ describe("scopedSwitch", () => {
       value: true,
       mixed: false,
       disabled: false,
-      note: "Can't change hetzner-1",
+      note: "can't change hetzner-1",
       details: "hetzner-1: Only there",
     });
     expect(names(state.writes(false))).toEqual(["mac"]);
@@ -92,7 +92,7 @@ describe("scopedSwitch", () => {
       mixed: false,
       disabled: true,
       note: "Locked",
-      details: "mac: On\nmini: Off",
+      details: "mac: on\nmini: off",
     });
   });
 });
@@ -277,7 +277,7 @@ describe("the managed tunnel", () => {
     const admin = [...PHONE, AuthRelayConfigureScope];
     const off = (publish: boolean) =>
       accessSettingTarget("tunnel", settings(use(relay), publish, admin))?.blocked.off;
-    expect(off(true)).toBe("Turn off Agent activity first");
+    expect(off(true)).toBe("turn off agent activity first");
     expect(off(false)).toBeNull();
   });
 });

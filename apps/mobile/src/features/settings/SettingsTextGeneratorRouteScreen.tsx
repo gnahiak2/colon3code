@@ -75,9 +75,9 @@ export function SettingsTextGeneratorRouteScreen({
     const last = editable.length === cells.length;
     const places = editable.map(({ environment }) => environment.label).join(", ");
     void Dialog.confirm({
-      title: gt`Remove ${{ label: page.name }}?`,
+      title: gt`remove ${{ label: page.name }}?`,
       message: gt`This deletes its API key on ${{ environments: places }}. What it writes goes back to the text generation model.`,
-      confirmText: gt`Remove`,
+      confirmText: gt`remove`,
       destructive: true,
       onConfirm: () => {
         setBusy("remove");
@@ -92,7 +92,7 @@ export function SettingsTextGeneratorRouteScreen({
   };
   const testProblem = tested?.problem ?? null;
   return (
-    <SettingsScreen title={page.name || gt`Text generator`}>
+    <SettingsScreen title={page.name || gt`text generator`}>
       <ScreenScrollView
         contentInsetAdjustmentBehavior="automatic"
         className="flex-1"
@@ -109,7 +109,7 @@ export function SettingsTextGeneratorRouteScreen({
           <>
             <SettingsSection separated footer={onlyLock === null ? undefined : m(onlyLock)}>
               <ScopedSettingSwitch
-                label={gt`Enabled`}
+                label={gt`enabled`}
                 targets={cells
                   .filter(({ environment }) => environment.online)
                   .map(({ environment, config, id }) => {
@@ -125,18 +125,18 @@ export function SettingsTextGeneratorRouteScreen({
                 }
               />
               <ListRow
-                label={gt`Connection`}
+                label={gt`connection`}
                 description={row.config.baseUrl}
                 oneLine
                 onPress={() =>
                   editable.length > 0
                     ? setEditing(row)
-                    : showReason(gt`Connection`, row.config.baseUrl)
+                    : showReason(gt`connection`, row.config.baseUrl)
                 }
               />
               {testable.length === 0 ? null : (
                 <ListRow
-                  label={gt`Models`}
+                  label={gt`models`}
                   onPress={() =>
                     navigation.navigate("SettingsTextGeneratorModels", { generatorKey: row.key })
                   }
@@ -147,24 +147,24 @@ export function SettingsTextGeneratorRouteScreen({
               <SettingsSection>
                 <ListActionRow
                   icon="checkmark.circle"
-                  label={busy === "test" ? gt`Testing…` : gt({ context: "verb" })`Test`}
+                  label={busy === "test" ? gt`testing…` : gt({ context: "verb" })`test`}
                   loading={busy === "test"}
                   disabled={busy !== null}
                   {...(testProblem === null
                     ? {
-                        description: tested === null ? gt`Asks a model for a few words` : gt`Works`,
+                        description: tested === null ? gt`Asks a model for a few words` : gt`works`,
                       }
-                    : { problem: gt`Test failed` })}
+                    : { problem: gt`test failed` })}
                   onPress={() =>
                     testProblem === null
                       ? void test()
-                      : showReason(gt`Test failed`, testProblem, () => void test())
+                      : showReason(gt`test failed`, testProblem, () => void test())
                   }
                 />
               </SettingsSection>
             )}
             {single ? null : (
-              <SettingsSection separated title={gt`Environments`}>
+              <SettingsSection separated title={gt`environments`}>
                 {sortMatrixEnvironments(row, environments).map((environment) => {
                   const lock = lockOf(environment);
                   return (
@@ -192,7 +192,7 @@ export function SettingsTextGeneratorRouteScreen({
                 <ListActionRow
                   icon="trash"
                   tone="danger"
-                  label={gt`Remove text generator`}
+                  label={gt`remove text generator`}
                   loading={busy === "remove"}
                   disabled={busy !== null}
                   onPress={remove}

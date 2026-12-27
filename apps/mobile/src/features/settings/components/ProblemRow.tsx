@@ -9,8 +9,8 @@ export function useReasonAlert() {
   const gt = useGT();
   return (title: string, reason: string, retry?: () => void) =>
     Dialog.alert(title, reason, [
-      { text: gt`Close`, style: "cancel" },
-      ...(retry === undefined ? [] : [{ text: gt`Try again`, onPress: retry }]),
+      { text: gt`close`, style: "cancel" },
+      ...(retry === undefined ? [] : [{ text: gt`try again`, onPress: retry }]),
     ]);
 }
 

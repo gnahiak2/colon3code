@@ -29,13 +29,13 @@ export async function copyFileToClipboard(
   if (environmentId === null || environmentId !== readHostEnvironmentId()) {
     toast = toastManager.add({
       type: "loading",
-      title: m(msg("Downloading file…")),
+      title: m(msg("downloading file…")),
       description: m(msg("You can paste it when the download finishes.")),
     });
   } else {
     timer = setTimeout(() => {
       if (copy !== latestCopy) return;
-      toast = toastManager.add({ type: "loading", title: m(msg("Copying file…")) });
+      toast = toastManager.add({ type: "loading", title: m(msg("copying file…")) });
     }, 300);
   }
   try {
@@ -63,7 +63,7 @@ export async function copyFileToClipboard(
     toastManager.add({
       id: toast,
       type: "success",
-      title: m(msg("File copied")),
+      title: m(msg("file copied")),
       description: file.name,
     });
   } catch (cause) {
@@ -75,7 +75,7 @@ export async function copyFileToClipboard(
     toastManager.add({
       id: toast,
       type: "error",
-      title: m(msg("Could not copy file")),
+      title: m(msg("aw, couldn't copy file 3:")),
       description: errorDisplayMessage(cause, m) ?? m(msg("Please try again.")),
     });
   }

@@ -87,7 +87,7 @@ export function settleFormSave<Environment extends MatrixEnvironment, Draft>(
   };
 }
 
-const NOT_CONNECTED = msg("Not connected");
+const NOT_CONNECTED = msg("not connected");
 
 export interface FormEnvironment<Environment extends MatrixEnvironment> {
   readonly environment: Environment;

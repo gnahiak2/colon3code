@@ -201,7 +201,7 @@ function InstanceSessionManagement(
     const generation = projectGeneration.current;
     const result = await list?.load(listSessions, cursor);
     if (result && generation === projectGeneration.current) {
-      reportFailure(gt`Could not list ACP sessions`, result, m);
+      reportFailure(gt`couldn't list ACP sessions 3:`, result, m);
     }
   };
 
@@ -234,7 +234,7 @@ function InstanceSessionManagement(
       return;
     const result = await list?.deleteSession(session, deleteSession);
     if (result && generation === projectGeneration.current) {
-      reportFailure(gt`Could not delete ACP session`, result, m);
+      reportFailure(gt`couldn't delete ACP session 3:`, result, m);
     }
   };
 

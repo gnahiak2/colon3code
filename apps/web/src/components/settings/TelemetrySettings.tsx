@@ -153,8 +153,8 @@ function TelemetryChangeDialog({
         <AlertDialogHeader>
           <AlertDialogTitle>
             {tier === "off"
-              ? gt`Turn telemetry off?`
-              : gt`Use ${{ level: m(TIER_LABELS[tier]) }} telemetry?`}
+              ? gt`turn telemetry off?`
+              : gt`use ${{ level: m(TIER_LABELS[tier]) }} telemetry?`}
           </AlertDialogTitle>
           <AlertDialogDescription>
             {m(tier === "off" ? OFF_CONFIRMATION : TIER_DESCRIPTIONS[tier])}
@@ -164,7 +164,7 @@ function TelemetryChangeDialog({
           {raised.length > 0 ? (
             <fieldset>
               <legend className="pb-1 text-xs text-muted-foreground">
-                <T>Also send more from</T>
+                <T>also send more from</T>
               </legend>
               {raised.map((host) => (
                 <label
@@ -194,10 +194,10 @@ function TelemetryChangeDialog({
         </div>
         <AlertDialogFooter>
           <AlertDialogClose disabled={saving} render={<Button variant="outline" />}>
-            <T>Cancel</T>
+            <T>cancel</T>
           </AlertDialogClose>
           <Button disabled={saving} onClick={confirm}>
-            {tier === "off" ? gt`Turn off` : gt`Use ${{ level: m(TIER_LABELS[tier]) }}`}
+            {tier === "off" ? gt`turn off` : gt`use ${{ level: m(TIER_LABELS[tier]) }}`}
           </Button>
         </AlertDialogFooter>
       </AlertDialogPopup>
@@ -256,7 +256,7 @@ export function TelemetrySettings() {
           {lock !== null
             ? `${note(lock)}.`
             : tier === null
-              ? gt`Loading…`
+              ? gt`loading…`
               : m(TIER_DESCRIPTIONS[tier])}{" "}
           <a
             className="underline underline-offset-2 hover:text-foreground"
@@ -264,7 +264,7 @@ export function TelemetrySettings() {
             target="_blank"
             rel="noreferrer noopener"
           >
-            <T>Learn more</T>
+            <T>learn more</T>
           </a>
         </>
       }
@@ -278,7 +278,7 @@ export function TelemetrySettings() {
               if (chosen !== undefined) choose(chosen);
             }}
           >
-            <SelectTrigger size="sm" className="w-full min-w-0" aria-label={gt`Telemetry level`}>
+            <SelectTrigger size="sm" className="w-full min-w-0" aria-label={gt`telemetry level`}>
               <SelectValue>{tier === null ? null : m(TIER_LABELS[tier])}</SelectValue>
             </SelectTrigger>
             <SelectPopup align="end" alignItemWithTrigger={false}>
@@ -302,7 +302,7 @@ export function TelemetrySettings() {
           {differing.length > 0 ? <HostList hosts={differing} /> : null}
           {canApplyAgain ? (
             <Button variant="outline" size="xs" onClick={() => choose(tier)}>
-              <T>Apply everywhere</T>
+              <T>apply everywhere</T>
             </Button>
           ) : null}
         </div>

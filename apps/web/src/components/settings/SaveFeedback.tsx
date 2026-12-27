@@ -49,17 +49,17 @@ export function SaveMark({
   return (
     <span className="relative inline-block h-5 w-0 align-top font-normal">
       <span role="status" className="sr-only">
-        {status === "saved" ? gt`Saved` : status === "failed" ? gt`Not saved` : null}
+        {status === "saved" ? gt`saved` : status === "failed" ? gt`not saved` : null}
       </span>
       <span className="absolute inset-y-0 start-2 inline-flex items-center gap-1.5 whitespace-nowrap text-xs">
         {status === "failed" ? (
           <>
             <span aria-hidden className="text-destructive">
-              <T>Not saved</T>
+              <T>not saved</T>
             </span>
             {onRetry ? (
               <Button size="micro" variant="outline" onClick={onRetry}>
-                <T>Try again</T>
+                <T>try again</T>
               </Button>
             ) : null}
           </>
@@ -69,7 +69,7 @@ export function SaveMark({
             aria-hidden
             className="text-muted-foreground transition-opacity delay-400 starting:opacity-0"
           >
-            <T>Saving…</T>
+            <T>saving…</T>
           </span>
         ) : (
           <span
@@ -80,7 +80,7 @@ export function SaveMark({
             )}
           >
             <CheckIcon className="size-3" />
-            <T>Saved</T>
+            <T>saved</T>
           </span>
         )}
       </span>

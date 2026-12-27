@@ -78,7 +78,7 @@ export function SettingsAccessRouteScreen({
   const offline = offlineAccessNote(environments);
   return (
     <AccessPage
-      title={gt`Sharing & access`}
+      title={gt`sharing & access`}
       subtitle={
         selectedTargets.length === 1 && availableTargets.length > 1
           ? selectedTargets[0]!.label
@@ -101,7 +101,7 @@ export function SettingsAccessRouteScreen({
           <AccessSettingsSection environments={online}>
             <ListRow
               icon="person.crop.circle"
-              label={gt`Your permissions`}
+              label={gt`your permissions`}
               {...(summary === null ? {} : { detail: messages(summary) })}
               onPress={() => pushSettingsPage(navigation, "SettingsAccessPermissions")}
             />
@@ -120,7 +120,7 @@ export function SettingsAccessPermissionsRouteScreen() {
   const { availableTargets } = useSettingsEnvironmentFilter();
   const online = useAccessClients().environments.filter((environment) => environment.online);
   return (
-    <AccessPage title={gt`Your permissions`} menus={[menu]}>
+    <AccessPage title={gt`your permissions`} menus={[menu]}>
       {online.length === 0 ? (
         <Text className="px-2 text-base text-foreground-muted">
           {availableTargets.length === 0
@@ -164,7 +164,7 @@ function Clients({ environments, rows }: ReturnType<typeof useAccessClients>) {
   );
   return (
     <EnvironmentMatrix
-      title={gt`Clients`}
+      title={gt`clients`}
       rows={rows}
       environments={accessColumns(environments)}
       renderIcon={(row: AccessClientRow) => (
@@ -205,7 +205,7 @@ function Clients({ environments, rows }: ReturnType<typeof useAccessClients>) {
 function NewPairingLink(props: { readonly environments: ReadonlyArray<AccessEnvironment> }) {
   const gt = useGT();
   const navigation = useNavigation();
-  const label = gt`New pairing link`;
+  const label = gt`new pairing link`;
   const open = (environmentId: EnvironmentId) =>
     navigation.navigate("SettingsPairingLink", { environmentId });
   const [first, ...rest] = props.environments;
@@ -215,7 +215,7 @@ function NewPairingLink(props: { readonly environments: ReadonlyArray<AccessEnvi
   }
   return (
     <Menu
-      title={gt`Environment`}
+      title={gt`environment`}
       actions={props.environments.map((environment) => ({
         id: environment.environmentId,
         title: environment.label,
@@ -253,8 +253,8 @@ function RevokeOthers(props: {
       <ListActionRow
         icon="xmark.circle"
         tone="danger"
-        label={gt`Sign out all other clients`}
-        description={busy ? gt`Signing out…` : messages(otherClientsScope(targets))}
+        label={gt`sign out all other clients`}
+        description={busy ? gt`signing out…` : messages(otherClientsScope(targets))}
         oneLine
         loading={busy}
         onPress={() => void confirmRevokeOthers(targets, setBusy)}
@@ -284,17 +284,17 @@ function UnreadAccess(props: { readonly environments: ReadonlyArray<AccessEnviro
           title={label}
           note={{
             tone: "muted",
-            text: retrying ? gt`Checking…` : gt`Couldn't check who has access`,
+            text: retrying ? gt`checking…` : gt`couldn't check who has access`,
           }}
           chevron
           disabled={retrying}
           onPress={() =>
             Dialog.alert(
-              gt`Couldn't check who has access`,
+              gt`couldn't check who has access`,
               errorDisplayMessage(failure?.error, messages) ?? gt`The environment request failed.`,
               [
-                { text: gt`Close`, style: "cancel" },
-                { text: gt`Try again`, onPress: () => refreshAccess(environmentId) },
+                { text: gt`close`, style: "cancel" },
+                { text: gt`try again`, onPress: () => refreshAccess(environmentId) },
               ],
             )
           }

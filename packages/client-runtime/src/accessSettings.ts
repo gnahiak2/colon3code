@@ -54,28 +54,28 @@ export const ACCESS_SETTINGS: ReadonlyArray<{
 }> = [
   {
     id: "approval",
-    label: msg("Require approval"),
-    description: msg("New T3 Connect devices wait"),
+    label: msg("require approval"),
+    description: msg("new T3 Connect devices wait"),
   },
   {
     id: "tunnel",
-    label: msg("Managed tunnel"),
-    description: msg("Connect from any network"),
+    label: msg("managed tunnel"),
+    description: msg("connect from any network"),
   },
   {
     id: "preview",
-    label: msg("Preview tunnel"),
-    description: msg("Open local servers elsewhere"),
+    label: msg("preview tunnel"),
+    description: msg("open local servers elsewhere"),
   },
   {
     id: "activity",
-    label: msg("Agent activity"),
-    description: msg("Send it to your phones"),
+    label: msg("agent activity"),
+    description: msg("send it to your phones"),
   },
   {
     id: "webhooks",
-    label: msg("Hold webhooks"),
-    description: msg("Deliver them when it's back"),
+    label: msg("hold webhooks"),
+    description: msg("deliver them when it's back"),
   },
 ];
 
@@ -228,8 +228,8 @@ const policyLock = (
     ? msg`Managed by ${{ organization: policy.organization }}.`
     : null;
 
-const NOT_YOURS = msg("You don't have permission");
-const HOST_ONLY = msg("Turn it on at the computer");
+const NOT_YOURS = msg("you don't have permission");
+const HOST_ONLY = msg("turn it on at the computer");
 
 /**
  * An environment's value for a switch, or null where the switch means nothing: an older server
@@ -302,7 +302,7 @@ function reportedTarget(
               ? denied
               : publish &&
                   (input.connection.throughTunnel || relinks({ managedTunnel: false, publish }))
-                ? msg("Turn off Agent activity first")
+                ? msg("turn off agent activity first")
                 : null),
         },
       };
@@ -349,7 +349,7 @@ export function tunnelOffQuestion(
   );
   if (lost.length === 0 && final.length === 0) return null;
   return {
-    title: resolve(msg("Turn off the managed tunnel?")),
+    title: resolve(msg("turn off the managed tunnel?")),
     message: [
       ...(lost.length === 0
         ? []
@@ -362,7 +362,7 @@ export function tunnelOffQuestion(
             ),
           ]),
     ].join(" "),
-    confirm: resolve(msg("Turn off")),
+    confirm: resolve(msg("turn off")),
   };
 }
 
@@ -389,7 +389,7 @@ export const tunnelProblems = (
       {
         environmentId,
         label,
-        message: [found.reason, found.hint, resolve(msg`Fix: ${{ fix: found.fix }}`)]
+        message: [found.reason, found.hint, resolve(msg`fix: ${{ fix: found.fix }}`)]
           .filter(Boolean)
           .join("\n\n"),
         helpUrl: connectReachabilityHelpUrl(found.cause),

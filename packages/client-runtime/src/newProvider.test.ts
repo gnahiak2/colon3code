@@ -216,7 +216,7 @@ describe("new provider", () => {
     } as unknown as ServerProvider;
     expect(newProviderSignIn({ providers: [agent] }, sent)).toEqual({
       account: null,
-      status: { tone: "warning", title: "Needs attention", detail: agent.message },
+      status: { tone: "warning", title: "needs attention", detail: agent.message },
     });
     expect(newProviderAwaitsSignIn([{ providers: [agent] }], sent)).toBe(false);
     const signsIn = { ...agent, setup: { canInstall: false, canAuthenticate: true } };

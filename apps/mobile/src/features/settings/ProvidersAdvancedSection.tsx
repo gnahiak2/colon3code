@@ -43,18 +43,18 @@ export function ProvidersAdvancedSection({
   if (checks.length === 0) return null;
   return (
     <SettingsSection
-      title={gt({ context: "settings section" })`Advanced`}
+      title={gt({ context: "settings section" })`advanced`}
       separated
       footer={gt`For Claude threads over 200,000 tokens. “Before cache expires” is in beta.`}
     >
       <ScopedSettingSwitch
-        label={gt`Automatic updates`}
-        description={gt`While no agent is working`}
+        label={gt`automatic updates`}
+        description={gt`while no agent is working`}
         targets={autoUpdateTargets(online)}
         write={(environment, on) => update(environment, { autoUpdateProviders: on })}
       />
       <ScopedSettingChoice
-        label={gt`Status checks`}
+        label={gt`status checks`}
         targets={checks}
         options={statusCheckOptions(checks)}
         text={(seconds) => statusCheckLabel(seconds, m)}
@@ -63,7 +63,7 @@ export function ProvidersAdvancedSection({
         }
       />
       <ScopedSettingChoice
-        label={gt`Compact idle threads`}
+        label={gt`compact idle threads`}
         targets={idleCompactionTargets(online)}
         options={idleCompactionOptions(online)}
         text={(mode) => idleCompactionShortLabel(mode, m)}

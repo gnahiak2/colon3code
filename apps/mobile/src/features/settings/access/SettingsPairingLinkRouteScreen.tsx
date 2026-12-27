@@ -68,12 +68,12 @@ export function SettingsPairingLinkRouteScreen({
   });
   return (
     <SettingsScreen
-      title={gt`New pairing link`}
+      title={gt`new pairing link`}
       confirm={
         created !== null || form.unavailable !== null
           ? undefined
           : {
-              label: gt`Create link`,
+              label: gt`create link`,
               disabled: form.selected.length === 0,
               loading: form.creating,
               onPress: () => void form.create(),
@@ -223,28 +223,28 @@ function PairingLinkForm({ form }: { readonly form: ReturnType<typeof usePairing
     <>
       <SettingsSection problem={form.error ?? undefined} footer={gt`Works once, for one device.`}>
         <ListInputRow
-          label={gt`Label`}
-          accessibilityLabel={gt`Client label (optional)`}
+          label={gt`label`}
+          accessibilityLabel={gt`client label (optional)`}
           value={form.label}
           onChangeText={form.setLabel}
-          placeholder={gt`Optional`}
+          placeholder={gt`optional`}
           disabled={creating}
           returnKeyType="done"
         />
       </SettingsSection>
       <SettingsSection
-        title={gt`Permissions`}
+        title={gt`permissions`}
         footer={gt`Limit what the paired client can do.`}
         separated
       >
         <ListChoiceRow
-          label={gt({ context: "standard permission preset" })`Standard`}
+          label={gt({ context: "standard permission preset" })`standard`}
           selected={preset === "standard"}
           disabled={creating}
           onPress={() => setSelected(pairingScopePreset("standard", delegatable))}
         />
         <ListChoiceRow
-          label={gt`Read only`}
+          label={gt`read only`}
           selected={preset === "read-only"}
           disabled={creating}
           onPress={() => setSelected(pairingScopePreset("read-only", delegatable))}

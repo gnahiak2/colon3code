@@ -287,7 +287,7 @@ const SETTINGS_SEARCH_ITEMS = [
     scope: "project-defaults",
     searchTerms: [
       msg("automatic worktree cleanup"),
-      msg("Delete worktrees with deleted threads"),
+      msg("delete worktrees with deleted threads"),
       msg("delete merged worktrees"),
       msg("delete inactive worktrees"),
       msg("delete settled worktrees"),
@@ -313,8 +313,8 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/maintenance",
     scope: "environment-defaults",
     searchTerms: [
-      msg("Delete old browser artifacts"),
-      msg("Delete old rotated logs"),
+      msg("delete old browser artifacts"),
+      msg("delete old rotated logs"),
       msg(
         "disk storage delete old browser artifacts screenshots captures rotated logs cleanup retention",
       ),
@@ -332,11 +332,11 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("project overview"),
     to: "/settings/projects",
     searchTerms: [
-      msg("Project icon"),
-      msg("Checkouts"),
-      msg("Archive"),
+      msg("project icon"),
+      msg("checkouts"),
+      msg("archive"),
       msg({ context: "verb, archives a project" })`Archive`,
-      msg("Pin"),
+      msg("pin"),
       msg("Pinned projects come first in project pickers."),
       msg("name icon emoji image checkout remove delete"),
     ],
@@ -376,7 +376,7 @@ const SETTINGS_SEARCH_ITEMS = [
     id: "theme",
     title: msg("themes"),
     to: "/settings/appearance",
-    searchTerms: [msg("Colors & themes"), msg("appearance colors palette custom import")],
+    searchTerms: [msg("colors & themes"), msg("appearance colors palette custom import")],
     targetId: "appearance",
   },
   {
@@ -425,7 +425,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "sidebar-row-layout",
-    title: msg("Sidebar thread rows"),
+    title: msg("sidebar thread rows"),
     to: "/settings/appearance",
     searchTerms: [
       msg(
@@ -479,8 +479,8 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("code font"),
     to: "/settings/appearance",
     searchTerms: [
-      msg("Typography"),
-      msg("Monospace font"),
+      msg("typography"),
+      msg("monospace font"),
       msg("typography family size monospace code blocks diffs file previews"),
     ],
   },
@@ -516,7 +516,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "shared-panel-width",
-    title: msg("Shared panel width"),
+    title: msg("shared panel width"),
     to: "/settings/appearance",
     searchTerms: [msg("right side panel diff changes browser resize size every all threads")],
   },
@@ -556,7 +556,7 @@ const SETTINGS_SEARCH_ITEMS = [
     id: "auto-resume-limited-threads",
     title: msg("resume after usage limits"),
     to: "/settings/threads",
-    searchTerms: [msg("Usage limits"), msg("usage quota rate limit reset recover continue")],
+    searchTerms: [msg("usage limits"), msg("usage quota rate limit reset recover continue")],
   },
   {
     id: "working-shelf",
@@ -597,7 +597,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "broadcast-mode",
-    title: msg("Broadcast mode"),
+    title: msg("broadcast mode"),
     to: "/settings/labs",
     searchTerms: [msg("streaming screen sharing privacy secrets")],
   },
@@ -610,7 +610,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "fold-background-updates",
-    title: msg("Fold background updates"),
+    title: msg("fold background updates"),
     to: "/settings/labs",
     searchTerms: [msg("beta collapse hide subagent review pull request watch status replies chat")],
   },
@@ -620,7 +620,7 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("open threads at your last message"),
     to: "/settings/chat",
     searchTerms: [
-      msg("Opening threads"),
+      msg("opening threads"),
       msg("scroll position anchor jump bottom end last message reply start reading"),
     ],
   },
@@ -663,20 +663,20 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "shared-threads",
-    title: msg("Shared threads"),
+    title: msg("shared threads"),
     to: "/settings/access",
     searchTerms: [msg("guest link stop sharing revoke end access")],
   },
   {
     id: "workflows-beta",
-    title: msg("Workflows"),
+    title: msg("workflows"),
     to: "/settings/labs",
     scope: "environment-defaults",
     searchTerms: [msg("beta workflow durable runs automation steps schedule webhook folder")],
   },
   {
     id: "workflow-skipped-runs",
-    title: msg("Skipped runs kept"),
+    title: msg("skipped runs kept"),
     to: "/settings/labs",
     // Shown only while workflows are on, so search lands on the switch that turns them on.
     targetId: "workflows-beta",
@@ -702,7 +702,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "delete-old-tool-calls",
-    title: msg("Delete old tool calls"),
+    title: msg("delete old tool calls"),
     to: "/settings/labs",
     scope: "environment-defaults",
     deleteOldToolCallsOnly: true,
@@ -720,17 +720,17 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "read-aloud",
-    title: msg("Read aloud"),
+    title: msg("read aloud"),
     to: "/settings/voice",
     searchTerms: [
       msg("tts text to speech speak read aloud Grok OpenRouter ElevenLabs voice playback"),
-      msg("Speech provider"),
-      msg("Models"),
+      msg("speech provider"),
+      msg("models"),
       msg({ context: "text-to-speech model setting" })`Model`,
-      msg("Speed"),
-      msg("Skip code blocks"),
+      msg("speed"),
+      msg("skip code blocks"),
       msg({ context: "noun, a sample of the voice" })`Preview`,
-      msg("Word timing"),
+      msg("word timing"),
     ],
   },
   {
@@ -753,7 +753,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "speech-translate-to-english",
-    title: msg("Translate to English"),
+    title: msg("translate to English"),
     to: "/settings/voice",
   },
   {
@@ -761,7 +761,7 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("dictionary"),
     to: "/settings/voice",
     searchTerms: [
-      msg("Your dictionary"),
+      msg("your dictionary"),
       msg("speech voice transcription vocabulary names glossary alias"),
     ],
   },
@@ -805,7 +805,7 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("clean up transcripts"),
     to: "/settings/voice",
     searchTerms: [
-      msg("Cleanup"),
+      msg("cleanup"),
       msg("speech transcription polish clean provider prompt post-processing"),
     ],
   },
@@ -832,9 +832,9 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("transcription hardware and model unloading"),
     to: "/settings/voice",
     searchTerms: [
-      msg("Unload model"),
-      msg("Model memory"),
-      msg("Unload now"),
+      msg("unload model"),
+      msg("model memory"),
+      msg("unload now"),
       msg("speech voice stt advanced gpu cpu acceleration memory unload idle"),
     ],
   },
@@ -860,7 +860,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "keep-running-in-tray",
-    title: msg("Keep running in tray"),
+    title: msg("keep running in tray"),
     to: "/settings/labs",
     searchTerms: [
       msg("beta system tray background close window minimize hide server agents remote"),
@@ -872,7 +872,7 @@ const SETTINGS_SEARCH_ITEMS = [
     id: "auto-settle-inactive-threads",
     title: msg("auto-settle inactive threads"),
     to: "/settings/threads",
-    searchTerms: [msg("Auto-settle"), msg("sidebar inactivity days no activity automatically")],
+    searchTerms: [msg("auto-settle"), msg("sidebar inactivity days no activity automatically")],
     requiresThreadAutoSettlement: true,
     scope: "project-defaults",
   },
@@ -887,7 +887,7 @@ const SETTINGS_SEARCH_ITEMS = [
     id: "auto-settle-merged-threads",
     title: msg("auto-settle merged threads"),
     to: "/settings/threads",
-    searchTerms: [msg("Auto-settle"), msg("pull request merge closed automatically sidebar")],
+    searchTerms: [msg("auto-settle"), msg("pull request merge closed automatically sidebar")],
     requiresThreadAutoSettlement: true,
     scope: "project-defaults",
   },
@@ -917,10 +917,10 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "notifications-only-when-needed",
-    title: msg("Only when a thread needs you"),
+    title: msg("only when a thread needs you"),
     to: "/settings/general",
     searchTerms: [
-      msg("Notifications"),
+      msg("notifications"),
       msg("notification sound quiet completion finished approval input failure"),
     ],
   },
@@ -929,7 +929,7 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("T3 Connect join requests"),
     to: "/settings/general",
     desktopOnly: true,
-    searchTerms: [msg("Notifications"), msg("Add machine")],
+    searchTerms: [msg("notifications"), msg("add machine")],
   },
   {
     id: "in-app-notifications",
@@ -939,10 +939,10 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "telemetry",
-    title: msg("Telemetry"),
+    title: msg("telemetry"),
     to: "/settings/general",
     searchTerms: [
-      msg("Privacy & telemetry"),
+      msg("privacy & telemetry"),
       msg(
         "privacy analytics usage data tracking opt out diagnostics crash reports off minimal full",
       ),
@@ -953,7 +953,7 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("language"),
     to: "/settings/general",
     searchTerms: [
-      msg("Display"),
+      msg("display"),
       msg(
         "locale translation english deutsch german español spanish français french português portuguese brasil brazilian chinese 中文 japanese 日本語 korean 한국어 russian русский swedish svenska sprache idioma langue 语言 言語 언어 язык",
       ),
@@ -964,16 +964,16 @@ const SETTINGS_SEARCH_ITEMS = [
     id: "usage-limits-show-used",
     title: msg("show usage consumed"),
     to: "/settings/general",
-    searchTerms: [msg("Display"), msg("usage limits bars direction used remaining quota percent")],
+    searchTerms: [msg("display"), msg("usage limits bars direction used remaining quota percent")],
   },
   {
     id: "time-format",
     title: msg("time format"),
     to: "/settings/general",
     searchTerms: [
-      msg("Display"),
+      msg("display"),
       msg("timestamp clock locale system browser os 12 hour 24 hour"),
-      msg("System default"),
+      msg("system default"),
       msg("12-hour"),
       msg("24-hour"),
     ],
@@ -983,7 +983,7 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("response streaming"),
     to: "/settings/threads",
     scope: "project-defaults",
-    searchTerms: [msg("Text generation"), msg("output token paragraph buffered wait turn legacy")],
+    searchTerms: [msg("text generation"), msg("output token paragraph buffered wait turn legacy")],
   },
   {
     id: "hide-whitespace-changes",
@@ -1053,7 +1053,7 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("open subagents and side chats in"),
     to: "/settings/chat",
     searchTerms: [
-      msg("Subagents and side chats"),
+      msg("subagents and side chats"),
       msg(
         "subagent side chat linked thread click right panel side panel main view command ctrl middle click",
       ),
@@ -1061,7 +1061,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "file-link-open-target",
-    title: msg("Open file links in"),
+    title: msg("open file links in"),
     to: "/settings/chat",
     searchTerms: [msg("click file path chip preview dialog popup modal right panel side panel")],
   },
@@ -1083,7 +1083,7 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/maintenance",
     scope: "project-defaults",
     searchTerms: [
-      msg("Updates"),
+      msg("updates"),
       msg(
         "resume running active interrupted work restart reboot machine crash desktop update automatically",
       ),
@@ -1171,7 +1171,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "terminal-close-confirmation",
-    title: msg("Terminal close confirmation"),
+    title: msg("terminal close confirmation"),
     to: "/settings/general",
     searchTerms: [msg("confirmations"), "ask before delete stop process shell console history"],
   },
@@ -1191,7 +1191,7 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/threads",
     scope: "project-defaults",
     searchTerms: [
-      msg("Text generation"),
+      msg("text generation"),
       msg("generated thread titles source control content default provider"),
     ],
   },
@@ -1201,7 +1201,7 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/threads",
     scope: "environment-defaults",
     searchTerms: [
-      msg("Text generation"),
+      msg("text generation"),
       msg(
         "tab complete autocomplete completion predict next prompt message claude codex ghost text",
       ),
@@ -1213,7 +1213,7 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/threads",
     scope: "project-defaults",
     searchTerms: [
-      msg("Text generation"),
+      msg("text generation"),
       msg("generated thread titles prompt custom style naming rename regenerate"),
     ],
   },
@@ -1269,14 +1269,14 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("diagnostics"),
     to: "/settings/maintenance",
     searchTerms: [
-      msg("Trace Diagnostics"),
-      msg("Span Logs"),
+      msg("trace diagnostics"),
+      msg("span logs"),
       msg("logs traces processes resource history failures spans cpu memory"),
-      msg("Live Processes"),
-      msg("Latest Failures"),
-      msg("Most Common Failures"),
-      msg("Slowest Spans"),
-      msg("Top Span Names"),
+      msg("live processes"),
+      msg("latest failures"),
+      msg("most common failures"),
+      msg("slowest spans"),
+      msg("top span names"),
       msg("resource monitor"),
       msg("host & collection"),
       msg("resource timeline"),
@@ -1286,7 +1286,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "agent-feedback",
-    title: msg("Agent feedback"),
+    title: msg("agent feedback"),
     to: "/settings/maintenance",
     scope: "environment-defaults",
     agentFeedbackOnly: true,
@@ -1298,7 +1298,7 @@ const SETTINGS_SEARCH_ITEMS = [
     id: "open-source-licenses",
     title: msg("open source licenses"),
     to: "/settings/about",
-    searchTerms: [msg("legal"), msg("Third-party notices")],
+    searchTerms: [msg("legal"), msg("third-party notices")],
   },
   {
     id: "keybindings",
@@ -1351,16 +1351,16 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("providers"),
     to: "/settings/providers",
     searchTerms: [
-      msg("Show in Usage"),
-      msg("Native sessions"),
+      msg("show in usage"),
+      msg("native sessions"),
       msg({ context: "settings field, the program a provider runs" })`Command`,
-      msg("Display name"),
+      msg("display name"),
       msg("ChatGPT account"),
       msg("ChatGPT usage"),
-      msg("Installation"),
-      msg("Launch settings"),
-      msg("Config folder"),
-      msg("Account folder"),
+      msg("installation"),
+      msg("launch settings"),
+      msg("config folder"),
+      msg("account folder"),
       msg(
         "agents cli codex claude cursor grok fx kiro opencode github copilot antigravity southbag code kevin google sign in sign out install subscription instances authentication api key models configuration binary path config directory codex_home shadow home endpoint arguments environment variables display name accent color custom favorite hidden auto compact native sessions import resume",
       ),
@@ -1416,7 +1416,7 @@ const SETTINGS_SEARCH_ITEMS = [
     scope: "environment",
     // One entry: Found in your agents is hidden from connections that can't add servers.
     searchTerms: [
-      msg("Found in your agents"),
+      msg("found in your agents"),
       msg("tools mcp server add edit remove sign in sign out oauth gateway connector token revoke"),
       msg("import mcp servers claude codex grok cursor kiro antigravity config"),
     ],
@@ -1427,7 +1427,7 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/browser",
     scope: "project-defaults",
     searchTerms: [
-      msg("Agent access"),
+      msg("agent access"),
       msg("allow disable enable open drive preview tools sessions project override"),
     ],
   },
@@ -1497,7 +1497,7 @@ const SETTINGS_SEARCH_ITEMS = [
     id: "browser-recording-frame-rate",
     title: msg("browser recording frame rate"),
     to: "/settings/browser",
-    searchTerms: [msg("Recordings")],
+    searchTerms: [msg("recordings")],
   },
   {
     id: "browser-recording-key-presses",
@@ -1522,7 +1522,7 @@ const SETTINGS_SEARCH_ITEMS = [
     title: msg("search engine"),
     to: "/settings/browser",
     searchTerms: [
-      msg("Custom search URL"),
+      msg("custom search URL"),
       msg("address bar duckduckgo google bing brave kagi ecosia custom url"),
     ],
   },
@@ -1576,8 +1576,8 @@ const SETTINGS_SEARCH_ITEMS = [
     to: "/settings/source-control",
     scope: "environment-defaults",
     searchTerms: [
-      msg("Source control providers"),
-      msg("Version Control"),
+      msg("source control providers"),
+      msg("version control"),
       msg("server environment"),
       `version control git ${SOURCE_CONTROL_HOST_TERMS} hosting integrations credentials scan server environment`,
     ],
@@ -1686,7 +1686,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "all-clients",
-    title: msg("Clients on every environment"),
+    title: msg("clients on every environment"),
     to: "/settings/access",
     searchTerms: [msg("devices browsers sessions access revoke last connected everywhere")],
   },

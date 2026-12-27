@@ -294,9 +294,9 @@ export function pairingLinkUnavailableMessage(
 
 export function revokedOtherClientsMessage(count: number, resolve: M = mSource): string {
   // Only sessions are counted, and an approved device can be revoked without having one.
-  if (count === 0) return resolve(msg("Revoked access for all other devices"));
+  if (count === 0) return resolve(msg("revoked access for all other devices"));
   return count === 1
-    ? resolve(msg("Revoked 1 other client"))
+    ? resolve(msg("revoked 1 other client"))
     : resolve(msg`${plural({ count }, { other: gtPart`Revoked ${{ count }} clients` })}`);
 }
 
@@ -377,10 +377,10 @@ export function togglePairingScopeSelection(
 export function pairingScopeHint(scope: AuthGrantScope, resolve: M = mSource): string | undefined {
   switch (scope) {
     case AuthTerminalOperateScope:
-      return resolve(msg("Can read and change files"));
+      return resolve(msg("can read and change files"));
     case AuthRelayConfigureScope:
     case AuthAccessWriteScope:
-      return resolve(msg("Can let other devices in"));
+      return resolve(msg("can let other devices in"));
     default:
       return undefined;
   }

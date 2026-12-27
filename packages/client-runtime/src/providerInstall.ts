@@ -188,7 +188,7 @@ export function providerRuntimeState(
         ? progress
         : installed
           ? isUpdate
-            ? msg("Update available")
+            ? msg("update available")
             : msg("Installed.")
           : customBinary
             ? enabled
@@ -225,13 +225,13 @@ export function providerRuntimeState(
           label: resolve(
             installation?.installedVersion != null
               ? isUpdate
-                ? msg`Update ${{ name }}`
-                : msg`Reinstall ${{ name }}`
+                ? msg`update ${{ name }}`
+                : msg`reinstall ${{ name }}`
               : installation?.phase === "failed" || installation?.phase === "cancelled"
-                ? msg("Retry installation")
+                ? msg("retry installation")
                 : installed
-                  ? msg("Install managed runtime")
-                  : msg`Install ${{ name }}`,
+                  ? msg("install managed runtime")
+                  : msg`install ${{ name }}`,
           ),
         },
     canRemove: installation?.canRemove === true && !active,
@@ -336,7 +336,7 @@ export function providerProgram(
       notes: [],
       action:
         !active && !updateOffered && managedCodexUpdateAvailable(installation)
-          ? resolve(msg("Update Codex"))
+          ? resolve(msg("update Codex"))
           : null,
       canRemove: false,
     };

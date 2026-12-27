@@ -113,7 +113,7 @@ export function ServerUpdateErrorText({ message }: { readonly message: string })
             rel="noreferrer"
             className="underline underline-offset-2 hover:text-foreground"
           >
-            <T>More info</T>
+            <T>more info</T>
           </a>
         </>
       ) : null}
@@ -304,7 +304,7 @@ export function ServerUpdateProgress({
             rel="noreferrer"
             className="shrink-0 underline underline-offset-2"
           >
-            <T>More info</T>
+            <T>more info</T>
           </a>
         ) : null}
       </div>

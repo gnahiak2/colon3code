@@ -36,7 +36,7 @@ export function useRemoveProjectMembers() {
     group: Pick<SidebarProjectSnapshot, "displayName" | "memberProjects">,
     allMembers: ReadonlyArray<SidebarProjectGroupMember>,
   ): Promise<boolean> => {
-    if (checkProjectAccess(members, gt`Failed to remove project`, resolveMessage)) return false;
+    if (checkProjectAccess(members, gt`couldn't remove project 3:`, resolveMessage)) return false;
     const api = readLocalApi();
     if (!api) return false;
 
@@ -63,14 +63,15 @@ export function useRemoveProjectMembers() {
       api.dialogs.confirm(confirmationMessage, { variant: "destructive" }),
     );
     if (confirmed._tag === "Failure" || !confirmed.value) return false;
-    if (checkProjectAccess(members, gt`Failed to remove project`, resolveMessage)) return false;
-    if (checkProjectConnection(members, gt`Failed to remove project`, resolveMessage)) return false;
+    if (checkProjectAccess(members, gt`couldn't remove project 3:`, resolveMessage)) return false;
+    if (checkProjectConnection(members, gt`couldn't remove project 3:`, resolveMessage))
+      return false;
 
     const draftStore = useComposerDraftStore.getState();
     const removed: Array<SidebarProjectGroupMember> = [];
     const deleteMembers = async () => {
       for (const member of members) {
-        if (checkProjectAccess([member], gt`Failed to remove project`, resolveMessage))
+        if (checkProjectAccess([member], gt`couldn't remove project 3:`, resolveMessage))
           return false;
         const result = mapAtomCommandResult(
           await deleteProject({
@@ -85,7 +86,7 @@ export function useRemoveProjectMembers() {
         );
         if (result._tag === "Failure") {
           reportProjectFailure(
-            gt`Failed to remove "${{ title: member.title }}"`,
+            gt`couldn't remove "${{ title: member.title }}"`,
             result,
             resolveMessage,
           );

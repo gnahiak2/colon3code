@@ -108,7 +108,7 @@ export function OutdatedServerUpdateSection({
       {failure?.moreInfoUrl ? (
         <SettingsActionRow
           icon="safari"
-          label={gt`More info`}
+          label={gt`more info`}
           onPress={() => void tryOpenExternalUrl(failure.moreInfoUrl!)}
         />
       ) : null}

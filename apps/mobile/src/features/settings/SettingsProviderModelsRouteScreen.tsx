@@ -80,7 +80,7 @@ export function SettingsProviderModelsRouteScreen({
   const notice =
     environment === undefined || access === null
       ? {
-          title: gt`Device unavailable`,
+          title: gt`device unavailable`,
           description: gt`This environment is no longer saved on this device.`,
           error: null,
         }
@@ -108,7 +108,7 @@ interface NoticeText {
 function ModelsNotice({ title, description, error }: NoticeText) {
   const gt = useGT();
   return (
-    <SettingsScreen title={gt`Models`} search={null}>
+    <SettingsScreen title={gt`models`} search={null}>
       <ScreenScrollView
         className="flex-1"
         contentInsetAdjustmentBehavior="automatic"

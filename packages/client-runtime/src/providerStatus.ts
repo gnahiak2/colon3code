@@ -11,7 +11,7 @@ function providerAuthLabel(
   { auth, driver }: Pick<ServerProvider, "auth" | "driver">,
   resolve: M = mSource,
 ): string | undefined {
-  if (auth.type === "customEndpoint") return resolve(msg("Custom API endpoint"));
+  if (auth.type === "customEndpoint") return resolve(msg("custom API endpoint"));
   // "Grok Build account" says no more than that it is signed in.
   if (auth.label === `${providerClients.get(driver)?.label} account`) return undefined;
   // "ChatGPT Pro 200 Subscription" names a plan without its last word; "Claude Subscription" doesn't.
@@ -71,25 +71,27 @@ export function providerStatusTone(
 export function getProviderSummary(provider: ServerProvider | undefined, resolve: M = mSource) {
   if (!provider) {
     return {
-      headline: resolve(msg("Checking provider status")),
+      headline: resolve(msg("checking provider status :3")),
       detail: resolve(
-        msg("Waiting for the server to report installation and authentication details."),
+        msg(
+          "Hang tight, waiting for the server to report installation and authentication details :3",
+        ),
       ),
     };
   }
   if (provider.enabled && !isProviderAvailable(provider)) {
     return {
-      headline: resolve(msg({ context: "provider status" })`Unavailable`),
+      headline: resolve(msg({ context: "provider status" })`unavailable`),
       detail: provider.unavailableReason ?? provider.message ?? null,
     };
   }
   // Off on the device, but on for the selected project: nothing has checked it.
   if (provider.enabled && provider.status === "disabled") {
-    return { headline: resolve(msg("Not checked yet")), detail: null };
+    return { headline: resolve(msg("not checked yet")), detail: null };
   }
   if (!provider.enabled) {
     return {
-      headline: resolve(msg({ context: "setting state" })`Off`),
+      headline: resolve(msg({ context: "setting state" })`off`),
       detail: provider.message ?? resolve(msg("Turn this provider on to use it in new threads.")),
     };
   }
@@ -100,13 +102,13 @@ export function getProviderSummary(provider: ServerProvider | undefined, resolve
     isProviderCheckPending(provider)
   ) {
     return {
-      headline: resolve(msg("Checking provider status")),
+      headline: resolve(msg("checking provider status")),
       detail: provider.message ?? null,
     };
   }
   if (!provider.installed) {
     return {
-      headline: resolve(msg("Not installed")),
+      headline: resolve(msg("not installed")),
       detail: provider.message ?? resolve(msg("This provider's command-line tool wasn't found.")),
     };
   }
@@ -114,43 +116,44 @@ export function getProviderSummary(provider: ServerProvider | undefined, resolve
     const authLabel = providerAuthLabel(provider, resolve);
     return {
       headline: authLabel
-        ? resolve(msg`Not signed in · ${{ method: authLabel }}`)
-        : resolve(msg("Not signed in")),
+        ? resolve(msg`not signed in · ${{ method: authLabel }}`)
+        : resolve(msg("not signed in")),
       detail: provider.message ?? null,
     };
   }
   if (isAntigravitySignInUnchecked(provider)) {
     return {
-      headline: resolve(msg("Sign-in not checked")),
+      headline: resolve(msg("installed · sign-in not checked")),
       detail: provider.message ?? null,
     };
   }
   if (provider.status === "warning") {
     return {
-      headline: resolve(msg("Needs attention")),
+      headline: resolve(msg("needs attention")),
       detail:
         provider.message ??
-        resolve(msg("The provider is installed, but the server could not fully verify it.")),
+        resolve(msg("The provider is installed, but the server couldn't fully verify it 3:")),
     };
   }
   if (provider.status === "error") {
     return {
-      headline: resolve(msg({ context: "provider status" })`Unavailable`),
-      detail: provider.message ?? resolve(msg("The provider failed its startup checks.")),
+      headline: resolve(msg({ context: "provider status" })`unavailable`),
+      detail:
+        provider.message ?? resolve(msg("Aw, the provider didn't pass its startup checks 3:")),
     };
   }
   if (provider.auth.status === "authenticated") {
     const authLabel = providerAuthLabel(provider, resolve);
     return {
       headline: authLabel
-        ? resolve(msg`Signed in · ${{ method: authLabel }}`)
-        : resolve(msg("Signed in")),
+        ? resolve(msg`signed in · ${{ method: authLabel }}`)
+        : resolve(msg("signed in")),
       detail: provider.message ?? null,
       account: authLabel,
     };
   }
   return {
-    headline: resolve(msg({ context: "a provider that can be used" })`Ready`),
+    headline: resolve(msg({ context: "a provider that can be used" })`ready`),
     detail: provider.message ?? null,
   };
 }
@@ -163,7 +166,7 @@ export function getProviderInstanceSummary(
 ) {
   return enabled
     ? getProviderSummary(provider && { ...provider, enabled }, resolve)
-    : { headline: resolve(msg({ context: "setting state" })`Off`), detail: null };
+    : { headline: resolve(msg({ context: "setting state" })`off`), detail: null };
 }
 
 /** The version a provider runs. One not installed may still name the version :3 Code would install. */

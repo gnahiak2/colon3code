@@ -843,7 +843,7 @@ export const ThreadListGroupHeader = memo(function ThreadListGroupHeader(props: 
   const snoozed = heading.section === "snoozed";
   const pinned = heading.section === "pinned";
   const destinations = props.newThreadDestinations;
-  const newThreadTitle = gt`New thread in group`;
+  const newThreadTitle = gt`new thread in group`;
   const menuActions: MenuAction[] = [
     destinations.length > 1
       ? {
@@ -866,7 +866,7 @@ export const ThreadListGroupHeader = memo(function ThreadListGroupHeader(props: 
       ? [
           {
             id: GROUP_MENU_ACTION_IDS.pin,
-            title: pinned ? gt`Unpin group` : gt`Pin group`,
+            title: pinned ? gt`unpin group` : gt`pin group`,
             image: pinned ? "pin.slash" : "pin",
             attributes: { disabled: !props.canPin },
           } satisfies MenuAction,
@@ -874,20 +874,20 @@ export const ThreadListGroupHeader = memo(function ThreadListGroupHeader(props: 
       : []),
     {
       id: GROUP_MENU_ACTION_IDS.settle,
-      title: settled ? gt`Reopen group` : gt`Settle group`,
+      title: settled ? gt`reopen group` : gt`settle group`,
       image: settled ? "arrow.uturn.backward" : "checkmark",
       attributes: { disabled: !props.canSettle },
     },
     snoozed
       ? {
           id: GROUP_MENU_ACTION_IDS.wake,
-          title: gt`Wake group`,
+          title: gt`wake group`,
           image: "clock",
           attributes: { disabled: !props.canSnooze },
         }
       : {
           id: GROUP_MENU_ACTION_IDS.snooze,
-          title: gt`Snooze group`,
+          title: gt`snooze group`,
           image: "clock",
           attributes: { disabled: !props.canSnooze },
           // Native submenus do not inherit the parent's disabled state.
@@ -949,7 +949,7 @@ export const ThreadListGroupHeader = memo(function ThreadListGroupHeader(props: 
     if (selection._tag === "selected") run({ snoozedUntil: selection.preset.snoozedUntil });
     else if (selection._tag === "expired") {
       Dialog.alert(
-        gt`Could not snooze group`,
+        gt`could not snooze group`,
         gt`That snooze time has passed. Choose another time.`,
       );
     }
@@ -2195,7 +2195,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
           if (result._tag === "Success") return;
           const error = squashAtomCommandFailure(result);
           Dialog.alert(
-            m(msg("Could not mark thread unread")),
+            m(msg("could not mark thread unread")),
             (error instanceof Error ? errorDisplayMessage(error, m) : null) ??
               m(msg("The thread could not be marked unread.")),
           );
@@ -2695,7 +2695,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
           grouped && "min-h-[44px] justify-center android:min-h-[48px]",
         )}
         accessibilityHint={
-          selectionMode ? selectionHint : props.preview ? undefined : gt`Opens the thread`
+          selectionMode ? selectionHint : props.preview ? undefined : gt`opens the thread`
         }
         accessibilityLabel={rowAccessibilityLabel}
         accessibilityRole={selectionMode ? "checkbox" : "button"}
@@ -2733,7 +2733,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
         interactionClassName={rowAppearance.interactionClassName}
         interactionOpacity={rowAppearance.interactionOpacity}
         accessibilityHint={
-          selectionMode ? selectionHint : props.preview ? undefined : gt`Opens the thread`
+          selectionMode ? selectionHint : props.preview ? undefined : gt`opens the thread`
         }
         accessibilityLabel={rowAccessibilityLabel}
         accessibilityRole={selectionMode ? "checkbox" : "button"}
@@ -3103,7 +3103,7 @@ export function threadRowItemNode(
         </View>
       ) : null;
     case "branch": {
-      const branchLabel = content.branch || (content.isWorktree ? m(msg("Detached HEAD")) : null);
+      const branchLabel = content.branch || (content.isWorktree ? m(msg("detached HEAD")) : null);
       return branchLabel ? (
         <View className="min-w-0 flex-row items-center gap-1">
           {content.isWorktree ? (

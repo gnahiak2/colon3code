@@ -146,23 +146,23 @@ export function sortMatrixEnvironments<Environment extends MatrixEnvironment>(
 export function matrixStateLabel(state: MatrixState): string | Msg {
   switch (state.kind) {
     case "on":
-      return state.text ?? msg({ context: "state on one environment" })`On`;
+      return state.text ?? msg({ context: "state on one environment" })`on`;
     case "off":
-      return state.text ?? msg({ context: "state on one environment" })`Off`;
+      return state.text ?? msg({ context: "state on one environment" })`off`;
     case "none":
-      return state.text ?? msg("Not added");
+      return state.text ?? msg("not added");
     case "time":
       return state.text;
     case "waiting":
-      return msg("Wants access");
+      return msg("wants access");
     case "offline":
-      return msg({ context: "state of an environment" })`Offline`;
+      return msg({ context: "state of an environment" })`offline`;
     case "sign-in":
-      return msg({ context: "state on one environment" })`Needs sign-in`;
+      return msg({ context: "state on one environment" })`needs sign-in`;
     case "unknown":
-      return state.failed ? msg("Couldn't check") : msg("Checking…");
+      return state.failed ? msg("couldn't check") : msg("checking…");
     case "failed":
-      return state.text ?? msg("Failed to start");
+      return state.text ?? msg("failed to start");
     case "found":
       return msg`Found in ${{ agents: state.agents.map(({ label }) => label).join(", ") }}`;
   }
@@ -254,8 +254,8 @@ export function matrixSignInNote(
   return online.length === 1
     ? matrixStateLabel({ kind: "sign-in" })
     : waiting.length === 1
-      ? msg`Needs sign-in on ${{ environment: waiting[0]!.label }}`
-      : msg`Needs sign-in on ${{ count: waiting.length }} environments`;
+      ? msg`needs sign-in on ${{ environment: waiting[0]!.label }}`
+      : msg`needs sign-in on ${{ count: waiting.length }} environments`;
 }
 
 /** What a write to several environments left behind. */

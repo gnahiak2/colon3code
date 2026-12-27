@@ -2043,11 +2043,11 @@ export function useComposerSend(input: ComposerSendInput) {
         id: notSentToastId,
         ...stackedThreadToast({
           type: "warning",
-          title: m(msg("Message not sent")),
+          title: m(msg("message not sent")),
           description: m(msg("Your new draft was kept.")),
           timeout: 0,
           actionProps: {
-            children: m(msg("Open draft")),
+            children: m(msg("open draft")),
             onClick: () => {
               void navigate({ to: "/draft/$draftId", params: { draftId } });
             },

@@ -145,7 +145,7 @@ export function providerEnvironmentUnavailableText(
 ): { readonly title: string; readonly description: string; readonly error: string | null } {
   if (access.kind === "loading") {
     return {
-      title: resolve(msg("Loading provider settings")),
+      title: resolve(msg("loading provider settings")),
       description:
         access.reason === "permissions"
           ? resolve(msg("Checking what this session is allowed to change."))
@@ -156,8 +156,8 @@ export function providerEnvironmentUnavailableText(
   return {
     title:
       access.kind === "error"
-        ? resolve(msg("Could not connect to this device"))
-        : resolve(msg("Provider settings are unavailable")),
+        ? resolve(msg("could not connect to this device"))
+        : resolve(msg("provider settings are unavailable")),
     description: connectionStatusTitle(environment.connection, resolve),
     error: connectionErrorText(environment.connection, resolve),
   };
@@ -582,7 +582,7 @@ export function providerInstanceRemovalPrompt(
   const removed = msg("Its saved settings, including any custom command, will be removed.");
   if (!isDefault) {
     return {
-      question: resolve(msg`Remove the ${{ provider }} provider?`),
+      question: resolve(msg`remove the ${{ provider }} provider?`),
       consequence: resolve(removed),
     };
   }
@@ -635,7 +635,7 @@ export function missingProviderProgram(
   const command = `\`${configured}\``;
   const usualCommand = `\`${usual}\``;
   return {
-    title: resolve(msg`Can't start ${{ command }}`),
+    title: resolve(msg`can't start ${{ command }}`),
     detail: isUsual
       ? resolve(msg`Install ${{ provider: definition.label }}, or enter the full path to it.`)
       : resolve(msg`Change the command, or clear it to use ${{ command: usualCommand }}.`),
@@ -697,7 +697,7 @@ export function describeProviderInstance(
           : enablement.mixed
             ? resolve(msg("On in some of this project's checkouts, off in others."))
             : enablement.overridden
-              ? resolve(msg("Overridden for this project"))
+              ? resolve(msg("overridden for this project"))
               : undefined,
     summary: getProviderInstanceSummary(provider, enablement.enabled || enablement.mixed, resolve),
     versionLabel: installedProviderVersion(provider),

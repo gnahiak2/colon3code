@@ -33,7 +33,7 @@ export function AssistantSelectionMenu({
       role="toolbar"
       data-assistant-selection-menu=""
       tabIndex={-1}
-      aria-label={gt`Selection actions`}
+      aria-label={gt`selection actions`}
       className={`${className} z-50 flex flex-wrap gap-0.5 rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg`}
       onPointerDown={(event) => event.preventDefault()}
       onKeyDown={(event) => {
@@ -52,12 +52,12 @@ export function AssistantSelectionMenu({
           variant="ghost"
           disabled={tooLong}
           data-assistant-cite-action={hiddenThread ? undefined : tooLong ? "disabled" : "enabled"}
-          aria-label={tooLong ? gt`Selection is too long to cite` : gt`Cite selection in composer`}
+          aria-label={tooLong ? gt`selection is too long to cite` : gt`cite selection in composer`}
           onClick={onCite}
         >
           <QuoteIcon aria-hidden="true" />
           {tooLong
-            ? gt`Shorten selection`
+            ? gt`shorten selection`
             : gt({ context: "verb, button that quotes the selected text" })`Cite`}
         </Button>
       ) : null}
@@ -70,13 +70,13 @@ export function AssistantSelectionMenu({
           onClick={onAskInSideChat}
         >
           <MessagesSquareIcon aria-hidden="true" />
-          {gt`Ask in side chat`}
+          {gt`ask in side chat`}
         </Button>
       ) : null}
       {onRead ? (
         <Button type="button" size="sm" variant="ghost" onClick={onRead}>
           <Volume2Icon aria-hidden="true" />
-          {gt`Read from here`}
+          {gt`read from here`}
         </Button>
       ) : null}
     </div>

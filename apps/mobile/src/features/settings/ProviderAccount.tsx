@@ -225,7 +225,7 @@ export function ProviderAccount({
     ? [
         {
           id: "remove",
-          title: gt`Remove incomplete connection`,
+          title: gt`remove incomplete connection`,
           attributes: { disabled: disabled || active || !canRemoveMethod },
           subactions: removableMethods.map((method) => ({
             id: `remove:${method.id}`,
@@ -241,15 +241,15 @@ export function ProviderAccount({
   }
   function signOut() {
     if (signOutBlocked !== null) {
-      Dialog.alert(gt`Can't sign out`, m(signOutBlocked));
+      Dialog.alert(gt`can't sign out`, m(signOutBlocked));
       return;
     }
     const warning = gt`Running threads sharing this sign-in on ${{ environment: environment.label }} will stop. Thread history is kept.`;
     const note = providerSignOutNote(provider, environment.label);
-    Dialog.alert(gt`Sign out?`, note === null ? warning : `${warning}\n\n${m(note)}`, [
-      { text: gt`Cancel`, style: "cancel" },
+    Dialog.alert(gt`sign out?`, note === null ? warning : `${warning}\n\n${m(note)}`, [
+      { text: gt`cancel`, style: "cancel" },
       {
-        text: gt`Sign out`,
+        text: gt`sign out`,
         style: "destructive",
         onPress: () => {
           void run(() => (signOutOfAgent ? logoutAgent(target) : logout(target))).then((done) => {
@@ -279,10 +279,10 @@ export function ProviderAccount({
   }
   /** The agent chose the page, so its address is shown before it opens. */
   function continueAuthentication(action: AcpRegistryUrlAuthAction) {
-    Dialog.alert(gt`Continue authentication`, `${action.message}\n\n${action.url}`, [
-      { text: gt`Cancel`, style: "cancel" },
+    Dialog.alert(gt`continue authentication`, `${action.message}\n\n${action.url}`, [
+      { text: gt`cancel`, style: "cancel" },
       {
-        text: gt({ context: "verb, opens a link" })`Open`,
+        text: gt({ context: "verb, opens a link" })`open`,
         onPress: () => void openAgentPage(action),
       },
     ]);
@@ -297,9 +297,9 @@ export function ProviderAccount({
       const method = removableMethods.find((entry) => `remove:${entry.id}` === id);
       if (method === undefined) return;
       void Dialog.confirm({
-        title: gt`Remove this incomplete connection?`,
+        title: gt`remove this incomplete connection?`,
         message: gt`${{ connection: method.name }} is removed from ${{ environment: environment.label }}. You can sign in with that account again.`,
-        confirmText: gt`Remove`,
+        confirmText: gt`remove`,
         destructive: true,
         onConfirm: () =>
           void run(() =>
@@ -311,12 +311,12 @@ export function ProviderAccount({
   }
   const accountActions: MenuAction[] = [
     ...removeActions,
-    ...(documentationUrl ? [{ id: "docs", title: gt`Docs`, image: "arrow.up.right" }] : []),
+    ...(documentationUrl ? [{ id: "docs", title: gt`docs`, image: "arrow.up.right" }] : []),
     ...(canSignIn
       ? [
           {
             id: "change",
-            title: gt`Switch account`,
+            title: gt`switch account`,
             image: "person.crop.circle",
             attributes: { disabled: signInDisabled },
             ...(methodActions.length > 1
@@ -334,7 +334,7 @@ export function ProviderAccount({
       ? [
           {
             id: "signOut",
-            title: gt`Sign out`,
+            title: gt`sign out`,
             image: "rectangle.portrait.and.arrow.right",
             attributes: {
               destructive: true,
@@ -353,30 +353,30 @@ export function ProviderAccount({
       variant="primary"
       label={
         install.retry
-          ? gt({ context: "verb, installs again after it failed" })`Retry`
-          : gt({ context: "verb, installs a provider's program" })`Install`
+          ? gt({ context: "verb, installs again after it failed" })`retry`
+          : gt({ context: "verb, installs a provider's program" })`install`
       }
-      accessibilityLabel={gt`Install ${{ provider: program }} on ${{ environment: environment.label }}`}
+      accessibilityLabel={gt`install ${{ provider: program }} on ${{ environment: environment.label }}`}
       disabled={installation.error !== null}
       onPress={() => void run(() => startInstall(target))}
     />
   ) : install?.kind === "running" && install.operationId !== null ? (
     <ControlPill
       variant="pill"
-      label={gt`Cancel`}
-      accessibilityLabel={gt`Cancel installing ${{ provider: program }}`}
+      label={gt`cancel`}
+      accessibilityLabel={gt`cancel installing ${{ provider: program }}`}
       onPress={() => {
         const operationId = install.operationId!;
         void run(() => cancelInstall({ environmentId, input: { instanceId, operationId } }));
       }}
     />
   ) : documentationUrl && !signOutOfAgent ? (
-    <ControlPill variant="pill" label={gt`Docs`} onPress={() => openDocs(documentationUrl)} />
+    <ControlPill variant="pill" label={gt`docs`} onPress={() => openDocs(documentationUrl)} />
   ) : active && state?.flowId ? (
     <ControlPill
       variant="pill"
-      label={gt`Cancel`}
-      accessibilityLabel={gt`Cancel ${{ provider: name }} sign-in`}
+      label={gt`cancel`}
+      accessibilityLabel={gt`cancel ${{ provider: name }} sign-in`}
       disabled={disabled}
       onPress={() => {
         void run(() => cancel({ environmentId, input: { instanceId, flowId: state.flowId! } }));
@@ -397,25 +397,25 @@ export function ProviderAccount({
     <Menu
       accessible
       accessibilityRole="button"
-      accessibilityLabel={gt`Sign in to ${{ provider: name }}`}
-      title={gt`Sign in with`}
+      accessibilityLabel={gt`sign in to ${{ provider: name }}`}
+      title={gt`sign in with`}
       actions={[...methodActions, ...removeActions]}
       onPressAction={({ nativeEvent }) => onMenuAction(nativeEvent.event)}
     >
       <ControlPill
         variant="primary"
-        label={gt`Sign in`}
-        accessibilityLabel={gt`Sign in to ${{ provider: name }}`}
+        label={gt`sign in`}
+        accessibilityLabel={gt`sign in to ${{ provider: name }}`}
       />
     </Menu>
   ) : canSignIn && !signedIn ? (
     <ControlPill
       variant="primary"
-      label={usesCredentials ? gt`Connect` : gt`Sign in`}
+      label={usesCredentials ? gt`connect` : gt`sign in`}
       accessibilityLabel={
         usesCredentials
-          ? gt`Connect to ${{ provider: name }}`
-          : gt`Sign in to ${{ provider: name }}`
+          ? gt`connect to ${{ provider: name }}`
+          : gt`sign in to ${{ provider: name }}`
       }
       disabled={signInDisabled}
       onPress={() => startSignIn()}
@@ -452,14 +452,14 @@ export function ProviderAccount({
     !providerAccountHasContent(provider, state)
   ) {
     return signInKey === null ? null : (
-      <SettingsSection title={title ?? gt`Account`} footer={signInKey.footer}>
+      <SettingsSection title={title ?? gt`account`} footer={signInKey.footer}>
         {signInKey.row}
       </SettingsSection>
     );
   }
   return (
     <SettingsSection
-      title={title ?? gt`Account`}
+      title={title ?? gt`account`}
       separated
       footer={
         showCallback && !callbackIsCode
@@ -504,10 +504,10 @@ export function ProviderAccount({
           key="problem"
           title={
             install?.kind === "offer"
-              ? gt`Installation failed`
+              ? gt`installation failed`
               : signInFailure === null || error !== null
-                ? gt`Something went wrong`
-                : gt`Sign-in failed`
+                ? gt`something went wrong`
+                : gt`sign-in failed`
           }
           reason={failure}
         />
@@ -516,13 +516,13 @@ export function ProviderAccount({
         <Progress
           className="px-4 py-3"
           percent={install.percent ?? undefined}
-          label={gt`Installing ${{ provider: program }}`}
+          label={gt`installing ${{ provider: program }}`}
         />
       ) : null}
       {agentAction ? (
         <SettingsActionRow
           icon="globe"
-          label={gt`Continue authentication`}
+          label={gt`continue authentication`}
           disabled={pending}
           onPress={() => continueAuthentication(agentAction)}
         />
@@ -530,7 +530,7 @@ export function ProviderAccount({
       {url ? (
         <SettingsActionRow
           icon="globe"
-          label={gt`Open sign-in page`}
+          label={gt`open sign-in page`}
           disabled={disabled}
           onPress={() => {
             void (async () => {
@@ -562,8 +562,8 @@ export function ProviderAccount({
             </ScrollView>,
             <ListInputRow
               key="input"
-              accessibilityLabel={gt`Terminal response`}
-              placeholder={gt`Terminal response`}
+              accessibilityLabel={gt`terminal response`}
+              placeholder={gt`terminal response`}
               secret
               value={values.input ?? ""}
               disabled={disabled}
@@ -572,7 +572,7 @@ export function ProviderAccount({
             <SettingsActionRow
               key="send"
               icon="arrow.up"
-              label={gt`Send response`}
+              label={gt`send response`}
               disabled={disabled}
               onPress={() =>
                 void send({ type: "terminal", data: `${values.input ?? ""}\r` }).then(clearDraft)
@@ -596,7 +596,7 @@ export function ProviderAccount({
             <SettingsActionRow
               key="connect"
               icon="person.crop.circle"
-              label={gt`Connect`}
+              label={gt`connect`}
               disabled={disabled}
               onPress={() => void send({ type: "credentials", values }).then(clearDraft)}
             />,
@@ -610,14 +610,14 @@ export function ProviderAccount({
             <SettingsActionRow
               key="allow"
               icon="doc.text"
-              label={gt`Save without encryption`}
+              label={gt`save without encryption`}
               disabled={disabled}
               onPress={() => void send({ type: "plaintextStorage", allow: true })}
             />,
             <SettingsActionRow
               key="decline"
               icon="xmark"
-              label={gt`Don't save`}
+              label={gt`don't save`}
               disabled={disabled}
               onPress={() => void send({ type: "plaintextStorage", allow: false })}
             />,
@@ -627,8 +627,8 @@ export function ProviderAccount({
         ? [
             <ListInputRow
               key="callback"
-              accessibilityLabel={callbackIsCode ? gt`Paste the code` : gt`Final localhost URL`}
-              placeholder={callbackIsCode ? gt`Paste the code` : gt`Final localhost URL`}
+              accessibilityLabel={callbackIsCode ? gt`paste the code` : gt`final localhost URL`}
+              placeholder={callbackIsCode ? gt`paste the code` : gt`final localhost URL`}
               keyboard="url"
               secret={callbackIsCode ? true : undefined}
               value={values.callback ?? ""}
@@ -638,7 +638,7 @@ export function ProviderAccount({
             <SettingsActionRow
               key="continue"
               icon="arrow.right"
-              label={gt`Continue`}
+              label={gt`continue`}
               disabled={disabled || !values.callback?.trim()}
               onPress={() => {
                 if (!state?.flowId) return;
@@ -713,7 +713,7 @@ function ProviderAccountSummary({
       accessibilityLabel={[name, program, status, revealed ? email : null]
         .filter(Boolean)
         .join(", ")}
-      accessibilityHint={revealed ? gt`Hides the account email` : gt`Reveals the account email`}
+      accessibilityHint={revealed ? gt`hides the account email` : gt`reveals the account email`}
       onPress={() => setRevealed((value) => !value)}
       className="min-w-0 shrink grow gap-0.5"
     >

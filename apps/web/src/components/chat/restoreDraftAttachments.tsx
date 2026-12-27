@@ -44,7 +44,7 @@ export function restoreDraftAttachments(
   // Not scoped to the thread: a side chat docked beside its parent is not the route's thread.
   toastManager.add({
     type: "warning",
-    title: <ToastMessage message={msg("Some attachments were not restored")} />,
+    title: <ToastMessage message={msg("some attachments were not restored")} />,
     description: (
       <ToastMessage
         message={msg`${{ names }} could not be restored: the composer is at its ${{ limit: PROVIDER_SEND_TURN_MAX_ATTACHMENTS }}-attachment limit.`}

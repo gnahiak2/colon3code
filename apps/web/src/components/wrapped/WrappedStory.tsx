@@ -73,7 +73,7 @@ function useShareCopy(report: WrappedReport): ShareCardCopy {
   const agents = Math.max(1, report.peakAgents);
   return {
     locale,
-    mainModel: gt`My main model`,
+    mainModel: gt`my main model`,
     mainModelDays: gt`for ${plural(
       { count: days },
       {
@@ -88,7 +88,7 @@ function useShareCopy(report: WrappedReport): ShareCardCopy {
     )}`,
     threads: gt`${plural({ count: report.settledThreads }, { one: "thread done", other: "threads done" })}`,
     agents: gt`${plural({ count: agents }, { one: "agent at once", other: "agents at once" })}`,
-    agentsRank: place ? gt`Top ${{ percent: format.topPercent(place.topPercent, locale) }}` : null,
+    agentsRank: place ? gt`top ${{ percent: format.topPercent(place.topPercent, locale) }}` : null,
     activeDays: gt`${plural(
       { count: report.daily.length },
       { one: "active day", other: "active days" },
@@ -309,7 +309,7 @@ export function WrappedStory({
                 onClick={() => (at.index === 0 ? close() : step(-1))}
               >
                 <ChevronLeftIcon />
-                <T>Back</T>
+                <T>back</T>
               </Button>
               {at.index === last ? null : (
                 <Button variant="secondary" size="touch" aria-pressed={paused} onClick={toggle}>
@@ -322,17 +322,17 @@ export function WrappedStory({
                     />
                   </span>
                   {paused ? <PlayIcon /> : <PauseIcon />}
-                  {paused ? gt`Play` : gt`Pause`}
+                  {paused ? gt`play` : gt`pause`}
                 </Button>
               )}
               {at.index === last ? (
                 <Button variant="secondary" size="touch" onClick={toggle}>
-                  <T>Replay</T>
+                  <T>replay</T>
                   <RotateCwIcon />
                 </Button>
               ) : (
                 <Button variant="secondary" size="touch" onClick={() => step(1)}>
-                  <T>Next</T>
+                  <T>next</T>
                   <ChevronRightIcon />
                 </Button>
               )}

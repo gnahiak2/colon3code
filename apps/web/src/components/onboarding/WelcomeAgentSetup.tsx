@@ -1081,7 +1081,7 @@ function StepBody({
                 (step.status === "verifying"
                   ? gt`checking your sign-in…`
                   : step.status === "stopped" && !starting
-                    ? gt`Sign-in stopped.`
+                    ? gt`sign-in stopped.`
                     : gt`getting the sign-in page ready…`)}
             </StepText>
           )}
@@ -1281,7 +1281,7 @@ function StepBody({
       );
     }
     case "plaintextStorage": {
-      const title = <StepTitle done={done}>{gt`Save your sign-in`}</StepTitle>;
+      const title = <StepTitle done={done}>{gt`save your sign-in`}</StepTitle>;
       if (!current || flowId === null) return title;
       const question = m(plaintextStorageQuestion(name, environmentLabel));
       return (

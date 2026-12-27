@@ -645,7 +645,7 @@ export function getAntigravitySendBlockReason(
 ): string | null {
   if (provider?.driver !== "antigravity") return null;
   if (isProviderCheckPending(provider)) {
-    return resolve(msg`Checking ${{ name: "Antigravity" }}.`);
+    return resolve(msg("checking antigravity…"));
   }
   if (!provider.installed) {
     return resolve(msg("install antigravity in provider settings before sending."));

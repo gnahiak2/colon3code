@@ -58,10 +58,10 @@ export function ThreadProjectPicker(props: {
     }
     toastManager.add({
       type: "success",
-      title: gt`Thread moved`,
+      title: gt`thread moved`,
       description:
         projectId === null
-          ? gt`No project`
+          ? gt`no project`
           : readProject(scopeProjectRef(thread.environmentId, projectId))?.title,
     });
   };
@@ -100,7 +100,7 @@ export function ThreadProjectPicker(props: {
         : null;
     },
     runProject: (project) => moveTo(project.id),
-    noProject: current?.isScratch ? null : { title: gt`No project`, run: () => moveTo(null) },
+    noProject: current?.isScratch ? null : { title: gt`no project`, run: () => moveTo(null) },
   });
   // Enter confirms a drop, so the project it landed on leads.
   const droppedOnFirst = (item: CommandPaletteActionItem) =>
@@ -112,7 +112,7 @@ export function ThreadProjectPicker(props: {
   );
   const shownGroups = filterCommandPaletteGroups(
     {
-      activeGroups: items.length > 0 ? [{ value: "projects", label: gt`Projects`, items }] : [],
+      activeGroups: items.length > 0 ? [{ value: "projects", label: gt`projects`, items }] : [],
       query,
       isInSubmenu: true,
       projectSearchItems: [],
@@ -123,7 +123,7 @@ export function ThreadProjectPicker(props: {
   const shown = shownGroups.flatMap((group) => group.items);
   // Kept rows never re-trigger the primitive's auto-highlight event, so default to the first row.
   const active = shown.find((item) => item.value === highlighted) ?? shown[0];
-  const label = gt`Move to project…`;
+  const label = gt`move to project…`;
 
   return (
     <CommandDialog open onOpenChange={(open) => !open && props.onClose()}>
@@ -135,10 +135,10 @@ export function ThreadProjectPicker(props: {
         <CommandPaletteContent
           aria-label={label}
           autoHighlight="always"
-          footerActionLabel={gt`Move`}
+          footerActionLabel={gt`move`}
           footerTrailing={
             <span className="text-muted-foreground text-xs">
-              <T>Files don't move</T>
+              <T>files don't move</T>
             </span>
           }
           inputProps={{
@@ -173,7 +173,7 @@ export function ThreadProjectPicker(props: {
               props.onClose();
               void item.run();
             }}
-            emptyStateMessage={gt`No matching projects.`}
+            emptyStateMessage={gt`hmm, no projects matched :3`}
           />
         </CommandPaletteContent>
       </CommandDialogPopup>

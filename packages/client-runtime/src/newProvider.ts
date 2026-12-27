@@ -116,7 +116,7 @@ const ACP_OPTIONS: ReadonlyArray<NewProviderOption> = [
   {
     key: ACP_MANUAL_KEY,
     driverKind: ProviderDriverKind.make(ACP_REGISTRY_DRIVER),
-    label: msg("Enter manually"),
+    label: msg("enter manually"),
     note: msg("A registry ID, or a command on the environment"),
   },
 ];
@@ -439,7 +439,7 @@ function newProviderTargets(
       lists: () => true,
     });
   const lockOf = (environment: ProvidersEnvironment) =>
-    hasAgent(environment) ? msg("Already added") : newProviderLock(environment, option);
+    hasAgent(environment) ? msg("already added") : newProviderLock(environment, option);
   let targets = targetsWith(lockOf);
   if (targets.fixed && attempt !== null && containsSecretReference(attempt.draft.instance)) {
     // The others would get the very same reference, which names a secret they don't have.
@@ -870,18 +870,18 @@ export function newProviderCloseQuestion(
   if (view?.targets.complete === true) return null;
   if (form.choice.saving.size > 0) {
     return {
-      title: msg("Close while it's being added?"),
+      title: msg("close while it's being added?"),
       message: msg("It's still added once that finishes."),
-      stay: msg("Keep open"),
-      leave: msg("Close"),
+      stay: msg("keep open"),
+      leave: msg("close"),
     };
   }
   return hasNewProviderInput(form, environments)
     ? {
-        title: msg("Discard changes?"),
+        title: msg("discard changes?"),
         message: msg("Your unsaved changes will be lost."),
-        stay: msg("Keep editing"),
-        leave: msg("Discard changes"),
+        stay: msg("keep editing"),
+        leave: msg("discard changes"),
       }
     : null;
 }
@@ -895,7 +895,7 @@ export const newProviderLateFailure = (
   outcome.failed.length === 0
     ? null
     : {
-        title: resolve(msg`Could not add ${{ provider: title }}`),
+        title: resolve(msg`could not add ${{ provider: title }}`),
         message: outcome.failed
           .map(({ environment, reason }) => `${environment.label}: ${reason(resolve)}`)
           .join("\n"),
@@ -1146,7 +1146,7 @@ export function newProviderEnvironmentNote(
   { provider, draft }: Pick<NewProviderView, "provider" | "draft">,
   { environment, saved, blocked }: FormEnvironment<ProvidersEnvironment>,
 ): string | Msg | null {
-  if (saved) return msg({ context: "an environment a form was saved on" })`Saved`;
+  if (saved) return msg({ context: "an environment a form was saved on" })`saved`;
   if (blocked !== null) return blocked;
   return missingProviderPrograms([environment], draft).missing.length > 0
     ? msg`${{ provider }} isn't installed`

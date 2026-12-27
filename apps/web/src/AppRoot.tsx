@@ -82,7 +82,7 @@ function FullscreenExitHint() {
     >
       <Alert role="status" surface="glass">
         <AlertTitle>
-          {gt`Exit full screen`} <Kbd>F11</Kbd>
+          {gt`exit full screen`} <Kbd>F11</Kbd>
         </AlertTitle>
       </Alert>
     </div>

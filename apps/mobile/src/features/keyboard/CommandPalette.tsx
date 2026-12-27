@@ -404,7 +404,7 @@ export function CommandPalette(props: {
       {
         key: "wrapped",
         kind: "action",
-        title: gt`Open Wrapped 2026`,
+        title: gt`open Wrapped 2026`,
         searchTerms: ["wrapped", "year", "recap", "review", "stats", "share"],
         run: () => navigation.navigate("Wrapped"),
       },

@@ -45,7 +45,7 @@ export function ScopedSwitchRow(props: {
           {details === null ? null : (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt`Details for ${{ setting: label }}`}
+              accessibilityLabel={gt`details for ${{ setting: label }}`}
               hitSlop={11}
               onPress={() => Dialog.alert(label, details)}
               className="active:opacity-60"

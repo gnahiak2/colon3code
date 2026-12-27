@@ -141,9 +141,9 @@ export function acpAgentChoices(
       note: added
         ? null
         : having.length > 0
-          ? msg`Already added on ${{ environments: labels(having.map(({ environmentId }) => environmentId)) }}`
+          ? msg`already added on ${{ environments: labels(having.map(({ environmentId }) => environmentId)) }}`
           : without.length > 0
-            ? msg`Not available on ${{ environments: labels(without.map(({ environmentId }) => environmentId)) }}`
+            ? msg`not available on ${{ environments: labels(without.map(({ environmentId }) => environmentId)) }}`
             : null,
     };
   });

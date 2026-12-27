@@ -368,7 +368,7 @@ export function ThreadDetailsContext({ usage }: { readonly usage: ContextWindowS
       ? gt`${{ used: usedTokens }} of ${{ max: formatContextWindowTokens(maxTokens, locale) }} tokens`
       : null,
     inputTokens !== null
-      ? gt`Input: ${{ tokens: formatContextWindowTokens(inputTokens, locale) }}`
+      ? gt`input: ${{ tokens: formatContextWindowTokens(inputTokens, locale) }}`
       : null,
     inputTokens !== null && cachedInputTokens !== null && cachedInputTokens > 0
       ? gt({
@@ -376,7 +376,7 @@ export function ThreadDetailsContext({ usage }: { readonly usage: ContextWindowS
         })`Cached: ${{ tokens: formatContextWindowTokens(cachedInputTokens, locale) }}`
       : null,
     outputTokens !== null
-      ? gt`Output: ${{ tokens: formatContextWindowTokens(outputTokens, locale) }}`
+      ? gt`output: ${{ tokens: formatContextWindowTokens(outputTokens, locale) }}`
       : null,
     threshold !== null && threshold > 0
       ? gt({

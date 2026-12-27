@@ -466,7 +466,7 @@ export function PullRequestReviewOutcomeBadge({
   if (historical) {
     return (
       <Badge size="sm" variant="outline" className={className}>
-        {m(msg("Previously approved"))}
+        {m(msg("previously approved"))}
       </Badge>
     );
   }

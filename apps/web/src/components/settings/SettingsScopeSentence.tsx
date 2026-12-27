@@ -537,7 +537,7 @@ function EnvironmentScopeMenu({
     : environments;
   return (
     <ScopeMenu
-      ariaLabel={gt`Environment scope`}
+      ariaLabel={gt`environment scope`}
       icon={
         selected ? (
           <EnvironmentMachineIcon
@@ -551,9 +551,9 @@ function EnvironmentScopeMenu({
         selected
           ? settingsScopeEnvironmentLabel(selected, environments)
           : environmentValue !== ALL_ENVIRONMENTS_VALUE
-            ? gt`Unavailable environment`
+            ? gt`unavailable environment`
             : singleEnvironment
-              ? gt`No environments`
+              ? gt`no environments`
               : gt`all environments`
       }
       value={environmentValue}
@@ -607,13 +607,13 @@ function CheckoutScopeMenu({ value, groups, onChange }: SettingsScopeMenuProps) 
   const selected = checkouts.find((member) => member.physicalProjectKey === value.checkout);
   return (
     <ScopeMenu
-      ariaLabel={gt`Checkout scope`}
+      ariaLabel={gt`checkout scope`}
       icon={<FolderIcon aria-hidden className="size-3.5 shrink-0" />}
       label={
         selected
           ? settingsScopeCheckoutLabel(selected, checkouts)
           : value.checkout
-            ? gt`Unavailable checkout`
+            ? gt`unavailable checkout`
             : gt`all checkouts`
       }
       value={value.checkout ?? ALL_CHECKOUTS_VALUE}
@@ -645,9 +645,9 @@ function ProjectScopeMenu({ value, groups, environments, onChange }: SettingsSco
   const filteredGroups = projectScopeMenuGroups(groups, value);
   return (
     <ScopeMenu
-      ariaLabel={gt`Project scope`}
+      ariaLabel={gt`project scope`}
       icon={selected ? <ProjectFavicon project={selected} className="size-3.5 shrink-0" /> : null}
-      label={selected?.displayName ?? (value.project ? gt`Unavailable project` : gt`all projects`)}
+      label={selected?.displayName ?? (value.project ? gt`unavailable project` : gt`all projects`)}
       value={projectAxisValue(value)}
       onChange={(next) => onChange(selectProjectAxis(value, next))}
       searchLabel={gt`search projects`}

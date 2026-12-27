@@ -1483,7 +1483,7 @@ function PullRequestCodeTab({
             {...(canCommentOnLines && onAddToAgentSelection
               ? {
                   secondaryAction: {
-                    label: gt`Add to agent`,
+                    label: gt`add to agent`,
                     onAction: (text: string) =>
                       finishSelection(draft, text, (comment) =>
                         onAddToAgentSelection({ comment, request: text }),

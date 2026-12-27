@@ -266,8 +266,8 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
             <SettingsSection>
               <ListRow
                 icon="person.2"
-                label={gt`Sharing & access`}
-                description={gt`Clients and pairing links`}
+                label={gt`sharing & access`}
+                description={gt`clients and pairing links`}
                 onPress={() => navigation.navigate("SettingsAccess", { scope: environmentId })}
               />
             </SettingsSection>
@@ -307,7 +307,7 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
                       className="underline"
                       onPress={() => void tryOpenExternalUrl(parsedError.moreInfoUrl!)}
                     >
-                      {gt`More info`}
+                      {gt`more info`}
                     </Text>
                   </>
                 ) : null}
@@ -364,7 +364,7 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
                   {updateFailure?.moreInfoUrl ? (
                     <SettingsActionRow
                       icon="safari"
-                      label={gt`More info`}
+                      label={gt`more info`}
                       onPress={() => void tryOpenExternalUrl(updateFailure.moreInfoUrl!)}
                     />
                   ) : null}
@@ -485,7 +485,7 @@ function EnvironmentDetail({ environmentId }: { readonly environmentId: Environm
                             provider.compatibilityAdvisory,
                           ) ? (
                             <Text className="text-sm text-foreground-muted">
-                              {gt`Could not check for updates`}
+                              {gt`could not check for updates`}
                             </Text>
                           ) : null}
                           {provider.compatibilityAdvisory?.message ? (

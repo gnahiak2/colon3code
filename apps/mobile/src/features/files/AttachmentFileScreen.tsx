@@ -301,7 +301,7 @@ export function AttachmentFileScreen(props: AttachmentFileScreenProps) {
                 if (inserted) handleBack();
                 else
                   Dialog.alert(
-                    gt`Could not add quote`,
+                    gt`could not add quote`,
                     gt`This quote would make the message too long to send. Shorten the draft or select less text.`,
                   );
                 return inserted;

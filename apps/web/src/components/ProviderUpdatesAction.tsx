@@ -69,7 +69,7 @@ export function useCheckProviderUpdates() {
           if (isAtomCommandInterrupted(result)) return null;
           const error = squashAtomCommandFailure(result);
           return {
-            failed: [`${label}: ${thrownErrorMessage(error, m) ?? gt`Refresh failed.`}`],
+            failed: [`${label}: ${thrownErrorMessage(error, m) ?? gt`refresh failed.`}`],
             unchecked: [],
           };
         }),

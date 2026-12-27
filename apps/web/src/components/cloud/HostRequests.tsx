@@ -102,11 +102,11 @@ function HostRequestWatcher({ accountId }: { readonly accountId: string }) {
   const requestId = toast?.requestId;
   const onReview = useEffectEvent(() => review(toast));
   const onDismiss = useEffectEvent(mute);
-  const title = gt`Add machine to T3 Connect?`;
+  const title = gt`add machine to T3 Connect?`;
   const reviewLabel = gt({
     context: "verb, review a machine's request to join T3 Connect",
   })`Review`;
-  const nameLabel = gt`Reported name`;
+  const nameLabel = gt`reported name`;
 
   // oxlint-disable-next-line colon3code/no-unreasoned-state-sync -- keep one toast until the request is reviewed, dismissed or withdrawn
   useEffect(() => {
@@ -171,21 +171,21 @@ function HostRequestWatcher({ accountId }: { readonly accountId: string }) {
                 </p>
               )}
               <p className="mt-4">
-                {gt`Reported name`} · <bdi>{request.reported.hostName}</bdi>
+                {gt`reported name`} · <bdi>{request.reported.hostName}</bdi>
               </p>
               <HostRequestDetails request={request} />
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <Button variant="ghost" disabled={busy} onClick={mute}>
-              <T>Not now</T>
+              <T>not now</T>
             </Button>
             <Button variant="outline" disabled={busy} onClick={() => void run(request, "reject")}>
-              <T>Reject</T>
+              <T>reject</T>
             </Button>
             {code ? (
               <Button disabled={busy} onClick={() => void run(request, "approve")}>
-                <T>Add machine</T>
+                <T>add machine</T>
               </Button>
             ) : null}
           </AlertDialogFooter>
@@ -244,7 +244,7 @@ export function T3ConnectHostRequests() {
                     disabled={busy}
                     onClick={() => void run(request, "reject")}
                   >
-                    <T>Reject</T>
+                    <T>reject</T>
                   </Button>
                   {request.status === "pending" && code ? (
                     <Button size="sm" disabled={busy} onClick={() => void run(request, "approve")}>

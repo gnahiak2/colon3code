@@ -144,7 +144,7 @@ export function CommandOutputNotice({ path }: { path: string | null }) {
   });
   return (
     <div className="flex flex-wrap items-center gap-x-2 pt-1 font-sans text-muted-foreground whitespace-normal">
-      {gt`Output truncated`}
+      {gt`output truncated`}
       {path ? (
         <SharedTooltipTrigger
           label={
@@ -156,7 +156,7 @@ export function CommandOutputNotice({ path }: { path: string | null }) {
             <InlineButton ref={ref} touchTarget="padded" onClick={() => copyToClipboard(path)} />
           }
         >
-          {isCopied ? gt`Copied` : gt`Copy log path`}
+          {isCopied ? gt`copied` : gt`copy log path`}
         </SharedTooltipTrigger>
       ) : null}
     </div>

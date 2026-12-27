@@ -205,7 +205,7 @@ function CommentLocation({
             <InlineButton
               tone="muted"
               className="min-w-0 shrink"
-              aria-label={gt`Open ${{ path: label }} in Code`}
+              aria-label={gt`open ${{ path: label }} in code`}
               onClick={() => onOpenFile(path, thread && reviewThreadDiffFocus(thread))}
             />
           ) : (

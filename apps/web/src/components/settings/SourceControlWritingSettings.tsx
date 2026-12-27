@@ -659,7 +659,7 @@ export function SourceControlWritingSettingsSection() {
                     if (reason) {
                       toastManager.add({
                         type: "error",
-                        title: gt`Writer model not saved`,
+                        title: gt`writer model not saved 3:`,
                         description: reason,
                       });
                       return;

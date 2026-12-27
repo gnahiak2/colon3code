@@ -48,7 +48,7 @@ export function describeModelCapabilities(
         descriptor.type === "select" &&
         descriptor.options.some((option) => option.id === "fast" || option.label === "Fast")),
   );
-  if (hasFastMode) labels.push(resolve(msg("Fast mode")));
+  if (hasFastMode) labels.push(resolve(msg("fast mode")));
   if (
     flagMissingReasoning &&
     !model.isCustom &&
@@ -56,7 +56,7 @@ export function describeModelCapabilities(
     !PROVIDER_ALIAS_SLUGS.has(model.slug) &&
     !hasReasoningControl(model)
   ) {
-    labels.push(resolve(msg("No reasoning")));
+    labels.push(resolve(msg("no reasoning")));
   }
   return labels;
 }
@@ -317,7 +317,7 @@ export function shownModelsLabel({
   const hidden = new Set(hiddenModels);
   const shown = models.filter((model) => model.isCustom || !hidden.has(model.slug)).length;
   return models.length === 0
-    ? msg({ context: "a provider's models" })`None yet`
+    ? msg({ context: "a provider's models" })`none yet`
     : msg`${{ shown }} of ${{ total: models.length }} shown`;
 }
 
@@ -340,7 +340,7 @@ export const hideAllQuestion = (count: number, environment: string, resolve: M) 
   message: resolve(
     msg`They leave the model picker on ${{ environment }}. Which ones you had hidden before isn't kept.`,
   ),
-  confirmText: resolve(msg("Hide all")),
+  confirmText: resolve(msg("hide all")),
 });
 
 export const orderModelsPatch = (

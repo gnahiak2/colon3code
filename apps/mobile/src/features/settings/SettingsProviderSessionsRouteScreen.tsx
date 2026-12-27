@@ -60,7 +60,7 @@ export function SettingsProviderSessionsRouteScreen({
     projects.length < 2 || project === undefined ? null : (
       <SettingsSection>
         <SettingsSelectRow
-          label={gt`Project`}
+          label={gt`project`}
           value={project.title}
           actions={projects.map(({ id, title }) => ({
             id,
@@ -72,7 +72,7 @@ export function SettingsProviderSessionsRouteScreen({
       </SettingsSection>
     );
   return (
-    <SettingsScreen title={gt`Native sessions`}>
+    <SettingsScreen title={gt`native sessions`}>
       {!online || provider === undefined || project === undefined ? (
         <SessionsPage>
           <Text className="px-2 text-base text-foreground-muted">
@@ -149,19 +149,19 @@ function SessionList(props: {
     const result = await list.importSession(session, importSession);
     const reason = result === null ? null : acpSessionFailure(result, m);
     if (reason !== null) {
-      showReason(gt`Could not import ACP session`, reason, () => void importOne(session));
+      showReason(gt`could not import ACP session`, reason, () => void importOne(session));
     }
   };
   const deleteOne = (session: AcpRegistrySession) =>
     void Dialog.confirm({
-      title: gt`Delete this session?`,
+      title: gt`delete this session?`,
       message: gt`“${{ name: acpSessionText(session, m).name }}” is permanently deleted from ${{ environment: props.environmentLabel }}.`,
-      confirmText: gt`Delete`,
+      confirmText: gt`delete`,
       destructive: true,
       onConfirm: () => {
         void list.deleteSession(session, deleteSession).then((result) => {
           const reason = result === null ? null : acpSessionFailure(result, m);
-          if (reason !== null) showReason(gt`Could not delete ACP session`, reason);
+          if (reason !== null) showReason(gt`could not delete ACP session`, reason);
         });
       },
     });
@@ -172,7 +172,7 @@ function SessionList(props: {
         {problem === null ? null : (
           <ProblemRow
             key="problem"
-            title={gt`Could not list ACP sessions`}
+            title={gt`could not list ACP sessions`}
             reason={problem}
             retry={() => load()}
           />
@@ -181,7 +181,7 @@ function SessionList(props: {
           <MatrixListRow
             key="empty"
             dimmed
-            title={loaded ? gt`No sessions in this project.` : gt`Loading…`}
+            title={loaded ? gt`No sessions in this project.` : gt`loading…`}
           />
         )}
         {sessions.map((session) => (
@@ -205,7 +205,7 @@ function SessionList(props: {
           <ListActionRow
             key="more"
             icon="arrow.down.circle"
-            label={gt`Load more`}
+            label={gt`load more`}
             loading={loading}
             onPress={() => load(nextCursor)}
           />
@@ -231,8 +231,8 @@ function SessionRow(props: {
   const threadId = session.importedThreadId;
   const needsImport = needsAcpSessionImport(session);
   const label = needsImport
-    ? gt({ context: "verb" })`Import`
-    : gt({ context: "verb, opens a link" })`Open`;
+    ? gt({ context: "verb" })`import`
+    : gt({ context: "verb, opens a link" })`open`;
   const disabled = busy || (needsImport && !props.canImport);
   // The whole row is one press target, so a long press for the menu can't also press a button.
   const row = (
@@ -270,7 +270,7 @@ function SessionRow(props: {
       actions={[
         {
           id: "delete",
-          title: gt({ context: "verb, deletes a session" })`Delete`,
+          title: gt({ context: "verb, deletes a session" })`delete`,
           image: "trash",
           attributes: { destructive: true },
         },

@@ -55,7 +55,7 @@ export function SidebarRecentSearches(props: {
     <ul
       id="sidebar-thread-search-results"
       role="listbox"
-      aria-label={gt`Recent searches`}
+      aria-label={gt`recent searches`}
       className="flex flex-col gap-px"
     >
       {props.queries.map((query, index) => (
@@ -131,7 +131,7 @@ export function SidebarThreadSearchResults({
       ref={listRef}
       id="sidebar-thread-search-results"
       role="listbox"
-      aria-label={gt`Thread search results`}
+      aria-label={gt`thread search results`}
       className="flex flex-col gap-px"
     >
       {props.results.map((thread, index) => {

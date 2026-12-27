@@ -128,7 +128,7 @@ function TimelineComment({
             {historical ? (
               <T>
                 <Text className="font-t3-medium">
-                  <Var>{comment.author?.login ?? gt`Unknown author`}</Var>
+                  <Var>{comment.author?.login ?? gt`unknown author`}</Var>
                 </Text>
                 <Text className="text-foreground-muted"> previously approved</Text>
               </T>
@@ -142,7 +142,7 @@ function TimelineComment({
             ) : isGitLabApprovalWithdrawal(comment, actions.provider) ? (
               <T>
                 <Text className="font-t3-medium">
-                  <Var>{comment.author?.login ?? gt`Unknown author`}</Var>
+                  <Var>{comment.author?.login ?? gt`unknown author`}</Var>
                 </Text>
                 <Text className="text-foreground-muted"> withdrew approval</Text>
               </T>

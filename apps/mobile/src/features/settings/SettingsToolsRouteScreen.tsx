@@ -52,7 +52,7 @@ export function SettingsToolsRouteScreen() {
     pushSettingsPage(navigation, "SettingsToolsServer", { serverKey, everywhere });
   const signIn = useAddedServerSignIn(environments, form !== null, open);
   return (
-    <SettingsScreen title={gt`Tools`} menus={[environmentMenu]}>
+    <SettingsScreen title={gt`tools`} menus={[environmentMenu]}>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         showsVerticalScrollIndicator={false}
@@ -82,17 +82,17 @@ export function SettingsToolsRouteScreen() {
                 >
                   <AppActivityIndicator size="small" />
                   <Text textRole="body" className="flex-1 text-foreground-muted">
-                    {gt`Checking your MCP servers…`}
+                    {gt`checking your MCP servers…`}
                   </Text>
                 </View>
               ) : (
                 <Text textRole="body" className="px-4 py-3 text-foreground-muted">
-                  {gt`No MCP servers`}
+                  {gt`no MCP servers`}
                 </Text>
               )}
               <ListActionRow
                 icon="plus"
-                label={gt`Add server`}
+                label={gt`add server`}
                 disabled={addable.length === 0}
                 onPress={() =>
                   setForm({

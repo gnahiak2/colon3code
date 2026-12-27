@@ -123,7 +123,7 @@ export function ProviderUpdateButton({
       onClick={onRun}
     >
       {isUpdating ? <Spinner /> : <DownloadIcon />}
-      {isUpdating ? gt`Updating` : label}
+      {isUpdating ? gt`updating` : label}
     </Button>
   );
   return tooltip === undefined || isUpdating ? (
@@ -145,13 +145,13 @@ function ProjectOverrideInheritance({
   const layers = [
     {
       key: "project",
-      label: gt({ context: "settings layer" })`Project`,
+      label: gt({ context: "settings layer" })`project`,
       enabled: projectEnabled,
       effective: true,
     },
     {
       key: "device",
-      label: gt({ context: "settings layer" })`Device`,
+      label: gt({ context: "settings layer" })`device`,
       enabled: deviceEnabled,
       effective: false,
     },
@@ -165,14 +165,14 @@ function ProjectOverrideInheritance({
               <Button
                 size="icon-micro"
                 variant="ghost-muted"
-                aria-label={gt`Overridden for this project. Show where this value comes from`}
+                aria-label={gt`overridden for this project: show where this value comes from`}
               />
             }
           />
         }
         label={
           <>
-            <T>Overridden for this project</T>
+            <T>overridden for this project</T>
           </>
         }
       >
@@ -203,10 +203,10 @@ function ProjectOverrideInheritance({
                 )}
               >
                 {layer.enabled === null
-                  ? gt({ context: "values differ across targets" })`Mixed`
+                  ? gt({ context: "values differ across targets" })`mixed`
                   : layer.enabled
-                    ? gt({ context: "setting state" })`On`
-                    : gt({ context: "setting state" })`Off`}
+                    ? gt({ context: "setting state" })`on`
+                    : gt({ context: "setting state" })`off`}
                 {layer.effective ? (
                   <CheckIcon aria-hidden className="size-3.5 shrink-0 text-primary" />
                 ) : (
@@ -250,8 +250,8 @@ export function ProviderEnableControl({
             deviceEnabled={deviceEnabled}
           />
           <SettingResetButton
-            ariaLabel={gt`Reset ${{ provider: name }} enablement to default`}
-            tooltip={gt`Reset to the device setting`}
+            ariaLabel={gt`reset ${{ provider: name }} enablement to default`}
+            tooltip={gt`reset to the device setting`}
             disabled={projectOverride.disabled}
             onClick={projectOverride.onReset}
           />
@@ -273,7 +273,7 @@ export function ProviderEnableControl({
             if (projectOverride) projectOverride.onChange(next);
             else void onUpdate(withProviderEnabled(instance, next));
           }}
-          aria-label={gt`Enable ${{ provider: name }}`}
+          aria-label={gt`enable ${{ provider: name }}`}
         />
       </ManagedControl>
     </span>

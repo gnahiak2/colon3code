@@ -36,7 +36,7 @@ export function DeviceToolVersions({
         }
         render={<InlineButton tone="muted" />}
       >
-        {version ? `v${version}` : selected ? gt`Not installed` : gt`Version unknown`}
+        {version ? `v${version}` : selected ? gt`not installed` : gt`version unknown`}
       </PopoverTrigger>
       <PopoverPopup align="end" width="md">
         <PopoverTitle>{m(label)}</PopoverTitle>
@@ -45,7 +45,7 @@ export function DeviceToolVersions({
             <div className="space-y-2 py-3 first:pt-0 last:pb-0">
               <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-xs">
                 <dt className="text-muted-foreground">
-                  <T context="running tool version">Running</T>
+                  <T context="running tool version">running</T>
                 </dt>
                 <dd className="text-right font-mono">
                   {selected.runningVersion ?? gt`not running`}

@@ -276,7 +276,7 @@ function ApplyToAll({
   };
   return (
     <Button size="xs" variant="outline" onClick={() => updateSettings(patch, { source })}>
-      <T>Apply to all</T>
+      <T>apply to all</T>
     </Button>
   );
 }

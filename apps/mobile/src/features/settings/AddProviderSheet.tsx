@@ -235,10 +235,10 @@ export function AddProviderSheet(props: {
       ? null
       : {
           key: "environments",
-          title: gt`Where to add it`,
+          title: gt`where to add it`,
           onBack: back("environments"),
           confirm: {
-            label: gt`Next`,
+            label: gt`next`,
             forward: true,
             disabled: !view.targets.listed.some(({ picked }) => picked),
             onPress: () => setSteps(["environments", view.option.searches ? "agent" : "details"]),
@@ -254,7 +254,7 @@ export function AddProviderSheet(props: {
       ? null
       : {
           key: "agent",
-          title: gt`Choose an agent`,
+          title: gt`choose an agent`,
           onBack: back("agent"),
           children: (
             <AgentChoices
@@ -276,8 +276,8 @@ export function AddProviderSheet(props: {
           onBack: back("details"),
           confirm: {
             label: view.targets.complete
-              ? gt`Next`
-              : gt({ context: "verb, adds a provider" })`Add provider`,
+              ? gt`next`
+              : gt({ context: "verb, adds a provider" })`add provider`,
             forward: view.targets.complete,
             disabled: view.targets.stuck,
             loading: saving,
@@ -303,9 +303,9 @@ export function AddProviderSheet(props: {
       ? null
       : {
           key: "sign-in",
-          title: gt`Sign in`,
+          title: gt`sign in`,
           onBack: back("sign-in"),
-          confirm: { label: gt`Done`, onPress: () => setFinished(true) },
+          confirm: { label: gt`done`, onPress: () => setFinished(true) },
           children: <SignInPage view={view} />,
         };
   const secretPage: SheetPage | null =
@@ -316,7 +316,7 @@ export function AddProviderSheet(props: {
           title: opened.setting.label,
           onBack: () => setSecret(null),
           confirm: {
-            label: gt`Done`,
+            label: gt`done`,
             onPress: () =>
               setSecret(opened.problem === undefined ? null : { id: secret.id, checked: true }),
           },
@@ -345,10 +345,10 @@ export function AddProviderSheet(props: {
       ? null
       : {
           key: "variable",
-          title: gt`Environment variable`,
+          title: gt`environment variable`,
           onBack: () => setVariable(null),
           confirm: {
-            label: gt`Done`,
+            label: gt`done`,
             onPress: () =>
               setVariable(
                 openedVariable.problem === undefined ? null : { id: variable.id, checked: true },
@@ -376,7 +376,7 @@ export function AddProviderSheet(props: {
                 <ListActionRow
                   icon="trash"
                   tone="danger"
-                  label={gt`Remove variable`}
+                  label={gt`remove variable`}
                   onPress={() => {
                     setForm((current) => updateNewProviderVariable(current, variable.id, null));
                     setVariable(null);
@@ -414,7 +414,7 @@ export function AddProviderSheet(props: {
 
   return (
     <Sheet
-      title={gt({ context: "verb, adds a provider" })`Add provider`}
+      title={gt({ context: "verb, adds a provider" })`add provider`}
       fullHeight
       open={!finished && !discarded}
       onCloseRequest={askToClose}
@@ -439,7 +439,7 @@ export function AddProviderSheet(props: {
         <ProviderChoices options={featured} disabled={saving} onChoose={choose} />
         {more.length === 0 ? null : (
           <ProviderChoices
-            title={gt`More providers`}
+            title={gt`more providers`}
             options={more}
             disabled={saving}
             onChoose={choose}
@@ -447,7 +447,7 @@ export function AddProviderSheet(props: {
         )}
         {agents.length === 0 ? null : (
           <ProviderChoices
-            title={gt`Other agents`}
+            title={gt`other agents`}
             options={agents}
             disabled={saving}
             onChoose={choose}
@@ -501,8 +501,8 @@ function AgentChoices(props: {
     <SheetFormScrollView>
       <ListSection>
         <ListInputRow
-          accessibilityLabel={gt`Search ACP Registry`}
-          placeholder={gt`Search agents…`}
+          accessibilityLabel={gt`search ACP Registry`}
+          placeholder={gt`search agents…`}
           value={query}
           keyboard="verbatim"
           onChangeText={setQuery}
@@ -519,7 +519,7 @@ function AgentChoices(props: {
             leading={<ProviderIcon provider="acpRegistry" iconUrl={agent.icon} size={22} />}
             title={agent.name}
             note={{ tone: "muted", text: note === null ? agent.description : m(note) }}
-            {...(added ? { value: gt`Added` } : {})}
+            {...(added ? { value: gt`added` } : {})}
             disabled={added || props.disabled}
             chevron={!added}
             onPress={() => props.onChoose(agent)}
@@ -534,7 +534,7 @@ function AgentChoices(props: {
                 ? gt`None of these environments is connected. What you entered is kept.`
                 : pending
                   ? gt`Searching the registry...`
-                  : gt`No compatible agents found`
+                  : gt`no compatible agents found`
             }
           />
         )}
@@ -623,9 +623,9 @@ function ProviderDetails(props: {
           footer={notes.length === 0 ? undefined : notes.join("\n")}
         >
           <ListInputRow
-            label={gt`Name`}
-            accessibilityLabel={gt`Display name`}
-            placeholder={gt`Name, e.g. Work`}
+            label={gt`name`}
+            accessibilityLabel={gt`display name`}
+            placeholder={gt`name, e.g. Work`}
             value={draft.label}
             keyboard="verbatim"
             disabled={fixed}
@@ -644,8 +644,8 @@ function ProviderDetails(props: {
                 />,
                 <ListInputRow
                   key="color"
-                  label={gt`Hex color`}
-                  accessibilityLabel={gt`Custom hex accent color`}
+                  label={gt`hex color`}
+                  accessibilityLabel={gt`custom hex accent color`}
                   placeholder="#2563eb"
                   value={draft.accentColor}
                   keyboard="verbatim"
@@ -661,7 +661,7 @@ function ProviderDetails(props: {
         <ListSection>
           <ListActionRow
             icon="globe"
-            label={gt`About ${{ name: view.title }}`}
+            label={gt`about ${{ name: view.title }}`}
             onPress={() => void tryOpenExternalUrl(agentUrl, "external-link")}
           />
         </ListSection>
@@ -670,7 +670,7 @@ function ProviderDetails(props: {
         <ListSection>
           <ListActionRow
             icon="globe"
-            label={gt`More info`}
+            label={gt`more info`}
             description={gt`We do not recommend managing multiple ${{ provider }} accounts in :3 Code.`}
             onPress={() => void tryOpenExternalUrl(MULTIPLE_ACCOUNTS_FAQ_URL, "external-link")}
           />
@@ -684,7 +684,7 @@ function ProviderDetails(props: {
               footer={gt`How settings files refer to this provider. It can't be changed later.`}
             >
               <ListInputRow
-                label={gt`Instance ID`}
+                label={gt`instance ID`}
                 value={view.instanceId}
                 keyboard="verbatim"
                 disabled={fixed}
@@ -746,12 +746,12 @@ function VariableRows(props: {
   const [problem] = props.attempted ? variableProblems.values() : [];
   return (
     <View onLayout={({ nativeEvent }) => props.onPlace("variables", nativeEvent.layout.y)}>
-      <ListSection separated title={gt`Environment variables`} problem={problem}>
+      <ListSection separated title={gt`environment variables`} problem={problem}>
         {listedVariables.map((variable) => (
           <ListRow
             key={variable.id}
-            label={variable.form.name.trim() || gt`Unnamed`}
-            detail={variable.form.sensitive ? gt`Secret` : variable.form.value.text}
+            label={variable.form.name.trim() || gt`unnamed`}
+            detail={variable.form.sensitive ? gt`secret` : variable.form.value.text}
             tone={props.attempted && variableProblems.has(variable.id) ? "danger" : "default"}
             disabled={targets.fixed}
             onPress={() => props.onOpen(variable)}
@@ -759,7 +759,7 @@ function VariableRows(props: {
         ))}
         <ListActionRow
           icon="plus"
-          label={gt`Add variable`}
+          label={gt`add variable`}
           disabled={targets.fixed}
           onPress={() => props.onOpen(newProviderVariable())}
         />

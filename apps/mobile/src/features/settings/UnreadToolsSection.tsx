@@ -33,7 +33,7 @@ export function UnreadToolsSection(props: {
               errorDisplayMessage(error, m) ?? gt`The environment request failed.`,
             ].join("\n"),
           }}
-          action={pending ? gt`Checking…` : gt`Try again`}
+          action={pending ? gt`checking…` : gt`try again`}
           disabled={pending}
           onPress={() => refreshToolsEnvironment(appAtomRegistry, serverEnvironment, environment)}
         />

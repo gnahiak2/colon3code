@@ -124,14 +124,14 @@ export function providerErrorPresentation(
   const counts = { progress, attempt: item.retry.attempt };
   const label =
     item.status === "running"
-      ? resolve(msg`Retrying provider (${{ progress }})`)
+      ? resolve(msg`retrying provider (${{ progress }})`)
       : item.status === "completed"
         ? resolve(
             msg`${plural(
               { attempt: counts.attempt },
               {
-                one: part`Provider recovered (${{ progress: counts.progress }} retry)`,
-                other: part`Provider recovered (${{ progress: counts.progress }} retries)`,
+                one: part`provider recovered (${{ progress: counts.progress }} retry)`,
+                other: part`provider recovered (${{ progress: counts.progress }} retries)`,
               },
             )}`,
           )
@@ -141,8 +141,8 @@ export function providerErrorPresentation(
                 msg`${plural(
                   { attempt: counts.attempt },
                   {
-                    one: part`Usage limit reached after ${{ progress: counts.progress }} retry`,
-                    other: part`Usage limit reached after ${{ progress: counts.progress }} retries`,
+                    one: part`usage limit reached after ${{ progress: counts.progress }} retry`,
+                    other: part`usage limit reached after ${{ progress: counts.progress }} retries`,
                   },
                 )}`,
               )
@@ -150,12 +150,12 @@ export function providerErrorPresentation(
                 msg`${plural(
                   { attempt: counts.attempt },
                   {
-                    one: part`Provider error after ${{ progress: counts.progress }} retry`,
-                    other: part`Provider error after ${{ progress: counts.progress }} retries`,
+                    one: part`provider error after ${{ progress: counts.progress }} retry`,
+                    other: part`provider error after ${{ progress: counts.progress }} retries`,
                   },
                 )}`,
               )
-          : resolve(msg`Provider retry stopped (${{ progress }})`);
+          : resolve(msg`provider retry stopped (${{ progress }})`);
   const retryDelay =
     item.status === "running" && item.retry.retryDelayMs !== null && item.retry.retryDelayMs > 0
       ? item.retry.retryDelayMs < 1_000
@@ -808,8 +808,8 @@ function summarizeToolGroupAction(
         msg`${plural(
           { count },
           {
-            one: part`Tried to change ${{ count }} file`,
-            other: part`Tried to change ${{ count }} files`,
+            one: part`tried to change ${{ count }} file`,
+            other: part`tried to change ${{ count }} files`,
           },
         )}`,
       )
@@ -817,8 +817,8 @@ function summarizeToolGroupAction(
         msg`${plural(
           { count },
           {
-            one: part`Tried to run ${{ count }} command`,
-            other: part`Tried to run ${{ count }} commands`,
+            one: part`tried to run ${{ count }} command`,
+            other: part`tried to run ${{ count }} commands`,
           },
         )}`,
       );

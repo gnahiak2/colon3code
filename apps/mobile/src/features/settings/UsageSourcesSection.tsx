@@ -53,7 +53,7 @@ export function UsageSourcesSection(props: {
     <>
       {props.hidden ? null : (
         <EnvironmentMatrix
-          title={gt`Usage sources`}
+          title={gt`usage sources`}
           rows={rows}
           environments={online}
           renderIcon={() => (
@@ -74,14 +74,14 @@ export function UsageSourcesSection(props: {
           {rows.length > 0 ? null : (
             <Text textRole="body" className="px-4 py-3 text-foreground-muted">
               {online.some(({ config }) => config === null)
-                ? gt`Loading…`
-                : gt`No usage sources yet`}
+                ? gt`loading…`
+                : gt`no usage sources yet`}
             </Text>
           )}
           {online.some((environment) => usageSourceLock(environment) === null) ? (
             <ListActionRow
               icon="plus"
-              label={gt`Add usage source`}
+              label={gt`add usage source`}
               onPress={() => setAdding(true)}
             />
           ) : null}
@@ -156,17 +156,17 @@ export function UsageSourceSheet(props: {
   };
   return (
     <Sheet
-      title={editing === null ? gt`Add usage source` : gt`Edit usage source`}
+      title={editing === null ? gt`add usage source` : gt`edit usage source`}
       fullHeight
       open={!done}
       dismissDisabled={saving}
       onCloseRequest={
         hasUsageSourceInput(form) && !targets.complete
           ? () =>
-              Dialog.alert(gt`Discard changes?`, gt`Your unsaved changes will be lost.`, [
-                { text: gt`Keep editing`, style: "cancel" },
+              Dialog.alert(gt`discard changes?`, gt`Your unsaved changes will be lost.`, [
+                { text: gt`keep editing`, style: "cancel" },
                 {
-                  text: gt`Discard changes`,
+                  text: gt`discard changes`,
                   style: "destructive",
                   onPress: () => setClosed(true),
                 },
@@ -174,7 +174,7 @@ export function UsageSourceSheet(props: {
           : undefined
       }
       confirm={{
-        label: editing === null ? gt`Add` : gt`Save`,
+        label: editing === null ? gt`add` : gt`save`,
         loading: saving,
         disabled: targets.chosen.length === 0 && targets.waiting.length > 0,
         onPress: () => void save(),
@@ -197,7 +197,7 @@ export function UsageSourceSheet(props: {
         ) : null}
         {editing === null ? (
           <ListSection
-            title={gt`Type`}
+            title={gt`type`}
             separated
             footer={
               http
@@ -219,7 +219,7 @@ export function UsageSourceSheet(props: {
         <ListSection separated problem={form.attempted ? problems.get("url") : undefined}>
           <ListInputRow
             label={gt`URL`}
-            accessibilityLabel={http ? gt`Endpoint URL` : gt`Hub URL`}
+            accessibilityLabel={http ? gt`endpoint URL` : gt`hub URL`}
             keyboard="url"
             placeholder="https://hub.example.ts.net:8318"
             value={form.url}
@@ -227,18 +227,18 @@ export function UsageSourceSheet(props: {
             onChangeText={(url) => change({ url })}
           />
           <ListInputRow
-            label={gt`Name`}
-            accessibilityLabel={gt`Name (optional)`}
-            placeholder={gt({ context: "a field that can be left empty" })`Optional`}
+            label={gt`name`}
+            accessibilityLabel={gt`name (optional)`}
+            placeholder={gt({ context: "a field that can be left empty" })`optional`}
             value={form.label}
             disabled={fixed}
             onChangeText={(label) => change({ label })}
           />
         </ListSection>
         <SecretValueSections
-          title={http ? gt`Bearer token (optional)` : gt`Management key`}
+          title={http ? gt`bearer token (optional)` : gt`management key`}
           setting={{
-            label: http ? gt`Bearer token (optional)` : gt`Management key`,
+            label: http ? gt`bearer token (optional)` : gt`management key`,
             description: keyNote ?? gt`Stored on the environment and never returned to the app.`,
             placeholder: undefined,
             secret: true,

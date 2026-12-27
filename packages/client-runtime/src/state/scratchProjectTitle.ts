@@ -16,6 +16,6 @@ export function scratchProjectDefaultLabel(
 ): string | null {
   if (project.isScratch !== true) return null;
   return project.hasCustomTitle !== true || project.title === SCRATCH_PROJECT_TITLE
-    ? resolve(msg("No project"))
+    ? resolve(msg("no project"))
     : null;
 }

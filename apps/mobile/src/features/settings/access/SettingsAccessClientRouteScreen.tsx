@@ -61,8 +61,8 @@ export function SettingsAccessClientRouteScreen({
   if (row !== undefined && row.name !== name) setName(row.name);
   return (
     <AccessPage
-      title={row?.kind === "link" ? gt`Pairing link` : (name ?? gt`Client`)}
-      subtitle={row != null && row.machine !== null ? gt`Linked machine` : null}
+      title={row?.kind === "link" ? gt`pairing link` : (name ?? gt`client`)}
+      subtitle={row != null && row.machine !== null ? gt`linked machine` : null}
     >
       {row === undefined ? (
         <Text className="px-2 text-base text-foreground-muted">
@@ -135,7 +135,7 @@ function Client({
     const { environmentId } = place.environment;
     void Dialog.confirm({
       ...sessionRevocationCopy(place, deviceKey, formatDate, messages),
-      confirmText: gt`Revoke`,
+      confirmText: gt`revoke`,
       destructive: true,
       onConfirm: () =>
         void run(session.sessionId, async () => {
@@ -150,7 +150,7 @@ function Client({
             if (row.places.length === 1) leave();
           } else if (!isAtomCommandInterrupted(result)) {
             Dialog.alert(
-              gt`Could not revoke client access`,
+              gt`could not revoke client access`,
               accessFailureMessage(
                 squashAtomCommandFailure(result),
                 place.environment.label,
@@ -170,8 +170,8 @@ function Client({
         separated
         title={
           row.kind === "sessions" && row.machine === null && row.places.length > 1
-            ? gt`Sessions`
-            : gt`Has access to`
+            ? gt`sessions`
+            : gt`has access to`
         }
         {...(footer === null ? {} : { footer })}
       >
@@ -199,7 +199,7 @@ function Client({
         })}
       </SettingsSection>
       {permissions.length === 0 ? null : (
-        <PermissionTable title={gt`Permissions`} environments={permissions} />
+        <PermissionTable title={gt`permissions`} environments={permissions} />
       )}
       {revocation !== null && revocation.targets.length > 1 ? (
         <SettingsSection>
@@ -208,8 +208,8 @@ function Client({
             tone="danger"
             label={
               busy === "all"
-                ? gt`Revoking…`
-                : gt`Revoke on ${{ count: revocation.targets.length }} environments`
+                ? gt`revoking…`
+                : gt`revoke on ${{ count: revocation.targets.length }} environments`
             }
             loading={busy === "all"}
             disabled={busy !== null}
@@ -246,7 +246,7 @@ function PlaceRow(props: {
         ? { note: details === null ? null : { tone: "muted" as const, text: details }, value }
         : {
             note: { tone: "muted" as const, text: [value, details].filter(Boolean).join(" · ") },
-            action: props.revoking ? gt`Revoking…` : gt`Revoke`,
+            action: props.revoking ? gt`revoking…` : gt`revoke`,
             actionTone: "danger" as const,
             disabled: props.disabled === true,
             onPress: onRevoke,

@@ -764,7 +764,7 @@ describe("sidebar render isolation", () => {
     const search = screen.getByRole("combobox", { name: "Search threads" });
     await userEvent.fill(search, "Threa");
     const results = screen
-      .getByRole("listbox", { name: "Thread search results" })
+      .getByRole("listbox", { name: "thread search results" })
       .getByRole("option");
     await expect.element(results).toHaveLength(6);
     await expect.element(results.nth(0)).toHaveAttribute("aria-selected", "true");

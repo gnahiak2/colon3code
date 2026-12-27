@@ -105,7 +105,7 @@ function ReclaimRow({
       label={gt`reclaim space on ${{ environment: label }}`}
       description={
         status.reclaimFailure !== undefined
-          ? gt`The last attempt failed: ${{ reason: status.reclaimFailure }}`
+          ? gt`the last attempt failed: ${{ reason: status.reclaimFailure }}`
           : status.incrementalVacuumEnabled
             ? gt`Shrinks on its own over time. Reclaiming it now restarts :3 Code there. It will be offline for about ${{ minutes }} min.`
             : gt`Restarts :3 Code there. It will be offline for about ${{ minutes }} min.`

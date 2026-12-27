@@ -129,14 +129,14 @@ export function CommandOutputNotice({ path }: { path: string | null }) {
   const expired = useDeadlinePassed(until);
   return (
     <View className="flex-row flex-wrap items-center">
-      <Text className="text-xs text-foreground-muted">{gt`Output truncated`}</Text>
+      <Text className="text-xs text-foreground-muted">{gt`output truncated`}</Text>
       {path ? (
         <Button
           tone="text"
-          label={until !== null && !expired ? gt`Copied` : gt`Copy log path`}
+          label={until !== null && !expired ? gt`copied` : gt`copy log path`}
           onPress={async () => {
             if (await tryCopyTextWithHaptic(path)) setUntil(Date.now() + 1500);
-            else Dialog.alert(gt`Could not copy`, gt`Try again.`);
+            else Dialog.alert(gt`could not copy`, gt`Try again.`);
           }}
         />
       ) : null}

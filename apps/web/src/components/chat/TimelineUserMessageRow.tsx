@@ -511,7 +511,7 @@ function ThreadMovedRow(props: {
       }
       {...(from !== null && canOpen
         ? {
-            actionLabel: gt`Open original thread`,
+            actionLabel: gt`open original thread`,
             onAction: () => props.onOpenThread(from.threadId, from.environmentId),
           }
         : {})}
@@ -694,7 +694,7 @@ export function FoldedMessageHeader(props: {
             dir={labelDirection}
           />
         }
-        label={gt`Open thread ${{ title: props.label }}`}
+        label={gt`open thread ${{ title: props.label }}`}
       >
         {props.label}
       </SharedTooltipTrigger>
@@ -1456,7 +1456,7 @@ function UserMessageDeliveryMarker({ row }: { row: Extract<TimelineRow, { kind: 
   const className =
     "me-1 flex items-center justify-end gap-1 text-xs leading-none text-muted-foreground";
   const problem = failed ? (
-    <span className="text-destructive">{gt`Not sent`}</span>
+    <span className="text-destructive">{gt`not sent`}</span>
   ) : cancelled ? (
     <span className="text-destructive">{gt({ context: "steer status" })`Cancelled`}</span>
   ) : null;

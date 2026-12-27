@@ -35,7 +35,7 @@ export function SecretInput({
       "[&:has(input:not(:placeholder-shown))]:[-webkit-text-security:disc] [&:has(input:not(:placeholder-shown))]:[text-security:disc]",
       props.className,
     ),
-    placeholder: configured ? gt`Saved, type to replace` : (placeholder ?? gt`Not set`),
+    placeholder: configured ? gt`saved, type to replace` : (placeholder ?? gt`not set`),
   };
   if (onCommit) {
     return (

@@ -641,12 +641,12 @@ it("keeps a sign-in handed to a terminal from starting again by itself", async (
     input: { instanceId: "claudeAgent", flowId: "claudeAgent-flow" },
   });
   await act(async () => setAuth("claudeAgent", signIn("claudeAgent", { phase: "cancelled" })));
-  await vi.waitFor(() => expect(pageText()).toContain("Sign-in stopped."));
+  await vi.waitFor(() => expect(pageText()).toContain("sign-in stopped."));
   expect(state.startProviderAuth).not.toHaveBeenCalled();
   button("start again");
   // Set up all queues Codex behind it; Claude Code's sign-in still waits for a click.
   await click("set up all");
-  expect(pageText()).toContain("Sign-in stopped.");
+  expect(pageText()).toContain("sign-in stopped.");
   expect(state.startProviderAuth).not.toHaveBeenCalled();
 });
 

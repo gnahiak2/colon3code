@@ -53,14 +53,14 @@ export const edgeScrollSpeed = (y: number, top: number, bottom: number): number 
 export const rowMoves = ({ index, count }: Pick<RowPlace<never>, "index" | "count">) => [
   ...(index > 0
     ? [
-        { id: "up", title: msg("Move up"), to: index - 1 },
-        { id: "top", title: msg("Move to top"), to: 0 },
+        { id: "up", title: msg("move up"), to: index - 1 },
+        { id: "top", title: msg("move to top"), to: 0 },
       ]
     : []),
   ...(index < count - 1
     ? [
-        { id: "down", title: msg("Move down"), to: index + 1 },
-        { id: "bottom", title: msg("Move to bottom"), to: count - 1 },
+        { id: "down", title: msg("move down"), to: index + 1 },
+        { id: "bottom", title: msg("move to bottom"), to: count - 1 },
       ]
     : []),
 ];

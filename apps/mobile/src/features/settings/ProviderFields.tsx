@@ -60,7 +60,7 @@ function SecretRow(props: {
     <ListRow
       label={props.setting.label}
       detail={
-        isSecretReference(saved) ? saved.reference : stored ? HIDDEN_VALUE : saved || gt`Not set`
+        isSecretReference(saved) ? saved.reference : stored ? HIDDEN_VALUE : saved || gt`not set`
       }
       disabled={props.disabled || props.setting.managedReason !== undefined}
       onPress={props.onPress}
@@ -232,7 +232,7 @@ export function ProviderEnvironmentSection({
   const disabled = pageDisabled || locks?.wholeEnvironment === true;
   return (
     <SettingsSection
-      title={gt`Environment variables`}
+      title={gt`environment variables`}
       separated
       footer={footerOf(
         gt`Set each time this provider starts, for example an API key or a base URL.`,
@@ -260,7 +260,7 @@ export function ProviderEnvironmentSection({
       ))}
       <ListActionRow
         icon="plus"
-        label={gt`Add variable`}
+        label={gt`add variable`}
         disabled={disabled}
         onPress={() => onOpenVariable(null)}
       />

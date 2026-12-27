@@ -78,7 +78,7 @@ function settingLock(
   key: keyof ServerSettings,
   allowed: boolean,
 ): string | Msg | null {
-  if (!allowed) return msg("View only");
+  if (!allowed) return msg("view only");
   const policy = config?.managedPolicy;
   return policy !== undefined && isManagedSettingPath(policy, key)
     ? msg`Managed by ${{ organization: policy.organization }}.`
@@ -138,7 +138,7 @@ export const statusCheckOptions = (
 export const statusCheckLabel = (seconds: number, resolve: M = mSource): string =>
   resolve(
     seconds === 0
-      ? msg({ context: "checks that never run" })`Off`
+      ? msg({ context: "checks that never run" })`off`
       : seconds % 60 === 0
         ? msg`${plural(
             { count: seconds / 60 },
@@ -198,5 +198,5 @@ export function idleCompactionOptions(
 /** The mode in few enough words for a phone's row; that one is in beta is said under the list. */
 export const idleCompactionShortLabel = (mode: IdleCompactionMode, resolve: M = mSource): string =>
   mode === "beforeCacheExpires"
-    ? resolve(msg("Before cache expires"))
+    ? resolve(msg("before cache expires"))
     : idleCompactionModeLabel(mode, resolve);

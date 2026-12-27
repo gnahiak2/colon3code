@@ -167,7 +167,7 @@ function ContinueWithoutProjectDialog(props: {
             <T>Cancel</T>
           </Button>
           <Button onClick={() => void submit()} disabled={pending}>
-            {pending ? <T>Saving…</T> : <T>Continue</T>}
+            {pending ? <T>saving…</T> : <T>continue</T>}
           </Button>
         </DialogFooter>
       </DialogPopup>

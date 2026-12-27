@@ -126,8 +126,8 @@ export const providerUpdateTargets = (
 
 export function getProviderUpdatedDescription(providerCount: number, resolve: M): string {
   return providerCount === 1
-    ? resolve(msg("New sessions will use the updated provider."))
-    : resolve(msg("New sessions will use the updated providers."));
+    ? resolve(msg("new sessions will pick up the updated provider ^w^"))
+    : resolve(msg("new sessions will pick up the updated providers ;3"));
 }
 
 export interface ProviderUpdateRun {

@@ -117,7 +117,7 @@ export default function FontViewer(props: {
     theme: resolvedTheme,
     background,
     foreground,
-    heading: escapeHtml(gt`Font preview`),
+    heading: escapeHtml(gt`font preview`),
     sample: escapeHtml(gt`The quick brown fox jumps over the lazy dog.`),
   });
   return (

@@ -211,7 +211,7 @@ export function MediaActions({
         });
       }
       if (canCopyFile) {
-        items.push({ id: "copy-file", label: m(msg("Copy file")), disabled: unavailable });
+        items.push({ id: "copy-file", label: m(msg("copy file")), disabled: unavailable });
       }
 
       menuOpen.current = true;

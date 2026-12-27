@@ -25,10 +25,10 @@ export function StoreUpdateToast(props: {
   return (
     <Toast
       key={update}
-      message={gt`Update available`}
+      message={gt`update available`}
       icon="arrow.down.circle"
       singleLine
-      action={{ label: gt`Update`, onPress: openStorePage }}
+      action={{ label: gt`update`, onPress: openStorePage }}
       dismissMode="swipe"
       onDismiss={() => void savePreferences({ dismissedStoreUpdate: update })}
       onCollapsedHeightChange={props.onCollapsedHeightChange}

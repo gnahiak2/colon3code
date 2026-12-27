@@ -284,7 +284,7 @@ export const MarkdownFileLink = memo(function MarkdownFileLink({
               ] as const)
             : []),
           ...(onCopyFile && !isDirectory
-            ? ([{ id: "copy-file", label: gt`Copy file` }] as const)
+            ? ([{ id: "copy-file", label: gt`copy file` }] as const)
             : []),
           ...copyItems.map(({ id, label }) => ({ id, label })),
         ] as const,

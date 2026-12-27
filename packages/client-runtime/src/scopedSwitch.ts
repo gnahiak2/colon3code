@@ -49,8 +49,8 @@ export function scopedSwitch<Environment extends MatrixEnvironment>(
       : movable.length === 0 && reasons.size === 1
         ? [...reasons][0]!
         : stuck.length === 1
-          ? resolve(msg`Can't change ${{ environment: stuck[0]!.environment.label }}`)
-          : resolve(msg`Can't change ${{ count: stuck.length }} environments`);
+          ? resolve(msg`can't change ${{ environment: stuck[0]!.environment.label }}`)
+          : resolve(msg`can't change ${{ count: stuck.length }} environments`);
   const note = mixed ?? stuckNote;
   const noteIsReason = reasons.size === 1 && note === [...reasons][0];
   const differ = targets.some(({ on }) => on !== targets[0]!.on);
@@ -69,8 +69,8 @@ export function scopedSwitch<Environment extends MatrixEnvironment>(
               const text =
                 (noteIsReason ? null : reason(target)) ??
                 (on
-                  ? msg({ context: "state on one environment" })`On`
-                  : msg({ context: "state on one environment" })`Off`);
+                  ? msg({ context: "state on one environment" })`on`
+                  : msg({ context: "state on one environment" })`off`);
               return `${environment.label}: ${resolve(text)}`;
             })
             .join("\n"),
@@ -85,7 +85,7 @@ function mixedSwitchNote(
   const on = targets.filter((target) => target.on);
   const off = targets.filter((target) => !target.on);
   if (on.length === 0 || off.length === 0) return null;
-  if (off.length === 1) return resolve(msg`Mixed · off on ${{ environment: off[0]!.label }}`);
-  if (on.length === 1) return resolve(msg`Mixed · on for ${{ environment: on[0]!.label }}`);
+  if (off.length === 1) return resolve(msg`mixed · off on ${{ environment: off[0]!.label }}`);
+  if (on.length === 1) return resolve(msg`mixed · on for ${{ environment: on[0]!.label }}`);
   return resolve(msg`Mixed · on for ${{ count: on.length }} of ${{ total: targets.length }}`);
 }

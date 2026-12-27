@@ -95,7 +95,7 @@ export function offerApproval(
       if (result._tag === "Success") return true;
       toastManager.add({
         type: "error",
-        title: m(msg("The settings could not be saved.")),
+        title: m(msg("couldn't save settings 3:")),
         description:
           accessFailureMessage(squashAtomCommandFailure(result), environment.label, m) ??
           m(msg("The action could not be completed. Try again.")),
@@ -127,7 +127,7 @@ export const deviceRevokeRun =
       ? null
       : {
           ...failure,
-          confirm: m(msg("Try again")),
+          confirm: m(msg("try again")),
           failed: true,
           run: deviceRevokeRun(
             revocation,
@@ -151,7 +151,7 @@ const environmentRevokeRun =
     const failed = (message: string): RevokeStep => ({
       title,
       message,
-      confirm: m(msg("Try again")),
+      confirm: m(msg("try again")),
       failed: true,
       run: environmentRevokeRun({ environmentId, label }, title, revoke, m, onRevoked),
     });
@@ -172,7 +172,7 @@ const environmentRevokeRun =
 export const sessionRevokeRun = ({ environment, sessions }: AccessPlace, m: M) =>
   environmentRevokeRun(
     environment,
-    m(msg("Could not revoke client access")),
+    m(msg("couldn't revoke client access 3:")),
     () =>
       runAtomCommand(
         appAtomRegistry,
@@ -219,7 +219,7 @@ export const otherClientsRevokeRun =
       ? null
       : {
           ...failure,
-          confirm: m(msg("Try again")),
+          confirm: m(msg("try again")),
           failed: true,
           run: otherClientsRevokeRun(
             outcome.failed.map(({ environment }) => environment),
@@ -284,7 +284,7 @@ export function AccessRevokeDialog({
                 />
                 <span className="min-w-0">
                   <span className="block text-sm font-medium text-foreground">
-                    <T>Require approval for new devices</T>
+                    <T>require approval for new devices</T>
                   </span>
                   <span className="block text-xs text-muted-foreground">
                     <T>The device has to be approved here before it can connect again.</T>
@@ -295,7 +295,7 @@ export function AccessRevokeDialog({
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogClose disabled={busy} render={<Button variant="outline" disabled={busy} />}>
-              {step.failed ? gt`Close` : gt`Cancel`}
+              {step.failed ? gt`close` : gt`cancel`}
             </AlertDialogClose>
             <Button variant="destructive" disabled={busy} onClick={() => void confirm()}>
               {busy ? <Spinner size="sm" /> : null}

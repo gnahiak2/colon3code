@@ -118,9 +118,9 @@ export async function runToolWrite(
     return;
   }
   Dialog.alert(failure.title, failure.message, [
-    { text: m(msg("Close")), style: "cancel" },
+    { text: m(msg("close")), style: "cancel" },
     {
-      text: m(msg("Try again")),
+      text: m(msg("try again")),
       onPress: () =>
         void runToolWrite(
           outcome.failed.map(({ environment }) => environment),

@@ -48,10 +48,10 @@ export interface DescriptorPreset<Label = string> {
 }
 
 const EFFORT_CHOICES = [
-  { id: "low", label: msg({ context: "reasoning level" })`Low` },
-  { id: "medium", label: msg({ context: "reasoning level" })`Medium`, isDefault: true },
-  { id: "high", label: msg({ context: "reasoning level" })`High` },
-  { id: "xhigh", label: msg({ context: "reasoning level" })`Extra High` },
+  { id: "low", label: msg({ context: "reasoning level" })`low` },
+  { id: "medium", label: msg({ context: "reasoning level" })`medium`, isDefault: true },
+  { id: "high", label: msg({ context: "reasoning level" })`high` },
+  { id: "xhigh", label: msg({ context: "reasoning level" })`extra high` },
 ] as const;
 
 const DESCRIPTOR_PRESETS_BY_KIND: Partial<
@@ -60,50 +60,50 @@ const DESCRIPTOR_PRESETS_BY_KIND: Partial<
   [ProviderDriverKind.make("codex")]: [
     {
       id: "reasoningEffort",
-      label: msg({ context: "model option name" })`Reasoning`,
+      label: msg({ context: "model option name" })`reasoning`,
       type: "select",
       choices: EFFORT_CHOICES,
     },
     {
       id: "serviceTier",
-      label: msg({ context: "model option name" })`Speed`,
+      label: msg({ context: "model option name" })`speed`,
       type: "select",
       choices: [
-        { id: "default", label: msg({ context: "speed tier" })`Standard`, isDefault: true },
-        { id: "fast", label: msg({ context: "speed tier" })`Fast` },
+        { id: "default", label: msg({ context: "speed tier" })`standard`, isDefault: true },
+        { id: "fast", label: msg({ context: "speed tier" })`fast` },
       ],
     },
   ],
   [ProviderDriverKind.make("claudeAgent")]: [
     {
       id: "effort",
-      label: msg({ context: "model option name" })`Reasoning`,
+      label: msg({ context: "model option name" })`reasoning`,
       type: "select",
       choices: [
-        { id: "low", label: msg({ context: "reasoning level" })`Low` },
-        { id: "medium", label: msg({ context: "reasoning level" })`Medium` },
-        { id: "high", label: msg({ context: "reasoning level" })`High`, isDefault: true },
-        { id: "xhigh", label: msg({ context: "reasoning level" })`Extra High` },
-        { id: "max", label: msg({ context: "reasoning level" })`Max` },
+        { id: "low", label: msg({ context: "reasoning level" })`low` },
+        { id: "medium", label: msg({ context: "reasoning level" })`medium` },
+        { id: "high", label: msg({ context: "reasoning level" })`high`, isDefault: true },
+        { id: "xhigh", label: msg({ context: "reasoning level" })`extra high` },
+        { id: "max", label: msg({ context: "reasoning level" })`max` },
       ],
     },
-    { id: "fastMode", label: msg({ context: "model option name" })`Fast Mode`, type: "boolean" },
-    { id: "thinking", label: msg({ context: "model option name" })`Thinking`, type: "boolean" },
+    { id: "fastMode", label: msg({ context: "model option name" })`fast mode`, type: "boolean" },
+    { id: "thinking", label: msg({ context: "model option name" })`thinking`, type: "boolean" },
   ],
   [ProviderDriverKind.make("cursor")]: [
     {
       id: "reasoning",
-      label: msg({ context: "model option name" })`Reasoning`,
+      label: msg({ context: "model option name" })`reasoning`,
       type: "select",
       choices: EFFORT_CHOICES,
     },
-    { id: "fastMode", label: msg({ context: "model option name" })`Fast Mode`, type: "boolean" },
-    { id: "thinking", label: msg({ context: "model option name" })`Thinking`, type: "boolean" },
+    { id: "fastMode", label: msg({ context: "model option name" })`fast mode`, type: "boolean" },
+    { id: "thinking", label: msg({ context: "model option name" })`thinking`, type: "boolean" },
   ],
   [ProviderDriverKind.make("githubCopilot")]: [
     {
       id: "reasoningEffort",
-      label: msg({ context: "model option name" })`Reasoning`,
+      label: msg({ context: "model option name" })`reasoning`,
       type: "select",
       choices: EFFORT_CHOICES,
     },
@@ -127,33 +127,33 @@ const DESCRIPTOR_PRESETS_BY_KIND: Partial<
   [ProviderDriverKind.make("pi")]: [
     {
       id: "thinking",
-      label: msg({ context: "model option name" })`Thinking`,
+      label: msg({ context: "model option name" })`thinking`,
       type: "select",
       choices: [
-        { id: "off", label: msg({ context: "reasoning level" })`Off` },
-        { id: "minimal", label: msg({ context: "reasoning level" })`Minimal` },
-        { id: "low", label: msg({ context: "reasoning level" })`Low` },
-        { id: "medium", label: msg({ context: "reasoning level" })`Medium`, isDefault: true },
-        { id: "high", label: msg({ context: "reasoning level" })`High` },
-        { id: "xhigh", label: msg({ context: "reasoning level" })`Extra High` },
-        { id: "max", label: msg({ context: "reasoning level" })`Max` },
+        { id: "off", label: msg({ context: "reasoning level" })`off` },
+        { id: "minimal", label: msg({ context: "reasoning level" })`minimal` },
+        { id: "low", label: msg({ context: "reasoning level" })`low` },
+        { id: "medium", label: msg({ context: "reasoning level" })`medium`, isDefault: true },
+        { id: "high", label: msg({ context: "reasoning level" })`high` },
+        { id: "xhigh", label: msg({ context: "reasoning level" })`extra high` },
+        { id: "max", label: msg({ context: "reasoning level" })`max` },
       ],
     },
   ],
   [ProviderDriverKind.make("opencode")]: [
     {
       id: "variant",
-      label: msg({ context: "model option name" })`Reasoning`,
+      label: msg({ context: "model option name" })`reasoning`,
       type: "select",
       choices: EFFORT_CHOICES,
     },
     {
       id: "agent",
-      label: msg({ context: "model option name" })`Agent`,
+      label: msg({ context: "model option name" })`agent`,
       type: "select",
       choices: [
-        { id: "build", label: msg({ context: "OpenCode agent name" })`Build`, isDefault: true },
-        { id: "plan", label: msg({ context: "OpenCode agent name" })`Plan` },
+        { id: "build", label: msg({ context: "OpenCode agent name" })`build`, isDefault: true },
+        { id: "plan", label: msg({ context: "OpenCode agent name" })`plan` },
       ],
     },
   ],
@@ -516,17 +516,17 @@ export const customModelCloseQuestion = (
 ) =>
   saving
     ? {
-        title: msg("Close while it's being saved?"),
+        title: msg("close while it's being saved?"),
         message: msg("Closing doesn't stop it. You'll see a message if it fails."),
-        stay: msg("Keep open"),
-        leave: msg("Close"),
+        stay: msg("keep open"),
+        leave: msg("close"),
       }
     : customModelDraftChanged(mode, draft)
       ? {
-          title: msg("Discard changes?"),
+          title: msg("discard changes?"),
           message: msg("Your unsaved changes will be lost."),
-          stay: msg("Keep editing"),
-          leave: msg("Discard changes"),
+          stay: msg("keep editing"),
+          leave: msg("discard changes"),
         }
       : null;
 

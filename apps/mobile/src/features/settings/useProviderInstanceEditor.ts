@@ -125,7 +125,7 @@ export function useProviderInstanceEditor(
   /** For a control without a place of its own for an error. */
   async function saveNow(next: ProviderInstanceConfig) {
     const { saved, error } = await save(next);
-    if (error !== null) Dialog.alert(gt`Could not save provider settings`, error);
+    if (error !== null) Dialog.alert(gt`could not save provider settings`, error);
     return saved;
   }
 
@@ -149,7 +149,7 @@ export function useProviderInstanceEditor(
         const error = providerInstanceFailureText(result, m);
         if (error !== null) {
           Dialog.alert(
-            row.isDefault ? gt`Could not reset provider` : gt`Could not remove provider`,
+            row.isDefault ? gt`could not reset provider` : gt`could not remove provider`,
             error,
           );
         }

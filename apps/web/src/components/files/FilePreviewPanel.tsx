@@ -2186,7 +2186,7 @@ function FilePreviewPanelContent({
               saveOverChangedFile({ environmentId, cwd, relativePath }, handlePendingChange)
             }
           >
-            <T>Save</T>
+            <T>save</T>
           </Button>
           <Button
             size="xs"
@@ -2198,7 +2198,7 @@ function FilePreviewPanelContent({
               file.refresh();
             }}
           >
-            <T>Load the file and drop my changes</T>
+            <T>load the file and drop my changes</T>
           </Button>
         </div>
       ) : null}

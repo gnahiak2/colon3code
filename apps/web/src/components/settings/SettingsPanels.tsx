@@ -531,7 +531,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       : []),
     ...(settings.notificationsOnlyWhenNeeded !==
     DEFAULT_UNIFIED_SETTINGS.notificationsOnlyWhenNeeded
-      ? [gt`Only when a thread needs you`]
+      ? [gt`only when a thread needs you`]
       : []),
     ...(isElectron && !settings.hostRequestNotificationsEnabled
       ? [gt`T3 Connect join requests`]
@@ -573,15 +573,15 @@ export function useSettingsRestore(onRestored?: () => void) {
       ? [gt`composer context`]
       : []),
     ...(settings.sharedPanelWidth !== DEFAULT_UNIFIED_SETTINGS.sharedPanelWidth
-      ? [gt`Shared panel width`]
+      ? [gt`shared panel width`]
       : []),
     ...getChangedTypographySettingLabels(settings, messages),
     ...(!isDefaultSidebarRowLayout(resolveSidebarRowLayout(settings.sidebarRowLayout))
-      ? [gt`Sidebar thread rows`]
+      ? [gt`sidebar thread rows`]
       : []),
     ...(!isDefaultThreadDetailsVisibility(resolveThreadDetailsVisibility(settings)) ||
     !isDefaultThreadDetailsOrder(resolveThreadDetailsOrder(settings))
-      ? [gt`Thread details`]
+      ? [gt`thread details`]
       : []),
     ...(settings.diffFilesCollapsed !== DEFAULT_UNIFIED_SETTINGS.diffFilesCollapsed
       ? [gt`default diff file state`]
@@ -610,7 +610,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       ? [gt`open subagents and side chats in`]
       : []),
     ...(settings.fileLinkOpenTarget !== DEFAULT_UNIFIED_SETTINGS.fileLinkOpenTarget
-      ? [gt`Open file links in`]
+      ? [gt`open file links in`]
       : []),
     ...(settings.toolCallVisibility !== DEFAULT_UNIFIED_SETTINGS.toolCallVisibility
       ? [gt`tool calls in chat`]
@@ -659,7 +659,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       ? [gt`archive confirmation`]
       : []),
     ...(settings.confirmTerminalClose !== DEFAULT_UNIFIED_SETTINGS.confirmTerminalClose
-      ? [gt`Terminal close confirmation`]
+      ? [gt`terminal close confirmation`]
       : []),
     ...(settings.confirmThreadDelete !== DEFAULT_UNIFIED_SETTINGS.confirmThreadDelete
       ? [gt`delete confirmation`]
@@ -906,7 +906,7 @@ export function GeneralSettingsPanel() {
               onCheckedChange={(checked) =>
                 updateSettings({ notificationsOnlyWhenNeeded: checked })
               }
-              aria-label={gt`Only when a thread needs you`}
+              aria-label={gt`only when a thread needs you`}
             />
           }
         />
@@ -1332,7 +1332,7 @@ export function GeneralSettingsPanel() {
         />
       </SettingsSection>
 
-      <SettingsSection id="privacy" title={gt`Privacy & telemetry`}>
+      <SettingsSection id="privacy" title={gt`privacy & telemetry`}>
         <TelemetrySettings />
       </SettingsSection>
     </SettingsPageContainer>
@@ -2635,10 +2635,10 @@ function AgentFeedbackRow() {
           }}
         >
           <div className="w-full sm:w-40">
-            <SelectTrigger size="sm" aria-label={gt`Agent feedback`}>
+            <SelectTrigger size="sm" aria-label={gt`agent feedback`}>
               <SelectValue>
                 {(mode: AgentFeedbackMode | null) =>
-                  mode === null ? gt`Mixed` : m(AGENT_FEEDBACK_MODE_LABELS[mode])
+                  mode === null ? gt`mixed` : m(AGENT_FEEDBACK_MODE_LABELS[mode])
                 }
               </SelectValue>
             </SelectTrigger>

@@ -855,7 +855,7 @@ function ReviewVerdictEvent({
               label={pullRequestReviewOutcomeStaleLabel(outcome, resolve)}
             >
               {freshness === "historical" ? (
-                gt`Previously approved`
+                gt`previously approved`
               ) : stale ? (
                 <>
                   <span aria-hidden>{pullRequestReviewOutcomeLabel(outcome, resolve)}</span>

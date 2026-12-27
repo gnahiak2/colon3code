@@ -14,22 +14,22 @@ export interface ScheduledTaskTemplate {
 export const SCHEDULED_TASK_TEMPLATES: ReadonlyArray<ScheduledTaskTemplate> = [
   {
     id: "dependency-check",
-    badge: msg("Daily at 02:00"),
-    title: msg("Nightly dependency check"),
+    badge: msg("daily at 02:00"),
+    title: msg("nightly dependency check"),
     description: msg("Update outdated dependencies and open a PR if tests pass."),
     schedule: { type: "fixed_time", timeOfDay: "02:00", weekdays: [0, 1, 2, 3, 4, 5, 6] },
   },
   {
     id: "triage-issues",
-    badge: msg("Weekdays at 09:30"),
-    title: msg("Triage new issues"),
+    badge: msg("weekdays at 09:30"),
+    title: msg("triage new issues"),
     description: msg("Label and summarize issues opened since yesterday."),
     schedule: { type: "fixed_time", timeOfDay: "09:30", weekdays: [1, 2, 3, 4, 5] },
   },
   {
     id: "flaky-tests",
-    badge: msg("Every 6 hours"),
-    title: msg("Watch flaky tests"),
+    badge: msg("every 6 hours"),
+    title: msg("watch flaky tests"),
     description: msg("Rerun the flaky suite and report tests that failed twice."),
     schedule: { type: "interval", everyMs: 6 * 60 * 60_000 },
   },

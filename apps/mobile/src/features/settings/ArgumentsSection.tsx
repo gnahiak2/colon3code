@@ -24,20 +24,20 @@ export function ArgumentsSection(props: {
   const hint = gt`One per row, in order. Each is passed exactly as written, so leave out quotes.`;
   return (
     <SettingsSection
-      title={gt`Arguments`}
+      title={gt`arguments`}
       footer={managedReason === undefined ? hint : `${hint}\n${managedReason}`}
       separated
     >
       {rows.map((row, index) => (
         <ListInputRow
           key={row.id}
-          accessibilityLabel={gt`Argument ${{ number: index + 1 }}`}
+          accessibilityLabel={gt`argument ${{ number: index + 1 }}`}
           value={row.value}
           keyboard="verbatim"
           autoFocus={row.id === addedId}
           disabled={locked}
           remove={{
-            label: gt`Remove argument ${{ number: index + 1 }}`,
+            label: gt`remove argument ${{ number: index + 1 }}`,
             onPress: () => props.onChange(rows.filter(({ id }) => id !== row.id)),
           }}
           onChangeText={(text) => {
@@ -49,7 +49,7 @@ export function ArgumentsSection(props: {
       ))}
       <ListActionRow
         icon="plus"
-        label={gt`Add argument`}
+        label={gt`add argument`}
         disabled={locked}
         onPress={() => {
           const added = newArgumentRow();

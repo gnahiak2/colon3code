@@ -329,7 +329,7 @@ function UsageScreen(props: {
           <View className="w-full gap-4 self-center" style={{ maxWidth: MAX_CONTENT_WIDTH }}>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt`Open Wrapped 2026`}
+              accessibilityLabel={gt`open Wrapped 2026`}
               onPress={() =>
                 (navigation as { navigate: (name: string) => void }).navigate("Wrapped")
               }

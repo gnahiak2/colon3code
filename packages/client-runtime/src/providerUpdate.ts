@@ -9,7 +9,7 @@ import { getProviderVersionLabel } from "./providerStatus.ts";
 
 const COMPATIBILITY_TITLES = {
   graceful: msg("Limited support"),
-  unsupported: msg("Unsupported version"),
+  unsupported: msg("unsupported version"),
   broken: msg("Known broken version"),
 } as const;
 
@@ -72,7 +72,7 @@ export function getProviderVersionAdvisoryPresentation(
   }
   if (providerUpdateCheckFailed(advisory, compatibility)) {
     return {
-      title: resolve(msg("Could not check for updates")),
+      title: resolve(msg("could not check for updates")),
       detail: resolve(
         msg("This machine could not look up the latest version. A newer one may be out."),
       ),
@@ -93,7 +93,7 @@ export function getProviderVersionAdvisoryPresentation(
   const current = getProviderVersionLabel(advisory.currentVersion);
   const latest = getProviderVersionLabel(advisory.latestVersion);
   return {
-    title: resolve(msg("Update available")),
+    title: resolve(msg("update available")),
     detail: advisory.message ?? (current && latest ? `${current} → ${latest}` : latest),
     updateCommand: advisory.updateCommand,
     emphasis: "normal",
@@ -215,7 +215,7 @@ export function providerVersionState(
   const progress = isUpdating
     ? ((updateState?.status === "queued" || updateState?.status === "running"
         ? updateState.message
-        : null) ?? resolve(msg("Starting update")))
+        : null) ?? resolve(msg("starting update")))
     : null;
   return {
     advisory,
@@ -232,9 +232,9 @@ export function providerVersionState(
       ? null
       : targetVersion !== null
         ? {
-            label: resolve(msg`Install ${{ version: getProviderVersionLabel(targetVersion) }}`),
+            label: resolve(msg`install ${{ version: getProviderVersionLabel(targetVersion) }}`),
             targetVersion,
           }
-        : { label: isReinstall ? resolve(msg("Reinstall")) : resolve(msg("Update now")) },
+        : { label: isReinstall ? resolve(msg("reinstall")) : resolve(msg("update now")) },
   };
 }

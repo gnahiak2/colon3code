@@ -100,12 +100,12 @@ export function SettingsProviderRouteScreen({
       return;
     }
     Dialog.alert(
-      gt`Discard changes?`,
+      gt`discard changes?`,
       gt`Your unsaved changes will be lost.`,
       [
-        { text: gt`Keep editing`, style: "cancel" },
+        { text: gt`keep editing`, style: "cancel" },
         {
-          text: gt`Discard changes`,
+          text: gt`discard changes`,
           style: "destructive",
           onPress: () => navigation.dispatch(data.action),
         },
@@ -115,9 +115,9 @@ export function SettingsProviderRouteScreen({
   });
   if (!environment) {
     return (
-      <ProviderPage title={gt`Provider`} guarded={guarded}>
+      <ProviderPage title={gt`provider`} guarded={guarded}>
         <Notice
-          title={gt`Device unavailable`}
+          title={gt`device unavailable`}
           description={gt`This environment is no longer saved on this device.`}
         />
       </ProviderPage>
@@ -144,7 +144,7 @@ export function SettingsProviderRouteScreen({
       m,
     );
     return (
-      <ProviderPage title={gt`Provider`} guarded={guarded}>
+      <ProviderPage title={gt`provider`} guarded={guarded}>
         <Notice title={title} description={description} error={error} />
       </ProviderPage>
     );
@@ -254,7 +254,7 @@ function ProviderDetail(props: {
   const barOverlap = useBarOverlap();
   if (!row) {
     return (
-      <ProviderPage title={gt`Provider`} guarded={hasProviderDraft(draft)}>
+      <ProviderPage title={gt`provider`} guarded={hasProviderDraft(draft)}>
         <Text className="px-2 text-foreground-muted">
           {gt`This provider is no longer available on this device.`}
         </Text>
@@ -317,8 +317,8 @@ function ProviderDetail(props: {
       title: question,
       message: consequence,
       confirmText: row.isDefault
-        ? gt({ context: "verb, restore the default settings" })`Reset`
-        : gt`Remove`,
+        ? gt({ context: "verb, restore the default settings" })`reset`
+        : gt`remove`,
       destructive: true,
       onConfirm: () => {
         void remove().then((removed) => {
@@ -375,7 +375,7 @@ function ProviderDetail(props: {
         scroll={scroll}
         confirm={
           changed && !locked
-            ? { label: gt`Save`, loading: pending, onPress: () => void saveDraft() }
+            ? { label: gt`save`, loading: pending, onPress: () => void saveDraft() }
             : undefined
         }
       >
@@ -397,7 +397,7 @@ function ProviderDetail(props: {
             />
           )}
           <SettingsSwitchRow
-            label={gt({ context: "setting state" })`Enabled`}
+            label={gt({ context: "setting state" })`enabled`}
             value={enablement.enabled}
             disabled={enableLocked || denied || isProviderSwitchFixed(row.driver)}
             onValueChange={(enabled) =>
@@ -409,11 +409,11 @@ function ProviderDetail(props: {
           {enablement.overridden ? (
             <ListActionRow
               icon="arrow.uturn.backward"
-              label={gt`Reset to the device setting`}
+              label={gt`reset to the device setting`}
               detail={
                 enablement.deviceEnabled
-                  ? gt({ context: "setting state" })`On`
-                  : gt({ context: "setting state" })`Off`
+                  ? gt({ context: "setting state" })`on`
+                  : gt({ context: "setting state" })`off`
               }
               disabled={enableLocked}
               onPress={() => setProjectEnabled(undefined)}
@@ -431,7 +431,7 @@ function ProviderDetail(props: {
         {!locked && provider && canManageProviderAccount(provider) ? (
           <ProviderAccount environment={environment} provider={provider} signInKey={signInKey} />
         ) : signInKey === null ? null : (
-          <SettingsSection title={gt`Account`} footer={signInKey.footer}>
+          <SettingsSection title={gt`account`} footer={signInKey.footer}>
             {signInKey.row}
           </SettingsSection>
         )}
@@ -444,7 +444,7 @@ function ProviderDetail(props: {
           <SettingsSection>
             <SettingsRow
               icon="bubble.left.and.bubble.right"
-              label={gt`Native sessions`}
+              label={gt`native sessions`}
               onPress={() =>
                 pushSettingsPage(navigation, "SettingsProviderSessions", {
                   environmentId: environment.environmentId,
@@ -474,20 +474,20 @@ function ProviderDetail(props: {
             footer={gt`Use the existing CLI to set its path and home folder yourself.`}
           >
             <ListActionRow
-              label={gt`Use existing CLI`}
+              label={gt`use existing CLI`}
               disabled={disabled}
               onPress={() => void saveNow(withCodexSetupMode(instance, "existing"))}
             />
           </ProviderProgramSection>
         ) : description.definition === undefined ? (
           <SettingsSection
-            title={gt`Runtime`}
+            title={gt`runtime`}
             footer={
               (row.driver === "grok" ? provider?.unavailableReason : undefined) ??
               gt`This provider uses ${{ driver: String(row.driver) }}, which this version of :3 Code doesn't include. Its settings are kept.`
             }
           >
-            <ListRowLayout label={gt`Driver`} detail={String(row.driver)} />
+            <ListRowLayout label={gt`driver`} detail={String(row.driver)} />
           </SettingsSection>
         ) : (
           <ProviderConfigSections
@@ -517,7 +517,7 @@ function ProviderDetail(props: {
         />
         <View onLayout={({ nativeEvent }) => placeSection("accentColor", nativeEvent.layout.y)}>
           <SettingsSection
-            title={gt`Appearance`}
+            title={gt`appearance`}
             separated
             problem={
               problems.has("accentColor")
@@ -526,9 +526,9 @@ function ProviderDetail(props: {
             }
           >
             <ListInputRow
-              label={gt`Name`}
-              accessibilityLabel={gt`Display name`}
-              placeholder={description.definition?.label ?? gt`Instance label`}
+              label={gt`name`}
+              accessibilityLabel={gt`display name`}
+              placeholder={description.definition?.label ?? gt`instance label`}
               value={draft.texts.displayName ?? savedProviderText(instance, "displayName")}
               keyboard="verbatim"
               disabled={textLocked}
@@ -540,8 +540,8 @@ function ProviderDetail(props: {
               onPick={(picked) => void pickColor(picked)}
             />
             <ListInputRow
-              label={gt`Hex color`}
-              accessibilityLabel={gt`Custom hex accent color`}
+              label={gt`hex color`}
+              accessibilityLabel={gt`custom hex accent color`}
               placeholder="#2563eb"
               value={draft.texts.accentColor ?? color ?? ""}
               keyboard="verbatim"
@@ -551,7 +551,7 @@ function ProviderDetail(props: {
             {color === undefined ? null : (
               <ListActionRow
                 icon="xmark"
-                label={gt`Clear color`}
+                label={gt`clear color`}
                 disabled={disabled}
                 onPress={() => void pickColor("")}
               />
@@ -563,7 +563,7 @@ function ProviderDetail(props: {
             <ListActionRow
               icon={row.isDefault ? "arrow.uturn.backward" : "trash"}
               tone="danger"
-              label={row.isDefault ? gt`Reset to defaults` : gt`Remove provider`}
+              label={row.isDefault ? gt`reset to defaults` : gt`remove provider`}
               disabled={disabled || description.removalDenial !== undefined}
               onPress={confirmRemoval}
             />
@@ -607,7 +607,7 @@ export function AccentSwatches(props: {
   return (
     <View className="gap-1 px-4 py-3">
       <Text textRole="body" className="text-foreground">
-        <T>Accent color</T>
+        <T>accent color</T>
       </Text>
       <View className="-mx-1.5 max-w-[336px]">
         {SWATCH_ROWS.map((names) => (

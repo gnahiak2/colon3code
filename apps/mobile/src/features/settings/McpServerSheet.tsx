@@ -161,16 +161,16 @@ export function McpServerSheet(props: {
     <Sheet
       title={
         mode.kind === "add"
-          ? gt`Add an MCP server`
+          ? gt`add an MCP server`
           : mode.kind === "edit"
-            ? gt`Edit ${{ server: mode.name }}`
-            : gt`Add ${{ server: mode.name }} to :3 Code`
+            ? gt`edit ${{ server: mode.name }}`
+            : gt`add ${{ server: mode.name }} to :3 Code`
       }
       fullHeight
       open={finished === null}
       dismissDisabled={saving && finished === null}
       confirm={{
-        label: mode.kind === "edit" ? gt`Save` : gt`Add server`,
+        label: mode.kind === "edit" ? gt`save` : gt`add server`,
         disabled: removed || (chosen.length === 0 && waiting.length > 0),
         loading: saving,
         onPress: () => void submit(),
@@ -181,7 +181,7 @@ export function McpServerSheet(props: {
           : [
               {
                 key: "variable",
-                title: http ? gt`Header` : gt`Environment variable`,
+                title: http ? gt`header` : gt`environment variable`,
                 onBack: () => leaveVariable(variable.id),
                 children: (
                   <VariablePage
@@ -210,9 +210,9 @@ export function McpServerSheet(props: {
     >
       <SheetFormScrollView ref={scroll}>
         {mode.kind === "add" ? (
-          <ListSection title={gt`How :3 Code reaches it`} separated>
+          <ListSection title={gt`how :3 Code reaches it`} separated>
             <ListChoiceRow
-              label={gt`Command`}
+              label={gt`command`}
               selected={!http}
               disabled={fixed}
               onPress={() => update({ kind: "stdio" })}
@@ -260,7 +260,7 @@ export function McpServerSheet(props: {
             ].join("\n")}
           >
             <ListInputRow
-              label={gt`Name`}
+              label={gt`name`}
               value={draft.name}
               keyboard="verbatim"
               placeholder="my-server"
@@ -280,7 +280,7 @@ export function McpServerSheet(props: {
             ) : (
               <ListInputRow
                 key="command"
-                label={gt`Command`}
+                label={gt`command`}
                 value={draft.command}
                 keyboard="verbatim"
                 disabled={fixed}
@@ -297,7 +297,7 @@ export function McpServerSheet(props: {
             }}
           >
             <ListSection
-              title={gt`Environments`}
+              title={gt`environments`}
               separated
               problem={environmentProblem}
               {...(fixedNote === null ? {} : { footer: m(fixedNote) })}
@@ -318,7 +318,7 @@ export function McpServerSheet(props: {
                     ? {
                         description: gt({
                           context: "an environment a form was saved on",
-                        })`Saved`,
+                        })`saved`,
                       }
                     : blocked === null
                       ? {}
@@ -346,7 +346,7 @@ export function McpServerSheet(props: {
           }}
         >
           <ListSection
-            title={http ? gt`Headers` : gt`Environment variables`}
+            title={http ? gt`headers` : gt`environment variables`}
             separated
             problem={problemIn("variables")}
             footer={m(VARIABLE_REFERENCE_HINT)}
@@ -354,8 +354,8 @@ export function McpServerSheet(props: {
             {draft.variables.map((entry) => (
               <ListRow
                 key={entry.id}
-                label={entry.name.trim() || gt`Unnamed`}
-                detail={entry.sensitive ? gt`Secret` : entry.value}
+                label={entry.name.trim() || gt`unnamed`}
+                detail={entry.sensitive ? gt`secret` : entry.value}
                 tone={
                   problem?.field === "variable" && problem.id === entry.id ? "danger" : "default"
                 }
@@ -365,7 +365,7 @@ export function McpServerSheet(props: {
             ))}
             <ListActionRow
               icon="plus"
-              label={http ? gt`Add header` : gt`Add variable`}
+              label={http ? gt`add header` : gt`add variable`}
               disabled={fixed}
               onPress={() => {
                 const added = newVariableDraft();
@@ -392,7 +392,7 @@ export function McpServerSheet(props: {
             }}
           >
             <ListSection
-              title={gt`Client registration`}
+              title={gt`client registration`}
               separated
               problem={problemIn("client")}
               footer={
@@ -405,13 +405,13 @@ export function McpServerSheet(props: {
               }
             >
               <ListChoiceRow
-                label={gt`Automatic`}
+                label={gt`automatic`}
                 selected={!draft.oauth.manual}
                 disabled={fixed}
                 onPress={() => updateOauth({ manual: false })}
               />
               <ListChoiceRow
-                label={gt`Manual`}
+                label={gt`manual`}
                 selected={draft.oauth.manual}
                 disabled={fixed}
                 onPress={() => updateOauth({ manual: true })}
@@ -420,7 +420,7 @@ export function McpServerSheet(props: {
                 ? [
                     <ListInputRow
                       key="client-id"
-                      label={gt`Client ID`}
+                      label={gt`client ID`}
                       value={draft.oauth.clientId}
                       keyboard="verbatim"
                       disabled={fixed}
@@ -428,10 +428,10 @@ export function McpServerSheet(props: {
                     />,
                     <ListInputRow
                       key="client-secret"
-                      label={gt`Client secret`}
+                      label={gt`client secret`}
                       secret
                       stored={draft.oauth.secretSaved}
-                      placeholder={draft.oauth.secretRequired ? "" : gt`Only if the client has one`}
+                      placeholder={draft.oauth.secretRequired ? "" : gt`only if the client has one`}
                       value={draft.oauth.clientSecret}
                       saving={saving}
                       disabled={fixed}
@@ -439,7 +439,7 @@ export function McpServerSheet(props: {
                     />,
                     <ListInputRow
                       key="issuer"
-                      label={gt`Issuer`}
+                      label={gt`issuer`}
                       value={draft.oauth.issuer}
                       keyboard="url"
                       disabled={fixed}
@@ -448,7 +448,7 @@ export function McpServerSheet(props: {
                     />,
                     <ListInputRow
                       key="token-endpoint"
-                      label={gt`Token endpoint`}
+                      label={gt`token endpoint`}
                       value={draft.oauth.tokenEndpoint}
                       keyboard="url"
                       disabled={fixed}
@@ -487,8 +487,8 @@ function VariablePage(props: {
         footer={fixedNote ?? m(VARIABLE_REFERENCE_HINT)}
       >
         <ListInputRow
-          label={gt`Name`}
-          accessibilityLabel={http ? gt`Header name` : gt`Variable name`}
+          label={gt`name`}
+          accessibilityLabel={http ? gt`header name` : gt`variable name`}
           value={variable.name}
           keyboard="verbatim"
           disabled={fixed}
@@ -497,11 +497,11 @@ function VariablePage(props: {
           onChangeText={(name) => props.onChange({ name })}
         />
         <ListInputRow
-          label={gt`Value`}
+          label={gt`value`}
           accessibilityLabel={
             http
-              ? gt`Value of header ${{ name: variable.name }}`
-              : gt`Value of ${{ name: variable.name }}`
+              ? gt`value of header ${{ name: variable.name }}`
+              : gt`value of ${{ name: variable.name }}`
           }
           value={variable.value}
           keyboard="verbatim"
@@ -511,7 +511,7 @@ function VariablePage(props: {
           onChangeText={(value) => props.onChange({ value })}
         />
         <ListToggleRow
-          label={gt`Secret`}
+          label={gt`secret`}
           value={variable.sensitive}
           // A saved secret becomes plain text only once its value is typed again.
           disabled={saved || fixed}
@@ -523,7 +523,7 @@ function VariablePage(props: {
           icon="trash"
           tone="danger"
           disabled={fixed}
-          label={http ? gt`Remove header` : gt`Remove variable`}
+          label={http ? gt`remove header` : gt`remove variable`}
           onPress={props.onRemove}
         />
       </ListSection>
