@@ -1,10 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
-import {
-  ProviderTurnId,
-  ThreadId,
-  TokenMetricsError,
-  type TokenMetricsReport,
-} from "@t3tools/contracts";
+import { ProviderTurnId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { TokenMetricsError, type TokenMetricsReport } from "@t3tools/contracts/tokenMetrics";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";

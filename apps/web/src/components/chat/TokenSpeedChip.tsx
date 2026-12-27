@@ -5,7 +5,8 @@ import {
   LiveRateSampler,
   type LiveRateObservation,
 } from "@t3tools/client-runtime/state/token-metrics";
-import type { EnvironmentId, ThreadId, TokenMetricsSample } from "@t3tools/contracts";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { TokenMetricsSample } from "@t3tools/contracts/tokenMetrics";
 import * as Schema from "effect/Schema";
 import { msg, T, useMessages } from "gt-react";
 import { useEffect, useRef, useState } from "react";

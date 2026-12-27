@@ -1,13 +1,14 @@
 import {
+  PROVIDER_DISPLAY_NAME_BY_DRIVER_KIND,
+  SOUTHBAG_CODE_DRIVER_KIND,
+} from "@t3tools/contracts/model";
+import { isProviderDriverKind, ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import {
   AntigravitySettings,
   ClaudeSettings,
   CodexSettings,
-  isProviderDriverKind,
-  PROVIDER_DISPLAY_NAME_BY_DRIVER_KIND,
-  ProviderDriverKind,
-  SOUTHBAG_CODE_DRIVER_KIND,
   SouthbagCodeSettings,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/settings";
 import { acpRegistryClient } from "@t3tools/provider-acp-registry/client";
 import {
   makeProviderClientRegistry,
@@ -15,6 +16,7 @@ import {
   type ProviderIcon,
 } from "@t3tools/provider-core/client";
 import { modelShortName } from "@t3tools/provider-core/modelShortName";
+import { copilotClient } from "@t3tools/provider-copilot/client";
 import { cursorClient } from "@t3tools/provider-cursor/client";
 import { fxClient } from "@t3tools/provider-fx/client";
 import { kiroClient } from "@t3tools/provider-kiro/client";
@@ -61,6 +63,7 @@ const definitions: ReadonlyArray<ProviderClientDefinition> = [
     // oxlint-disable-next-line colon3code/no-untranslated-copy -- product name
     label: "Southbag Code",
     settingsSchema: SouthbagCodeSettings,
+    installCommand: "npm i -g @southbag/code",
   },
   {
     driverKind: ProviderDriverKind.make("codex"),
@@ -79,6 +82,7 @@ const definitions: ReadonlyArray<ProviderClientDefinition> = [
   cursorClient,
   fxClient,
   openCodeClient,
+  copilotClient,
   {
     driverKind: ProviderDriverKind.make("antigravity"),
     label: "Antigravity",

@@ -1,4 +1,5 @@
-import type { OrchestrationV2ProviderTurn, TokenMetricsSample } from "@t3tools/contracts";
+import type { OrchestrationV2ProviderTurn } from "@t3tools/contracts/orchestrationV2";
+import type { TokenMetricsSample } from "@t3tools/contracts/tokenMetrics";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

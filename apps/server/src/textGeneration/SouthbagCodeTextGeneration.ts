@@ -6,9 +6,11 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
-import { ChildProcess, ChildProcessSpawner } from "effect/process";
+import * as ChildProcess from "effect/process/ChildProcess";
+import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { TextGenerationError, type SouthbagCodeSettings } from "@t3tools/contracts";
+import { TextGenerationError } from "@t3tools/contracts/git";
+import { type SouthbagCodeSettings } from "@t3tools/contracts/settings";
 import { resolveSpawnCommand } from "@t3tools/shared/shell";
 import * as TextGenerationOperations from "@t3tools/provider-core/server/textGenerationOperations";
 import { normalizeCliError } from "@t3tools/provider-core/server/textGenerationUtils";

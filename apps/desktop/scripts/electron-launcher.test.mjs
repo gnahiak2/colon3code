@@ -9,6 +9,7 @@ import {
   resolveMacBundleLocalizedStrings,
 } from "./electron-launcher.mjs";
 import { devAppPattern } from "./dev-app-cleanup.ts";
+import { makeDevelopmentEnvironmentScript } from "./electron-launcher.mjs";
 
 it("keeps the unlocalized bundle name matching the filename and localizes the display name", () => {
   const values = resolveMacBundleInfoPlistStrings("꞉3 Code (Dev) Launcher");
@@ -77,4 +78,15 @@ it
       }),
     );
   }
+});
+
+it("dev environment script carries the desktop user data override into link cold starts", () => {
+  const script = makeDevelopmentEnvironmentScript({
+    VITE_DEV_SERVER_URL: "http://127.0.0.1:5733",
+    COLON3CODE_DESKTOP_USER_DATA_DIR: "/tmp/side-by-side-profile",
+  });
+  assert.include(
+    script,
+    `if [ -z "\${COLON3CODE_DESKTOP_USER_DATA_DIR:-}" ]; then export COLON3CODE_DESKTOP_USER_DATA_DIR='/tmp/side-by-side-profile'; fi`,
+  );
 });

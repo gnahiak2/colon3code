@@ -31,7 +31,8 @@ export function formatSearchToolLabel(
   resolve: M = mSource,
 ): string | undefined {
   const { query, glob, target } = searchToolLabelParts(data);
-  if (query && target) return resolve(msg`searched ${{ query }} in ${{ target }}`);
+  const scope = target ?? glob;
+  if (query && scope) return resolve(msg`searched ${{ query }} in ${{ target: scope }}`);
   if (glob && target) return resolve(msg`searched files ${{ glob }} in ${{ target }}`);
   if (glob) return resolve(msg`searched files ${{ glob }}`);
   if (query) return resolve(msg`searched ${{ query }}`);

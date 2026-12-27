@@ -2,12 +2,9 @@
  * `ProviderDriver` for Southbag Code (npm `@southbag/code`). Registered first in
  * `BUILT_IN_DRIVERS` so an installed binary becomes the default provider.
  */
-import {
-  SOUTHBAG_CODE_DRIVER_KIND,
-  SouthbagCodeSettings,
-  type ServerProvider,
-  providerDisplayName,
-} from "@t3tools/contracts";
+import { SOUTHBAG_CODE_DRIVER_KIND, providerDisplayName } from "@t3tools/contracts/model";
+import { SouthbagCodeSettings } from "@t3tools/contracts/settings";
+import { type ServerProvider } from "@t3tools/contracts/server";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,

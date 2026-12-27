@@ -1,8 +1,6 @@
-import {
-  SOUTHBAG_CODE_DRIVER_KIND,
-  type ProviderInstanceId,
-  type ServerConfig,
-} from "@t3tools/contracts";
+import { SOUTHBAG_CODE_DRIVER_KIND } from "@t3tools/contracts/model";
+import { type ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { type ServerConfig } from "@t3tools/contracts/server";
 
 /** Shown on the disabled stop control; Southbag Code does not take interrupts from the UI. */
 export const SOUTHBAG_CODE_STOP_HINT = "southbag code doesn't do stopping. kevin is watching :3";

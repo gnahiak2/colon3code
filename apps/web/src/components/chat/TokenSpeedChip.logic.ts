@@ -6,10 +6,12 @@ import type {
 import {
   orchestrationV2RunWorkStartedAt,
   type OrchestrationV2Run,
+} from "@t3tools/contracts/orchestrationV2";
+import {
   type TokenMetricsAggregate,
   type TokenMetricsReport,
   type TokenMetricsSample,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/tokenMetrics";
 import { aggregateAverages } from "@t3tools/shared/tokenMetrics";
 import * as DateTime from "effect/DateTime";
 import { mSource, msg } from "gt-react";

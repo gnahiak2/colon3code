@@ -79,3 +79,24 @@ describe("GitCafe issue URLs", () => {
     }
   });
 });
+
+describe("GitCafe repository page URLs", () => {
+  const repositoryUrl = (url: string) => definition.repositoryUrlFromPage?.(new URL(url)) ?? null;
+
+  it("reads repository URLs from commits, releases and list pages but not reserved paths", () => {
+    for (const [pageUrl, expected] of [
+      [
+        "https://git.cafe/SouthbagHQ/colon3code/commits/main",
+        "https://git.cafe/SouthbagHQ/colon3code",
+      ],
+      ["https://git.cafe/SouthbagHQ/colon3code/releases", "https://git.cafe/SouthbagHQ/colon3code"],
+      [
+        "https://alice:tok@staging.git.cafe:8443/SouthbagHQ/colon3code/pulls/?state=open#top",
+        "https://alice:tok@staging.git.cafe:8443/SouthbagHQ/colon3code",
+      ],
+    ] as const) {
+      expect(repositoryUrl(pageUrl), pageUrl).toBe(expected);
+    }
+    expect(repositoryUrl("https://git.cafe/SETTINGS/tokens/releases")).toBeNull();
+  });
+});
