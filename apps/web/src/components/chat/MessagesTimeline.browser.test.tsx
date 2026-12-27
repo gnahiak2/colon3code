@@ -532,7 +532,7 @@ describe("MessagesTimeline work rows", () => {
     await using screen = await renderElement(
       <MessagesTimeline {...props} timelineEntries={entries} />,
     );
-    await click(screen.button(/^Worked for/));
+    await click(screen.button(/^all done in/));
     expect(screen.text()).toContain("Interim findings");
 
     await screen.rerender(
@@ -1003,9 +1003,9 @@ describe("MessagesTimeline work rows", () => {
         optimisticMessages: [],
       }),
     );
-    await click(screen.button(/Retrying provider/));
+    await click(screen.button(/retrying provider/));
     await act(() => vi.advanceTimersByTimeAsync(100));
-    await click(screen.buttons(/Retrying provider/).at(-1)!);
+    await click(screen.buttons(/retrying provider/).at(-1)!);
     expect(screen.text()).toContain("Provider unreachable.");
 
     await act(() => vi.advanceTimersByTimeAsync(20_000));
@@ -1247,8 +1247,8 @@ describe("MessagesTimeline messages", () => {
   });
 
   it.each([
-    { role: "assistant" as const, action: "Reply to this response" },
-    { role: "user" as const, action: "Copy message" },
+    { role: "assistant" as const, action: "reply to this response" },
+    { role: "user" as const, action: "copy message" },
   ])("keeps $role message actions visible while the pointer is on their tooltip", async (row) => {
     setup();
     const at = DateTime.makeUnsafe(CREATED_AT);

@@ -255,7 +255,7 @@ describe("CommandPalette open intents", () => {
 
     openCommandPalette({});
     await userEvent.fill(page.getByRole("combobox"), "linked");
-    const option = page.getByRole("option", { name: /Show linked items/ });
+    const option = page.getByRole("option", { name: /show linked items/ });
     await option.hover();
 
     await expect.element(option).toHaveAttribute("data-highlighted");
@@ -269,7 +269,7 @@ describe("CommandPalette open intents", () => {
     openCommandPalette({});
     await userEvent.fill(page.getByRole("combobox"), "stack");
     const rows = page.getByRole("option");
-    await expect.element(rows.nth(1)).toMatchTextContent("Show linked items");
+    await expect.element(rows.nth(1)).toMatchTextContent("show linked items");
     await expect.element(rows.first()).toHaveAttribute("data-active");
     expect(entities.preloadThreadPullRequestsPanel).not.toHaveBeenCalled();
     await userEvent.keyboard("{ArrowDown}");

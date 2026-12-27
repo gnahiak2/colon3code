@@ -271,7 +271,7 @@ it("shows model mentions in a queued message as chips", async () => {
   await using _screen = await renderQueue();
 
   await expect
-    .element(page.getByRole("button", { name: "Model GPT-6.1. Show details" }))
+    .element(page.getByRole("button", { name: "Model gpt-6.1 ^-^. Show details" }))
     .toBeVisible();
   await expect
     .element(page.getByText("model:codex/gpt-6.1", { exact: false }))

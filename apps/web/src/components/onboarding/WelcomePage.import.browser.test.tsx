@@ -498,9 +498,9 @@ it("passes vertical scrolling over the import list on to the Welcome page", asyn
   using _now = setup();
   await using _screen = await mountWelcome();
   const review = [...document.querySelectorAll("button")].find((element) =>
-    element.textContent?.trim().startsWith("Review all"),
+    element.textContent?.trim().startsWith("review all"),
   );
-  if (!review) throw new Error("Missing button: Review all");
+  if (!review) throw new Error("Missing button: review all");
   await act(async () => review.click());
 
   const list = document.querySelector("fieldset [data-slot=scroll-area-viewport]");

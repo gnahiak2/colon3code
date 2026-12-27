@@ -381,12 +381,12 @@ it("leaves another file's conversation alone during a review and still marks Shi
   await using screen = await render(tab(0, null, undefined, undefined, reviewThreads), {
     container,
   });
-  const checkboxes = screen.getByRole("checkbox", { name: "Viewed" });
-  const expand = screen.getByRole("button", { name: "Expand diff", exact: true });
+  const checkboxes = screen.getByRole("checkbox", { name: "viewed" });
+  const expand = screen.getByRole("button", { name: "expand diff", exact: true });
   const lines = screen.getByText("three()", { exact: true });
   await expect.element(checkboxes.nth(3)).toBeInTheDocument();
   await expand.first().click();
-  await expect.element(screen.getByRole("button", { name: "Open · 1 comment" })).toBeVisible();
+  await expect.element(screen.getByRole("button", { name: "open · 1 comment" })).toBeVisible();
   // The checkbox is slotted into a shadow root, where Playwright's hit test rejects pointer clicks.
   const click = (index: number, shiftKey = false) =>
     checkboxes

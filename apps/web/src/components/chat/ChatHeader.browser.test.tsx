@@ -115,7 +115,7 @@ it("does not open the current thread's menu when the parent is right-clicked", a
   expect(openMenu).toHaveBeenLastCalledWith("parent");
 
   await screen
-    .getByRole("button", { name: "Thread actions for Child thread" })
+    .getByRole("button", { name: "thread actions for Child thread" })
     .click({ button: "right" });
   expect(openMenu).toHaveBeenLastCalledWith("thread");
 });

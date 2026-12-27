@@ -344,8 +344,8 @@ describe("ScheduledTasksSettings", () => {
   });
 
   it.each([
-    { runs: "in new threads", threadId: null, hidden: "gpt-5.4", name: "GPT-5.4" },
-    { runs: "in one thread", threadId: task.threadId, hidden: "gpt-5.5", name: "Bound model" },
+    { runs: "in new threads", threadId: null, hidden: "gpt-5.4", name: "gpt-5.4 ^w^" },
+    { runs: "in one thread", threadId: task.threadId, hidden: "gpt-5.5", name: "bound model ;3" },
   ])("names the hidden model of a task that runs $runs", async ({ threadId, hidden, name }) => {
     const selection = setupEffortTask();
     state.tasks = [{ ...task, threadId, modelSelection: selection }];
@@ -356,7 +356,7 @@ describe("ScheduledTasksSettings", () => {
       },
     };
     await using _screen = await render(<ScheduledTasksSettings taskId={task.id} />);
-    await expect.element(page.getByRole("button", { name: "Save task" })).toBeVisible();
+    await expect.element(page.getByRole("button", { name: "save task" })).toBeVisible();
     await expect
       .element(page.getByRole("button", { name, exact: true }), { timeout: 3_000 })
       .toBeVisible();

@@ -8966,7 +8966,7 @@
   "d0170c3475f5eca0": "search files…",
   "9f3032c727a1ce06": "打开一个项目以搜索其中的文件。",
   "345e1907432b5404": "find in file",
-  "07082255aacafbc9": ["l", ["start"], " to L", ["end"]],
+  "59543fcececb5132": ["L", ["start"], " 至 L", ["end"]],
   "a00dd150deacc275": "loading file",
   "a26ba80fd672ff9e": "load anyway",
   "2f38477963db00e6": "hmm, the workspace query didn't go through 3:",

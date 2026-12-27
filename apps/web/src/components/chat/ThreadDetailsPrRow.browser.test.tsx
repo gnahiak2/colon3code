@@ -237,9 +237,9 @@ it("names the unresolved threads that block a merge instead of asking to confirm
     );
   });
   await expect
-    .element(screen.getByRole("button", { name: "Merge" }))
+    .element(screen.getByRole("button", { name: "merge" }))
     .toHaveAccessibleDescription("resolve all threads before merging");
-  await clickButton(screen.container, "Merge");
+  await clickButton(screen.container, "merge");
   expect(document.querySelector('[role="alertdialog"]')).toBeNull();
 });
 

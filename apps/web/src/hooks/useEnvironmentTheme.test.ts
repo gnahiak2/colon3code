@@ -62,16 +62,25 @@ describe("environment themes", () => {
     );
     expect(partial?.colors).toEqual({
       ...getStandardThemeColors("dark"),
-      canvas: "#000000",
-      chrome: "#000000",
-      toolbar: "#000000",
-      terminalBackground: "#000000",
-      messageSurface: "#1e1e1e",
+      // The fork paints a plum dark default rather than upstream's true black.
+      canvas: "#231521",
+      chrome: "#231521",
+      toolbar: "#231521",
+      terminalBackground: "#231521",
+      surface: "#2b1e2a",
+      surfaceRaised: "#2b1e2a",
+      messageSurface: "#402737",
       text: toCanonicalThemeColor("#ffffff"),
     });
     expect(lightVariant?.variants?.light).toEqual({
       ...getStandardThemeColors("light"),
-      messageSurface: "#ebebed",
+      // The fork's blush light default.
+      chrome: "#fff3f2",
+      toolbar: "#fff3f2",
+      terminalBackground: "#fff3f2",
+      surface: "#fffcfc",
+      surfaceRaised: "#fff5f4",
+      messageSurface: "#fddddd",
       canvas: toCanonicalThemeColor("#eff1f5"),
     });
   });

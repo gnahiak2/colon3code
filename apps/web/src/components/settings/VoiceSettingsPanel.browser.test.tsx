@@ -713,7 +713,7 @@ it("keeps Refresh microphones live while a project is selected", async () => {
     </SettingsScopeProvider>,
   );
   await userEvent.click(screen.getByRole("button", { name: "Advanced", exact: true }));
-  const refresh = screen.getByRole("button", { name: "Refresh microphones" });
+  const refresh = screen.getByRole("button", { name: "refresh microphones" });
   await expect.element(refresh).toBeInTheDocument();
   expect(refresh.element().closest("[inert]")).toBeNull();
 });

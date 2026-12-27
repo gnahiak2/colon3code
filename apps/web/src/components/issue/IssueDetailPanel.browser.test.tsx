@@ -267,7 +267,7 @@ describe("IssueDetailPanel", () => {
     await using _screen = await render(
       <IssueDetailPanel environmentId={"env-1" as never} reference={reference} />,
     );
-    await page.getByRole("combobox", { name: "Change labels" }).click();
+    await page.getByRole("combobox", { name: "change labels" }).click();
     const description = page.getByText("API مفتاح الوصول إلى الخدمة", { exact: true });
     await expect.element(description).toBeVisible();
     expect(getComputedStyle(description.element()).direction).toBe("rtl");

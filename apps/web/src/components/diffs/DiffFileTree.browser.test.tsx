@@ -75,7 +75,7 @@ it("keeps a collapsed parent folder from a later page collapsed after a remount 
   expect(findTreeRow("late/a/")).toBeNull();
 
   await screen.rerender(paged([...allPages, { path: "late/c/three.ts", status: "modified" }]));
-  await vi.waitFor(() => expect(document.body.textContent).toContain("Files5"));
+  await vi.waitFor(() => expect(document.body.textContent).toContain("files5"));
   expect(findTreeRow("late/")).not.toBeNull();
   expect(findTreeRow("late/c/")).toBeNull();
 });

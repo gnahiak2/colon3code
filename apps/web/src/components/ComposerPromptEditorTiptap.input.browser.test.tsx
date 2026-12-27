@@ -1116,7 +1116,7 @@ it("syncs the code block language picker with the composer editable state", asyn
   );
   await using screen = await render(ui(true));
   const editor = editorIn(screen.container);
-  const picker = screen.getByRole("combobox", { name: /Code language:/ });
+  const picker = screen.getByRole("combobox", { name: /code language:/ });
   await expect.element(picker).toBeDisabled();
   await screen.rerender(ui(false));
   await expect.element(picker).toBeEnabled();

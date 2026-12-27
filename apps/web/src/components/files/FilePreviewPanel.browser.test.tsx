@@ -572,7 +572,7 @@ describe("source file line selection", () => {
 
     await vi.waitFor(() =>
       expect(screen.container.querySelector("textarea")?.getAttribute("aria-label")).toBe(
-        "Comment on lines L1 to L3",
+        "comment on lines L1 to L3",
       ),
     );
   });
@@ -1549,8 +1549,8 @@ describe("source file highlight quoting", () => {
         return cell!;
       });
       await userEvent.click(lineTwo);
-      await screen.getByRole("textbox", { name: "Comment on lines L2" }).fill("Rename this");
-      await userEvent.click(screen.getByRole("button", { name: "Comment", exact: true }));
+      await screen.getByRole("textbox", { name: "comment on lines L2" }).fill("Rename this");
+      await userEvent.click(screen.getByRole("button", { name: "comment", exact: true }));
 
       // The composer is empty from sending until the send fails; the file changes meanwhile.
       const sent = await vi.waitFor(() => {

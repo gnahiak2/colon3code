@@ -493,7 +493,7 @@ async function renderLongFileDiff(context: ReturnType<typeof setup>, path: strin
       </RegistryContext.Provider>,
     ),
   );
-  await userEvent.click(screen.getByRole("button", { name: `Expand ${path}`, exact: true }));
+  await userEvent.click(screen.getByRole("button", { name: `expand ${path}`, exact: true }));
   await act(() =>
     context.registry.set(
       context.patch,

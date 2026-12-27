@@ -282,7 +282,7 @@ describe("AddProviderInstanceDialog environment routing", () => {
     expect(actions.onOpenChange).toHaveBeenCalledWith(false);
     expect(actions.toast).toHaveBeenCalledWith({
       type: "success",
-      title: "Deepseek Harness added",
+      title: "Deepseek Harness added, purr :3",
     });
     expect(signInStep()).toBeNull();
   });

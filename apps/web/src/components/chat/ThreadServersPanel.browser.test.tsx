@@ -172,6 +172,6 @@ it("skips re-renders on unrelated environment config updates when servers are li
     );
   });
   await expect
-    .element(page.getByRole("button", { name: "Stop localhost:3000" }))
+    .element(page.getByRole("button", { name: "stop localhost:3000" }))
     .toBeInTheDocument();
 });

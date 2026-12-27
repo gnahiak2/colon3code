@@ -10204,7 +10204,7 @@
   "d0170c3475f5eca0": "search files…",
   "9f3032c727a1ce06": "open a project and we'll search its files together :3",
   "345e1907432b5404": "find in file",
-  "07082255aacafbc9": ["l", ["start"], " to L", ["end"]],
+  "59543fcececb5132": ["L", ["start"], " do L", ["end"]],
   "a00dd150deacc275": "loading file",
   "a26ba80fd672ff9e": "load anyway",
   "2f38477963db00e6": "hmm, the workspace query didn't go through 3:",

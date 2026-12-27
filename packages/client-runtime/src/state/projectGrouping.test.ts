@@ -201,9 +201,9 @@ describe("buildProjectGroups", () => {
       bracketed,
     );
     expect(groups.map((group) => group.label)).toEqual([
-      "[No project]",
+      "[no project]",
       "Sketches",
-      "[No project]",
+      "[no project]",
     ]);
   });
 

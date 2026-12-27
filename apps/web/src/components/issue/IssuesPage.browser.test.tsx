@@ -267,7 +267,7 @@ describe("IssuesPage selection", () => {
     );
     state.search = selectedIssue;
     await using screen = await render(ui());
-    const input = screen.getByRole("searchbox", { name: "Search issues" });
+    const input = screen.getByRole("searchbox", { name: "search issues" });
 
     for (const q of ["a", "ab", "abc"]) {
       await input.fill(q);
@@ -361,7 +361,7 @@ describe("IssuesPage selection", () => {
         <IssuesPage />
       </RegistryContext>,
     );
-    const button = screen.getByRole("button", { name: "Refresh issues" });
+    const button = screen.getByRole("button", { name: "refresh issues" });
     const cases: ReadonlyArray<
       [WorkspaceEnvironment["connectionState"], string | null, IssueListResult, boolean]
     > = [

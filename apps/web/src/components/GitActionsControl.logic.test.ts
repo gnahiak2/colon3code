@@ -179,9 +179,9 @@ describe("when: ref has no upstream configured", () => {
     );
     assert.deepEqual(
       resolveQuickAction({ ...localTracking, hasWorkingTreeChanges: true }, false, false, false),
-      { kind: "run_action", action: "commit", label: "Commit", disabled: false },
+      { kind: "run_action", action: "commit", label: "commit", disabled: false },
     );
-    const publish = { kind: "open_publish", label: "Publish repository", disabled: false };
+    const publish = { kind: "open_publish", label: "publish repository", disabled: false };
     assert.deepEqual(resolveQuickAction(localTracking, false, false, false), publish);
     assert.deepEqual(
       resolveQuickAction(

@@ -425,7 +425,7 @@ it("a waiting send follows Auto balance to another machine, but not a project sw
     if (wait === "base")
       await vi.waitFor(() => expect(listRefs).toHaveBeenCalledWith(expect.anything(), other));
     await userEvent.click(page.getByRole("combobox", { name: "render" }));
-    await userEvent.click(page.getByRole("option", { name: /docs\s*On / }));
+    await userEvent.click(page.getByRole("option", { name: /docs\s*on / }));
     await vi.waitFor(() => expect(store.getDraftSession(switched)?.environmentId).toBe(other));
     loaded.resolve();
     // The message was meant for the first project, so nothing may start in the picked one.
@@ -754,7 +754,7 @@ it("a send leaves a queued message alone that was opened for an edit before it e
   const draftKey = scopedThreadKey(scopeThreadRef(ENVIRONMENT_ID, thread.id));
   addPreparingComposerImages(draftKey, [image]);
   await userEvent.keyboard("{Enter}");
-  await userEvent.click(page.getByLabelText("Edit queued message"));
+  await userEvent.click(page.getByLabelText("edit queued message"));
   // The placeholder of a queued run whose message is not loaded.
   await expect.element(editor).toHaveTextContent("Queued message");
   removePreparingComposerImages(draftKey, new Set([image.id]));
@@ -906,7 +906,7 @@ it("/fork from the command menu leaves a draft with an image alone, as sending /
   using _uploads = acceptAttachmentUploads();
   await expect.element(page.getByText(`Answer 0 for ${thread.id}.`)).toBeVisible();
 
-  const editor = page.getByRole("textbox", { name: `Message ${thread.title}`, exact: true });
+  const editor = page.getByRole("textbox", { name: `message ${thread.title}`, exact: true });
   await userEvent.click(editor);
   const clipboardData = new DataTransfer();
   clipboardData.items.add(new File([PNG], "shot.png", { type: "image/png" }));
@@ -1426,7 +1426,7 @@ it("recovers a saved voice recording from IndexedDB when reloaded mid-upload", a
     expect(recovered?.file).toBeInstanceOf(File);
     expect(recovered?.uploadedAttachmentId).toBe("upload-1");
   });
-  await expect.element(page.getByText("Attach again")).not.toBeInTheDocument();
+  await expect.element(page.getByText("attach again")).not.toBeInTheDocument();
 });
 
 // regression: #57058 clicking the open thread's sidebar row again left focus on the row
@@ -1585,8 +1585,8 @@ it("a model picked for an existing thread reaches the server before any message 
   const modelSets = () =>
     dispatchedCommands().filter((command) => command.type === "thread.model-selection.set");
 
-  await page.getByRole("button", { name: "GPT-5.4", exact: true }).click();
-  await page.getByRole("option", { name: /GPT-5\.5/ }).click();
+  await page.getByRole("button", { name: "gpt-5.4 ^w^", exact: true }).click();
+  await page.getByRole("option", { name: /gpt-5\.5/ }).click();
   await vi.waitFor(() =>
     expect(modelSets()).toEqual([
       expect.objectContaining({
@@ -1600,8 +1600,8 @@ it("a model picked for an existing thread reaches the server before any message 
   await userEvent.keyboard("{Escape}");
   await app.router.navigate({ href: `/${ENVIRONMENT_ID}/${aliasThread.id}` });
   await expect.element(page.getByText("Answer 0 for thread-model-alias.")).toBeVisible();
-  await page.getByRole("button", { name: "GPT-5.4", exact: true }).click();
-  await page.getByRole("option", { name: /GPT-5\.4/ }).click();
+  await page.getByRole("button", { name: "gpt-5.4 ^w^", exact: true }).click();
+  await page.getByRole("option", { name: /gpt-5\.4/ }).click();
   await vi.waitFor(() =>
     expect(modelSets().at(-1)).toEqual(
       expect.objectContaining({ threadId: aliasThread.id, modelSelection: stored }),
@@ -1651,14 +1651,16 @@ it("sends a Codex follow-up on a cold Claude thread without compacting first", a
   });
   await using _app = await openApp(`/${ENVIRONMENT_ID}/${thread.id}`);
   await expect.element(page.getByText(`Answer 2 for ${thread.id}.`)).toBeVisible();
-  const compactAndSend = page.getByRole("button", { name: "Compact and send" });
+  const compactAndSend = page.getByRole("button", { name: "compact and send" });
   await expect.element(compactAndSend).toBeVisible();
 
-  await page.getByRole("button", { name: "Claude Opus 4.6", exact: true }).click();
+  await page.getByRole("button", { name: "clod opus 4.6 :3c", exact: true }).click();
   // The picker lists only the active provider's models until you search.
-  await userEvent.type(page.getByPlaceholder("Search models..."), "GPT-5.4");
-  await page.getByRole("option", { name: "GPT-5.4", exact: false }).click();
-  await expect.element(page.getByRole("button", { name: "GPT-5.4", exact: true })).toBeVisible();
+  await userEvent.type(page.getByPlaceholder("search models..."), "GPT-5.4");
+  await page.getByRole("option", { name: "gpt-5.4", exact: false }).click();
+  await expect
+    .element(page.getByRole("button", { name: "gpt-5.4 ^w^", exact: true }))
+    .toBeVisible();
   await expect.element(compactAndSend).not.toBeInTheDocument();
   // Picking a model leaves the composer's settings menu open.
   await userEvent.keyboard("{Escape}");
@@ -1701,11 +1703,11 @@ it("the empty thread the server made on Codex uses the agent that is set up", as
     setup: { canAuthenticate: true, canInstall: true },
   });
 
-  await expect.element(page.getByRole("button", { name: /Opus 4\.6/ })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: /opus 4\.6/ })).toBeVisible();
   await expect
-    .element(page.getByRole("button", { name: "GPT-5.4", exact: true }))
+    .element(page.getByRole("button", { name: "gpt-5.4 ^w^", exact: true }))
     .not.toBeInTheDocument();
-  await expect.element(page.getByText(/Codex is not set up/)).not.toBeInTheDocument();
+  await expect.element(page.getByText(/jippity :3 is not set up/)).not.toBeInTheDocument();
 
   // The first message goes to the agent the composer shows.
   const editor = page.getByTestId("composer-editor");
@@ -1733,7 +1735,9 @@ it("keeps Codex while it is still being checked", async () => {
     auth: { status: "unknown" },
   });
 
-  await expect.element(page.getByRole("button", { name: "GPT-5.4", exact: true })).toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "gpt-5.4 ^w^", exact: true }))
+    .toBeVisible();
 });
 
 it("folds large logs containing thread links in both focused and redirected pastes", async () => {
@@ -1774,7 +1778,7 @@ it("a tool call's start and finish reach the timeline without rendering the chat
   const thread = { ...history, runs: [run] };
   using _environment = installFakeEnvironment([thread]);
   await using _app = await openApp(`/${ENVIRONMENT_ID}/${thread.id}`);
-  await expect.element(page.getByRole("button", { name: "Stop generation" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "stop generation" })).toBeVisible();
   const command = (id: string, ordinal: number, status: "running" | "completed") =>
     pushThreadEvent({
       id: EventId.make(`event-${id}-${status}`),
@@ -1814,7 +1818,7 @@ it("a tool call's start and finish reach the timeline without rendering the chat
     command(id, index + 3, "completed");
   }
   await vi.waitFor(() => expect(delivered()).toContainEqual(["second", "completed"]));
-  await expect.element(page.getByText("Ran ls")).toBeVisible();
+  await expect.element(page.getByText("ran ls")).toBeVisible();
   expect(renders, "ChatView rendered for a tool status change").not.toHaveBeenCalled();
 });
 
@@ -1832,7 +1836,7 @@ it("opening the sidebar sheet with its shortcut closes the composer model picker
   const trigger = document.querySelector<HTMLElement>("[data-chat-provider-model-picker]");
   if (!trigger) throw new Error("composer model picker trigger missing");
   await userEvent.click(trigger);
-  const search = page.getByPlaceholder("Search models...");
+  const search = page.getByPlaceholder("search models...");
   await expect.element(search).toBeVisible();
 
   await userEvent.keyboard("{ControlOrMeta>}b{/ControlOrMeta}");

@@ -761,7 +761,7 @@ describe("sidebar render isolation", () => {
       </SidebarProvider>,
     );
     using _timers = fakeTimers();
-    const search = screen.getByRole("combobox", { name: "Search threads" });
+    const search = screen.getByRole("combobox", { name: "search threads" });
     await userEvent.fill(search, "Threa");
     const results = screen
       .getByRole("listbox", { name: "thread search results" })

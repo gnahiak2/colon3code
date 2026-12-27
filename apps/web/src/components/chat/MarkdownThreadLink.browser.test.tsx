@@ -339,7 +339,7 @@ it("skips re-renders on unrelated environment changes while tracking its target 
   );
 
   // Saved but disconnected, with a peer link: starts as a read-only linked button.
-  await expect.element(screen.getByRole("button", { name: "Thread, Saved thread" })).toBeVisible();
+  await expect.element(screen.getByRole("button", { name: "thread, Saved thread" })).toBeVisible();
   renders = 0;
 
   // An unrelated environment is added, then connects.
@@ -389,7 +389,7 @@ it("skips re-renders on unrelated environment changes while tracking its target 
       ]),
     );
   });
-  await expect.element(screen.getByRole("link", { name: "Thread, Saved thread" })).toBeVisible();
+  await expect.element(screen.getByRole("link", { name: "thread, Saved thread" })).toBeVisible();
   expect(renders).toBeGreaterThan(0);
 });
 
@@ -408,7 +408,7 @@ it("becomes unreachable when its target environment is removed", async () => {
   );
 
   // Saved in catalog (no peer links, metadata lookup still pending): stays a thread link.
-  await expect.element(screen.getByRole("link", { name: "Thread, Thread" })).toBeVisible();
+  await expect.element(screen.getByRole("link", { name: "thread, Thread" })).toBeVisible();
 
   // Removed from catalog: becomes unreachable and renders the unresolved chip.
   await act(() => {
@@ -421,7 +421,7 @@ it("becomes unreachable when its target environment is removed", async () => {
     });
   });
   await expect
-    .element(screen.getByRole("link", { name: "Thread, Thread" }))
+    .element(screen.getByRole("link", { name: "thread, Thread" }))
     .not.toBeInTheDocument();
   await expect
     .element(screen.getByText("Thread on another machine", { exact: true }))

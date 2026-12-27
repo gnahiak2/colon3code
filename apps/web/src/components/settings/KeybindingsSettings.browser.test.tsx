@@ -167,14 +167,14 @@ it("adds a condition row that changes nothing until a variable is picked", async
       <KeybindingsSettingsPanel />
     </RegistryProvider>,
   );
-  const expression = screen.getByRole("textbox", { name: "When expression" });
+  const expression = screen.getByRole("textbox", { name: "when expression" });
 
-  await screen.getByRole("button", { name: "Edit when clause for Terminal: Toggle" }).click();
+  await screen.getByRole("button", { name: "edit when clause for Terminal: Toggle" }).click();
   await userEvent.type(expression, "!terminalFocus");
-  await screen.getByRole("button", { name: "Condition" }).first().click();
+  await screen.getByRole("button", { name: "condition" }).first().click();
 
   await expect.element(expression).toHaveValue("!terminalFocus");
-  await expect.element(screen.getByRole("button", { name: "Negate condition" })).toBeVisible();
+  await expect.element(screen.getByRole("button", { name: "negate condition" })).toBeVisible();
 
   await screen.getByRole("combobox").last().click();
   await screen.getByRole("option", { name: "terminalOpen" }).click();

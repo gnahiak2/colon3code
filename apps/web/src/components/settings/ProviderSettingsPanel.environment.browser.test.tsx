@@ -374,7 +374,7 @@ describe("EnvironmentProviderSettings routing", () => {
       },
     ]);
     await using _screen = await render(panel({ openInstanceId: codexId }));
-    await expect.element(page.getByRole("button", { name: "Reconnect account" })).toBeVisible();
+    await expect.element(page.getByRole("button", { name: "reconnect account" })).toBeVisible();
     await userEvent.click(page.getByRole("button", { name: "use existing CLI" }).element());
 
     expect(state.mutateProviderInstance).toHaveBeenCalledWith(
@@ -423,7 +423,7 @@ describe("EnvironmentProviderSettings instance removal", () => {
     };
     await using _screen = await render(panel({ openInstanceId: customId }));
     const remove = async () => {
-      await userEvent.click(page.getByRole("button", { name: "more actions for Codex" }));
+      await userEvent.click(page.getByRole("button", { name: "more actions for jippity :3" }));
       await userEvent.click(page.getByRole("menuitem", { name: "remove provider" }));
     };
     await remove();
@@ -460,7 +460,7 @@ describe("EnvironmentProviderSettings instance removal", () => {
     await using _screen = await render(panel({ openInstanceId: customId }));
 
     await userEvent.fill(page.getByRole("textbox", { name: "display name" }), "Home");
-    await userEvent.click(page.getByRole("switch", { name: /in Usage/ }));
+    await userEvent.click(page.getByRole("switch", { name: /in usage/ }));
     await vi.waitFor(() => expect(finish).toHaveLength(1));
     finish[0]!();
     await vi.waitFor(() => expect(finish).toHaveLength(2));

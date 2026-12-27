@@ -161,7 +161,7 @@ describe("FileBrowserPanel", () => {
         />
       </ComposerHandleContext.Provider>,
     );
-    const search = page.getByRole("searchbox", { name: "Search repo files" });
+    const search = page.getByRole("searchbox", { name: "search repo files" });
     await userEvent.type(search, "notes");
     await vi.waitFor(() => expect(findTreeRow("~/notes.txt")).not.toBeNull());
     const row = findTreeRow("~/notes.txt")!;
@@ -194,7 +194,7 @@ describe("FileBrowserPanel", () => {
         workspaceMutationId={null}
       />,
     );
-    const refresh = page.getByRole("button", { name: "Refresh workspace files" });
+    const refresh = page.getByRole("button", { name: "refresh workspace files" });
     await expect.element(refresh).toBeVisible();
     refresh.element().focus();
 
@@ -211,7 +211,7 @@ describe("FileBrowserPanel", () => {
       }),
     );
 
-    await expect.element(page.getByRole("searchbox", { name: "Search repo files" })).toHaveFocus();
+    await expect.element(page.getByRole("searchbox", { name: "search repo files" })).toHaveFocus();
   });
 
   it("downloads a file under a folder literally named ~ as a workspace-relative path", async () => {
@@ -233,7 +233,7 @@ describe("FileBrowserPanel", () => {
         workspaceMutationId={null}
       />,
     );
-    const search = page.getByRole("searchbox", { name: "Search repo files" });
+    const search = page.getByRole("searchbox", { name: "search repo files" });
     await userEvent.type(search, "notes");
     await vi.waitFor(() => expect(findTreeRow("~/notes.txt")).not.toBeNull());
     openContextMenu(findTreeRow("~/notes.txt")!);

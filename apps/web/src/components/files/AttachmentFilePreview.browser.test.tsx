@@ -1316,7 +1316,7 @@ it("finds text in a rendered Markdown attachment while focus is on the panel hea
   expect(screen.container.querySelector('[role="status"]')).toBeNull();
   expect(marked()).toBeNull();
   expect(CSS.highlights.get("t3-file-find")?.size ?? 0).toBe(0);
-  await expect.element(screen.getByRole("button", { name: "Next match" })).toBeDisabled();
+  await expect.element(screen.getByRole("button", { name: "next match" })).toBeDisabled();
   // The first match starts in bold text and ends outside it.
   await find.fill("quartermaster");
   await expect.element(screen.getByRole("status")).toHaveTextContent("1/3");
@@ -1333,7 +1333,7 @@ it("finds text in a rendered Markdown attachment while focus is on the panel hea
   await expect.element(screen.getByRole("status")).not.toBeInTheDocument();
   expect(marked()).toBeNull();
   expect(CSS.highlights.get("t3-file-find")?.size ?? 0).toBe(0);
-  await expect.element(screen.getByRole("button", { name: "Next match" })).toBeDisabled();
+  await expect.element(screen.getByRole("button", { name: "next match" })).toBeDisabled();
   await find.fill("quartermaster");
   await expect.element(screen.getByRole("status")).toHaveTextContent("1/3");
   // Finding again from a step button must not make that soon-unmounted button the return target.

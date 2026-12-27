@@ -141,7 +141,7 @@ describe("new provider", () => {
     const openCode = {
       key: "opencode",
       driverKind: ProviderDriverKind.make("opencode"),
-      label: "OpenCode",
+      label: "opencode owo",
     };
     const id = "config.serverPassword";
     let form = chooseNewProvider(newProviderForm([mac]), openCode, uuid);
@@ -153,7 +153,7 @@ describe("new provider", () => {
     expect(newProviderSecret(view(form, mac), id)).toMatchObject({ draft: { text: "typed" } });
     expect(view(form, mac).sent).toMatchObject({
       instanceId: "opencode",
-      instance: { displayName: "OpenCode", config: { serverPassword: "typed" } },
+      instance: { displayName: "opencode owo", config: { serverPassword: "typed" } },
     });
     form = updateNewProviderSecret(form, id, {
       sourceId: SecretProviderId.make("vault"),

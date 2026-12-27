@@ -437,7 +437,7 @@ describe("project settings permissions", () => {
     state.delete.mockReturnValueOnce(deletion.promise);
     await using screen = await mountPanel();
 
-    await userEvent.click(page.getByRole("button", { name: "Remove project" }));
+    await userEvent.click(page.getByRole("button", { name: "remove project" }));
     await vi.waitFor(() => expect(state.delete).toHaveBeenCalledOnce());
     await screen.router.navigate({ to: "/settings/projects", search: { project: "another" } });
     await act(async () => deletion.resolve(AsyncResult.success(undefined)));
@@ -625,11 +625,11 @@ describe("project settings scope", () => {
     const key = projectKey();
     await using screen = await mountSettings({ project: key, machine: primaryId });
 
-    await userEvent.click(page.getByRole("button", { name: "Checkout scope: all checkouts" }));
+    await userEvent.click(page.getByRole("button", { name: "checkout scope: all checkouts" }));
     await userEvent.click(page.getByRole("menuitemradio", { name: /clone-b/ }));
 
     await expect
-      .element(page.getByRole("button", { name: "Checkout scope: clone-b" }))
+      .element(page.getByRole("button", { name: "checkout scope: clone-b" }))
       .toBeVisible();
     expect(screen.router.state.location.search).toMatchObject({
       project: key,
@@ -637,7 +637,7 @@ describe("project settings scope", () => {
       checkout: expect.stringContaining("clone-b"),
     });
 
-    await userEvent.click(page.getByRole("button", { name: "Checkout scope: clone-b" }));
+    await userEvent.click(page.getByRole("button", { name: "checkout scope: clone-b" }));
     await userEvent.click(page.getByRole("menuitemradio", { name: "all checkouts" }));
 
     await vi.waitFor(() =>

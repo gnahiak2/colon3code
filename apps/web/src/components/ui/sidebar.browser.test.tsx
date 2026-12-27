@@ -48,7 +48,7 @@ it("does not reopen the narrow sidebar after the window was widened", async () =
     </SidebarProvider>,
     { router: false /* no routes involved */ },
   );
-  const trigger = screen.getByRole("button", { name: "Toggle Sidebar" });
+  const trigger = screen.getByRole("button", { name: "toggle sidebar" });
   await expect.element(trigger).toHaveAttribute("aria-pressed", "false");
   await userEvent.click(trigger);
   await expect.element(trigger).toHaveAttribute("aria-pressed", "true");

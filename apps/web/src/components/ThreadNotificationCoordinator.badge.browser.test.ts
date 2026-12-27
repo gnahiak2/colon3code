@@ -489,7 +489,7 @@ it("stays quiet for finished turns but still alerts approvals when only notifyin
   );
   state.shells.set("two", shell({ hasPendingApprovals: true }));
   await vi.waitFor(() => expect(TestNotification.sent).toHaveLength(1));
-  expect(TestNotification.sent[0]?.title).toBe("Approval needed");
+  expect(TestNotification.sent[0]?.title).toBe("can i? :3");
   expect(state.sound).toHaveBeenCalledTimes(1);
   expect(state.sound).toHaveBeenCalledWith("input", expect.any(Function));
 });
@@ -632,7 +632,7 @@ it("notifies when a side chat finishes", async () => {
     sideChat({ turnId: "turn", state: "completed", completedAt: "2026-09-13T07:00:01.000Z" }),
   );
   await vi.waitFor(() => expect(TestNotification.sent).toHaveLength(1));
-  expect(TestNotification.sent[0]?.title).toBe("Thread completed");
+  expect(TestNotification.sent[0]?.title).toBe("thread completed, purr :3");
   expect(TestNotification.sent[0]?.options.body).toBe("Side question");
   TestNotification.sent[0]!.dispatchEvent(new Event("click"));
   expect(state.navigate).toHaveBeenCalledWith({

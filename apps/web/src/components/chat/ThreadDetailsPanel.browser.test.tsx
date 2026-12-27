@@ -490,7 +490,7 @@ it("keeps the message and left-out files of a commit that fails after you left t
     });
   const openCommitDialog = async () => {
     await page.getByRole("button", { name: "Git action options" }).click();
-    await page.getByRole("menuitem", { name: "Commit", exact: true }).click();
+    await page.getByRole("menuitem", { name: "commit", exact: true }).click();
   };
   const gitActions = (
     <RegistryContext.Provider value={appAtomRegistry}>
@@ -500,15 +500,15 @@ it("keeps the message and left-out files of a commit that fails after you left t
       />
     </RegistryContext.Provider>
   );
-  const message = page.getByPlaceholder("Leave empty to auto-generate");
+  const message = page.getByPlaceholder("leave empty and i'll name it ^w^");
 
   using _before = open("feature");
   await using screen = await render(gitActions);
   await openCommitDialog();
-  await page.getByRole("button", { name: "Edit", exact: true }).click();
-  await page.getByRole("checkbox", { name: "Include later.txt" }).click();
+  await page.getByRole("button", { name: "edit", exact: true }).click();
+  await page.getByRole("checkbox", { name: "include later.txt" }).click();
   await message.fill("Explain the change");
-  await page.getByRole("button", { name: "Commit on new branch", exact: true }).click();
+  await page.getByRole("button", { name: "commit on new branch", exact: true }).click();
   await expect.element(message).not.toBeInTheDocument();
 
   using toast = vi.spyOn(toastManager, "add");
@@ -523,7 +523,7 @@ it("keeps the message and left-out files of a commit that fails after you left t
   await expect.element(message).toHaveValue("Explain the change");
   await expect.element(page.getByText("Excluded", { exact: true })).toBeInTheDocument();
 
-  await page.getByRole("button", { name: "Cancel", exact: true }).click();
+  await page.getByRole("button", { name: "cancel", exact: true }).click();
   await expect.element(message).not.toBeInTheDocument();
   await openCommitDialog();
   await expect.element(message).toHaveValue("");
@@ -574,7 +574,7 @@ it("gives screen readers the context row's details in its name, on an element wi
     />,
   );
 
-  const row = page.getByLabelText(/^Context: 9% used/);
+  const row = page.getByLabelText(/^context: 9% used/);
   // NVDA browse mode ignores the name of an element without a role.
   await expect.element(row).toHaveAttribute("role");
   await expect.element(row).toHaveAccessibleName(/cached.*output.*compact/i);

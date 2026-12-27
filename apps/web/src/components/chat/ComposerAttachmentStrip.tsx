@@ -398,7 +398,7 @@ export function ComposerAttachmentMediaRow({
                 <Button
                   variant="media-close"
                   size="icon-xs"
-                  className="pointer-events-auto pointer-coarse:after:hidden"
+                  className="pointer-events-auto size-7 sm:size-6 pointer-coarse:after:hidden"
                   onClick={() => onRemoveImage(image.id)}
                   aria-label={gt`remove ${{ name: image.name }}`}
                 >

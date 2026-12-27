@@ -41,7 +41,7 @@ export function formatFileCommentRange(
 ): string {
   return startLine === endLine
     ? `L${startLine}`
-    : resolve(msg`l${{ start: String(startLine) }} to L${{ end: String(endLine) }}`);
+    : resolve(msg`L${{ start: String(startLine) }} to L${{ end: String(endLine) }}`);
 }
 
 export function remapFileCommentAnnotations(

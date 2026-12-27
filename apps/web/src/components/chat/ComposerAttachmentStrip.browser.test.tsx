@@ -76,8 +76,8 @@ it("opens a picture tapped in the middle on touch screens instead of removing it
       onRemoveFile={() => {}}
     />,
   );
-  const preview = screen.getByRole("button", { name: "Preview picture.png" }).element();
-  const remove = screen.getByRole("button", { name: "Remove picture.png" }).element();
+  const preview = screen.getByRole("button", { name: "preview picture.png" }).element();
+  const remove = screen.getByRole("button", { name: "remove picture.png" }).element();
   const buttonAtCenterOf = (element: Element) => {
     const box = element.getBoundingClientRect();
     return document

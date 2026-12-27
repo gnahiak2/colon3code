@@ -417,7 +417,7 @@ it("opens a workflow member's tooltip on hover after the member gets a thread", 
   await using screen = await render(<WorkflowMember childThreadId={null} />);
   await screen.rerender(<WorkflowMember childThreadId="thread" />);
 
-  await userEvent.hover(screen.getByRole("button", { name: "Open Check the links" }));
+  await userEvent.hover(screen.getByRole("button", { name: "open Check the links" }));
   // The row shows the title too; the tooltip repeats it.
   await expect.element(page.getByText("Check the links").nth(1)).toBeVisible();
 });

@@ -686,7 +686,8 @@ export function getMobileThemeVariables(
               appearance === "dark" ? colors.sidebarRowActive : colors.border,
               0.3,
             ),
-            colors.messageSurface,
+            // The fork's palette is oklch; flatten onto it as hex, not onto black.
+            themeColorToNativeColor(colors.messageSurface),
           ),
         }
       : colors;

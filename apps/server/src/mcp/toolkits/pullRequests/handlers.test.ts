@@ -2134,12 +2134,12 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
           truncated: true,
         });
         expect(first.patch).toBeUndefined();
-        expect(first.patchFile).toMatch(/t3tools-colon3code-42-abc123\.patch$/);
+        expect(first.patchFile).toMatch(/southbaghq-colon3code-42-abc123\.patch$/);
         expect(yield* fs.readFileString(first.patchFile!)).toBe(firstPatch);
         expect((yield* fs.stat(first.patchFile!)).mode & 0o777).toBe(0o600);
         const second = (yield* harness.call("pull_request_read", { cursor: first.nextCursor! }))
           .diff!;
-        expect(second.patchFile).toMatch(/t3tools-colon3code-42-abc123-from-2\.patch$/);
+        expect(second.patchFile).toMatch(/southbaghq-colon3code-42-abc123-from-2\.patch$/);
         const last = yield* harness.call("pull_request_read", { cursor: second.nextCursor! });
         expect(last.diff).toEqual({ patch: small, truncated: false, nextCursor: null });
       }),
