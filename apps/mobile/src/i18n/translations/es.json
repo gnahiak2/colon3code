@@ -3819,6 +3819,7 @@
   "ef9d3e7f01b1a88c": "Cuenta su historial de sesiones y usa su inicio de sesión para ver los límites.",
   "371e4a822142132d": "Cuenta su historial de uso y usa su clave de Go para ver los límites.",
   "db1312e215cb2709": "Usa su clave de API para consultar los límites.",
+  "14b6bac7dc59468a": "Consulta a omp los límites de sus cuentas.",
   "f4cc28be882ffae9": "Obtiene tu uso y tus límites de Grok Build.",
   "03e35fd2806ede07": "Cuenta su historial de sesiones en tu página Uso.",
   "e47bff1f4fec4e62": ["La operación de control de versiones '", ["operation"], "' no está disponible."],
@@ -10133,5 +10134,6 @@
   "be71d8123b1965a2": "zen",
   "d0980ffda303d7a4": "tool calls in chat",
   "4b5f6b83008aaeec": "machine overloaded",
-  "fcce84055bdb8b06": "Clave de API para los límites de uso"
+  "fcce84055bdb8b06": "Clave de API para los límites de uso",
+  "769512fbacb67466": "Límites de uso de las cuentas de omp"
 }

@@ -3856,6 +3856,7 @@
   "ef9d3e7f01b1a88c": "Zählt den Sitzungsverlauf und prüft Limits über die Anmeldung.",
   "371e4a822142132d": "Zählt den Nutzungsverlauf und prüft Limits über den Go-Schlüssel.",
   "db1312e215cb2709": "Nutzt den API-Schlüssel, um Limits zu prüfen.",
+  "14b6bac7dc59468a": "Fragt omp nach den Limits seiner Konten.",
   "f4cc28be882ffae9": "Ruft deine Nutzung und Limits von Grok Build ab.",
   "03e35fd2806ede07": "Zählt den Sitzungsverlauf auf deiner Seite „Nutzung“.",
   "e47bff1f4fec4e62": ["Der Versionskontrollvorgang „", ["operation"], "“ ist nicht verfügbar."],
@@ -10287,5 +10288,6 @@
   "be71d8123b1965a2": "zen",
   "d0980ffda303d7a4": "tool calls in chat",
   "4b5f6b83008aaeec": "machine overloaded",
-  "fcce84055bdb8b06": "API-Schlüssel für Nutzungslimits"
+  "fcce84055bdb8b06": "API-Schlüssel für Nutzungslimits",
+  "769512fbacb67466": "Nutzungslimits der omp-Konten"
 }

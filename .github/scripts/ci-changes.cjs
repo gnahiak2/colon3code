@@ -106,6 +106,7 @@ const VITE_TASK_TEST_PACKAGES = new Set([
   "@t3tools/provider-fx",
   "@t3tools/provider-kiro",
   "@t3tools/provider-muse",
+  "@t3tools/provider-omp",
   "@t3tools/provider-opencode",
   "@t3tools/provider-pi",
   "@t3tools/provider-testing",

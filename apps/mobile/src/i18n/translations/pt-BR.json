@@ -3823,6 +3823,7 @@
   "ef9d3e7f01b1a88c": "Conta o histórico de sessões e usa o login para verificar os limites.",
   "371e4a822142132d": "Conta o histórico de uso e usa a chave Go para verificar os limites.",
   "db1312e215cb2709": "Usa a chave de API para verificar os limites.",
+  "14b6bac7dc59468a": "Consulta o omp sobre os limites das contas dele.",
   "f4cc28be882ffae9": "Obtém seu uso e seus limites do Grok Build.",
   "03e35fd2806ede07": "Conta o histórico de sessões na sua página Uso.",
   "e47bff1f4fec4e62": ["A operação de controle de versão '", ["operation"], "' não está disponível."],
@@ -10087,5 +10088,6 @@
   "be71d8123b1965a2": "zen",
   "d0980ffda303d7a4": "tool calls in chat",
   "4b5f6b83008aaeec": "machine overloaded",
-  "fcce84055bdb8b06": "Chave de API para os limites de uso"
+  "fcce84055bdb8b06": "Chave de API para os limites de uso",
+  "769512fbacb67466": "Limites de uso das contas do omp"
 }

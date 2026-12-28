@@ -449,6 +449,32 @@ export function AppearanceSettingsPanel() {
             />
           }
         />
+        <SettingsRow
+          {...searchableSetting("model-provider-logos")}
+          description={gt`Show each model's brand logo instead of the provider's logo.`}
+          resetAction={
+            settings.modelProviderLogosEnabled !==
+            DEFAULT_UNIFIED_SETTINGS.modelProviderLogosEnabled ? (
+              <SettingResetButton
+                ariaLabel={gt`reset model logos to default`}
+                onClick={() =>
+                  updateSettings({
+                    modelProviderLogosEnabled: DEFAULT_UNIFIED_SETTINGS.modelProviderLogosEnabled,
+                  })
+                }
+              />
+            ) : null
+          }
+          control={
+            <Switch
+              checked={settings.modelProviderLogosEnabled}
+              onCheckedChange={(checked) =>
+                updateSettings({ modelProviderLogosEnabled: Boolean(checked) })
+              }
+              aria-label={gt`show model logos`}
+            />
+          }
+        />
         <AdvancedSettings
           targetIds={[
             searchableSetting("panel-animations").id,

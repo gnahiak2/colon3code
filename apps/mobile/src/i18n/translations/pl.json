@@ -3846,6 +3846,7 @@
   "ef9d3e7f01b1a88c": "Zlicza historię sesji i sprawdza limity za pomocą logowania.",
   "371e4a822142132d": "Zlicza historię użycia i sprawdza limity za pomocą klucza Go.",
   "db1312e215cb2709": "Używa klucza API do sprawdzania limitów.",
+  "14b6bac7dc59468a": "Pyta omp o limity jego kont.",
   "f4cc28be882ffae9": "Pobiera Twoje użycie i limity z Grok Build.",
   "03e35fd2806ede07": "Zlicza historię sesji na Twojej stronie Użycie.",
   "e47bff1f4fec4e62": ["Operacja kontroli wersji '", ["operation"], "' jest niedostępna."],
@@ -10369,5 +10370,6 @@
   "be71d8123b1965a2": "zen",
   "d0980ffda303d7a4": "tool calls in chat",
   "4b5f6b83008aaeec": "machine overloaded",
-  "fcce84055bdb8b06": "Klucz API do limitów użycia"
+  "fcce84055bdb8b06": "Klucz API do limitów użycia",
+  "769512fbacb67466": "Limity użycia kont omp"
 }
