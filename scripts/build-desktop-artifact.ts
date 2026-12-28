@@ -2962,9 +2962,10 @@ export function resolveDesktopDisplayName(version: string): string {
 // CFBundleDisplayName must keep matching the filename. Runs as the afterPack hook, before signing.
 export const MAC_DISPLAY_NAME_AFTER_PACK_FILE = "electron-builder-after-pack.cjs";
 const SERVER_COMPILE_CACHE_AFTER_PACK_SCRIPT = "scripts/prepare-server-compile-cache.cjs";
+const MAC_AFTER_PACK_SCRIPT = "scripts/macos-after-pack.ts";
 
 // electron-builder takes a single afterPack hook, so this one also runs the
-// shared hook (the server compile cache) that it replaces on macOS.
+// repo's macOS hook (asset times and the server compile cache) that it replaces.
 export function createMacDisplayNameAfterPackScript(
   displayName: string,
   chainedHookPath?: string,
@@ -2973,10 +2974,11 @@ export function createMacDisplayNameAfterPackScript(
   const chained =
     chainedHookPath === undefined
       ? ""
-      : `  await require(${JSON.stringify(chainedHookPath)})(context);\n`;
+      : `  const chained = await import(pathToFileURL(${JSON.stringify(chainedHookPath)}).href);\n  await chained.default(context);\n`;
   return `"use strict";
 const fs = require("node:fs");
 const path = require("node:path");
+const { pathToFileURL } = require("node:url");
 
 module.exports = async function afterPack(context) {
   if (context.electronPlatformName !== "darwin") {
@@ -3021,9 +3023,6 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
     appId: DESKTOP_APP_ID,
     productName: resolveDesktopProductName(version),
     artifactName: "Colon3-Code-${version}-${arch}.${ext}",
-    ...(platform === "mac" && stageAppDir !== undefined
-      ? { afterPack: path.join(stageAppDir, MAC_DISPLAY_NAME_AFTER_PACK_FILE) }
-      : {}),
     electronLanguages: [...DESKTOP_ELECTRON_LANGUAGES],
     // runAsNode stays on: the app starts its server, helpers and the `t3` shim by running this
     // binary as Node, and that mode still accepts inspector flags.
@@ -3083,7 +3082,10 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
 
   if (platform === "mac") {
     const repoRoot = yield* RepoRoot;
-    buildConfig.afterPack = path.join(repoRoot, "scripts/macos-after-pack.ts");
+    buildConfig.afterPack =
+      stageAppDir === undefined
+        ? path.join(repoRoot, MAC_AFTER_PACK_SCRIPT)
+        : path.join(stageAppDir, MAC_DISPLAY_NAME_AFTER_PACK_FILE);
     buildConfig.mac = {
       target: target === "dmg" ? [target, "zip"] : [target],
       icon: "icon.icns",
@@ -4349,7 +4351,7 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
       path.join(stageAppDir, MAC_DISPLAY_NAME_AFTER_PACK_FILE),
       createMacDisplayNameAfterPackScript(
         resolveDesktopDisplayName(appVersion),
-        path.join(yield* RepoRoot, SERVER_COMPILE_CACHE_AFTER_PACK_SCRIPT),
+        path.join(yield* RepoRoot, MAC_AFTER_PACK_SCRIPT),
       ),
     );
   }

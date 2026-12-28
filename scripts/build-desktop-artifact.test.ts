@@ -1233,7 +1233,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact mac display name", (it) => 
       // The hook path is absolute because electron-builder resolves relative
       // ones against its cwd rather than --projectDir.
       assert.equal(stagedMac.afterPack, `/tmp/stage/app/${MAC_DISPLAY_NAME_AFTER_PACK_FILE}`);
-      assert.match(String(mac.afterPack), /prepare-server-compile-cache\.cjs$/);
+      assert.match(String(mac.afterPack), /macos-after-pack\.ts$/);
       assert.notInclude(String(stagedLinux.afterPack), MAC_DISPLAY_NAME_AFTER_PACK_FILE);
       assert.notInclude(String(stagedWin.afterPack), MAC_DISPLAY_NAME_AFTER_PACK_FILE);
       assert.equal(
