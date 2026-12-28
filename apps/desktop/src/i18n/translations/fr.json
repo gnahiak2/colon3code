@@ -1,30 +1,16 @@
 {
   "eb7a98801da6a8d7": "Ce home T3 n’est pas disponible",
   "a296e790f9a214aa": ["Passer à ", ["requestedApp"], " ?"],
-  "0ce4afa127b42905": [
-    "Le changement fermera ",
-    ["runningApp"],
-    ". Les commandes des terminaux locaux s’arrêteront et les agents en cours d’exécution pourraient être interrompus."
-  ],
+  "0ce4afa127b42905": ["Le changement fermera ", ["runningApp"], ". Les commandes des terminaux locaux s’arrêteront et les agents en cours d’exécution pourraient être interrompus."],
   "ca6445ddae9080f7": ["Passer à ", ["requestedApp"]],
   "a1f25b9eb19f653d": ["Impossible de passer à ", ["requestedApp"]],
   "e596d72661bcd5cc": "Vérifiez que l’application est toujours installée et que vous avez l’autorisation de l’ouvrir.",
-  "bc6141a0927f0417": [
-    "Après ce message, ",
-    ["runningApp"],
-    " se fermera. Ouvrez ",
-    ["requestedApp"],
-    " vous-même pour continuer."
-  ],
+  "bc6141a0927f0417": ["Après ce message, ", ["runningApp"], " se fermera. Ouvrez ", ["requestedApp"], " vous-même pour continuer."],
   "be9c862bf6362cf6": "Saisissez le chemin complet du dossier de compilation contenant index.html.",
   "2fcf62b16083c240": "Impossible d’enregistrer le choix de l’interface",
   "e65bbe9fcd576a10": "OK",
   "0d4569fb5cff90e0": "Recherche d’une version plus récente…",
-  "be924a534cb8ecc5": [
-    "La version ",
-    ["version"],
-    " est disponible. Elle peut contenir un correctif."
-  ],
+  "be924a534cb8ecc5": ["La version ", ["version"], " est disponible. Elle peut contenir un correctif."],
   "72dea87608e4858d": ["Mettre à jour vers ", ["version"]],
   "6c20f0e321c37953": ["Téléchargement de ", ["version"], "."],
   "c94fd55a1205c79a": ["Téléchargement de ", ["version"], " (", ["percent"], " %)."],
@@ -33,9 +19,13 @@
   "2a1bb6d6e945a5e9": "Copier les détails",
   "36376190a4b2e0fa": "Quitter",
   "8ac85f6f6b935f15": "Le serveur n’a écrit aucune sortie.",
+  "7ac6c5e098aabe51": "Le délai d’attente de wslpath a expiré sans réponse de WSL.",
   "4b99117c06a10209": ["Version ", ["version"], ". Journaux : ", ["logDir"]],
   "4f12f349194f1c68": "Le backend WSL est toujours indisponible",
   "1d2cdba7f33a334f": "Le backend WSL n’a pas pu démarrer",
+  "98f22d2462790e6b": "Désactiver l’environnement local ?",
+  "3c013867efe25d00": "The background service is already running, so :3 Code can't start its own server. The service keeps running, and you can connect to it in Settings → Environments.",
+  "ef38662af2745542": "Désactiver et ouvrir",
   "8d0e24a49eef1cd1": "Vérifiez le serveur de développement et réessayez.",
   "84da4a267b180590": "Compilez l’application web dans ce dossier. La fenêtre se recharge dès que index.html apparaît.",
   "248cca9d2ff58753": "Frontend personnalisé indisponible",
@@ -66,10 +56,7 @@
   "68efd8afc5acda41": "Autoriser",
   "b99b41c2bbd45a69": "Bloquer",
   "50f30c68d9047924": [["origin"], " souhaite connaître votre position"],
-  "d2531b5fc19c58b3": [
-    ["origin"],
-    " veut voir le texte et les images copiés dans le presse-papiers"
-  ],
+  "d2531b5fc19c58b3": [["origin"], " veut voir le texte et les images copiés dans le presse-papiers"],
   "3dc72d36f773ee32": "Quitter",
   "21da1557b49dac2b": "Rester",
   "91e43e48467582a4": "Quitter cette page ?",
@@ -90,17 +77,7 @@
   "2a756fa33474e953": "Redémarrer",
   "ff98238d55935e08": "Échec de la recherche de mises à jour",
   "fd5639b545281ae6": "Impossible de rechercher des mises à jour.",
-  "e370358afa225f8f": [
-    "Cette version ",
-    ["build"],
-    " ne peut pas se mettre à jour seule depuis le canal ",
-    ["saved"],
-    ". Remettez le canal de mise à jour sur ",
-    ["build"],
-    ", ou utilisez Consulter à côté de Canal de mise à jour pour relancer le passage à ",
-    ["saved"],
-    "."
-  ],
+  "e370358afa225f8f": ["Cette version ", ["build"], " ne peut pas se mettre à jour seule depuis le canal ", ["saved"], ". Remettez le canal de mise à jour sur ", ["build"], ", ou utilisez Consulter à côté de Canal de mise à jour pour relancer le passage à ", ["saved"], "."],
   "1f5f812f6dfbddce": "Une erreur inconnue s’est produite. Veuillez réessayer plus tard.",
   "21f3082feec7a4a3": "Mises à jour indisponibles",
   "f50c240922fc42a6": "Les mises à jour automatiques ne sont pas disponibles pour le moment.",
@@ -112,6 +89,7 @@
   "ed6261c81e85b1be": "Masquer les autres",
   "683ee862a8f20cb3": "Tout afficher",
   "3b81d07d6c446645": ["Quitter ", ["appName"]],
+  "e7526290d42a763c": ["Ouvrir ", ["appName"]],
   "0d91c5bf1f88e860": "Fichier",
   "3d4f5cfdfbc1ee83": "Fermer les outils de développement",
   "2fc9e196cf9b50a6": "Fermer la fenêtre",
@@ -171,12 +149,7 @@
   "8e888df42ebedf0a": ":3 Code failed to start",
   "7e707c588e584dbf": "Enter the root URL of a running :3 Code development server on this device, your LAN or your tailnet.",
   "a30686175e6b1220": "Your organization's managed policy stopped :3 Code from starting. Send the details below to your IT administrator.",
-  "61253991243e7f0a": [
-    "Version ",
-    ["version"],
-    ". :3 Code tries again in the background. Logs: ",
-    ["logDir"]
-  ],
+  "61253991243e7f0a": ["Version ", ["version"], ". :3 Code tries again in the background. Logs: ", ["logDir"]],
   "bbc1ccb56b39de1b": ":3 Code could not start",
   "bd9b734c71f774ac": "This version of :3 Code does not support the database’s migration history. Use the build that last wrote to the database or install a compatible update.",
   "df482ea0d9331d1e": ":3 Code will use the Windows backend for this launch and retry WSL the next time the app starts.",
@@ -187,26 +160,8 @@
     ["flag"],
     "` to each command. Then reopen :3 Code. You can also set a separate COLON3CODE_HOME and pair with the running server."
   ],
-  "8e1d7803809e256c": [
-    "The :3 Code background service is using this T3 home (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    ", version ",
-    ["version"],
-    "). Stop it with `",
-    ["command"],
-    "` and reopen :3 Code. You can also set a separate COLON3CODE_HOME and pair with the running server."
-  ],
-  "dcc2ea8b60535352": [
-    "The :3 Code background service is using this T3 home (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    "). Stop it with `",
-    ["command"],
-    "` and reopen :3 Code. You can also set a separate COLON3CODE_HOME and pair with the running server."
-  ],
+  "8e1d7803809e256c": ["The :3 Code background service is using this T3 home (PID ", ["pid"], ", port ", ["port"], ", version ", ["version"], "). Stop it with `", ["command"], "` and reopen :3 Code. You can also set a separate COLON3CODE_HOME and pair with the running server."],
+  "dcc2ea8b60535352": ["The :3 Code background service is using this T3 home (PID ", ["pid"], ", port ", ["port"], "). Stop it with `", ["command"], "` and reopen :3 Code. You can also set a separate COLON3CODE_HOME and pair with the running server."],
   "5931f525779827dc": [
     "Another :3 Code server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",
     ["pid"],

@@ -3,7 +3,8 @@
  * under the `southbag-code` driver kind, so refs and sessions stay separate from Pi.
  * Runtime instructions (the chat voice) ride along as `--append-system-prompt`.
  */
-import { SOUTHBAG_CODE_DRIVER_KIND, SouthbagCodeSettings } from "@t3tools/contracts";
+import { SOUTHBAG_CODE_DRIVER_KIND } from "@t3tools/contracts/model";
+import { SouthbagCodeSettings } from "@t3tools/contracts/settings";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,

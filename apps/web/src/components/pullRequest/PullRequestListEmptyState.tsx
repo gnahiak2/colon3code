@@ -1,5 +1,6 @@
+import { graphemePrefix } from "@t3tools/shared/graphemes";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
-import { T, useGT, Var } from "gt-react";
+import { part, plural, T, useGT, Var } from "gt-react";
 import { PlusIcon, SearchIcon } from "~/icons";
 
 import { openCommandPalette } from "../../commandPaletteBus";
@@ -7,17 +8,8 @@ import { Button } from "../ui/button";
 import { PullRequestListGhost } from "./PullRequestGhosts";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "../ui/empty";
 
-const queryGraphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
-
 function shortQuery(query: string): string {
-  if (query.length <= 48) return query;
-  // Cut between grapheme clusters so a flag or joined emoji is never left half drawn.
-  let shown = "";
-  for (const { segment } of queryGraphemes.segment(query)) {
-    if (shown.length + segment.length > 48) break;
-    shown += segment;
-  }
-  return `${shown.trimEnd()}…`;
+  return query.length <= 48 ? query : `${graphemePrefix(query, 48).trimEnd()}…`;
 }
 
 function BranchMark({ joined }: { joined: boolean }) {
@@ -63,6 +55,7 @@ export function PullRequestListEmptyState({
   query,
   filtered,
   searching,
+  listErrors,
   hasProjects,
   canLoadMore,
   loadingMore,
@@ -74,6 +67,7 @@ export function PullRequestListEmptyState({
   query: string;
   filtered: boolean;
   searching: boolean;
+  listErrors: ReadonlyArray<{ readonly message: string }>;
   hasProjects: boolean;
   canLoadMore: boolean;
   loadingMore: boolean;
@@ -84,6 +78,11 @@ export function PullRequestListEmptyState({
 }) {
   const gt = useGT();
   const shownQuery = shortQuery(query);
+  const loadMoreButton = canLoadMore ? (
+    <Button size="sm" variant="outline" disabled={loadingMore} onClick={onLoadMore}>
+      {loadingMore ? gt`loading…` : gt`load more pull requests`}
+    </Button>
+  ) : null;
   if (!hasProjects) {
     return (
       <Empty>
@@ -115,24 +114,55 @@ export function PullRequestListEmptyState({
     );
   }
 
+  const listError = listErrors[0];
+  const otherErrorCount = listErrors.length - 1;
+  const errorDetail =
+    listError === undefined || otherErrorCount === 0
+      ? listError?.message
+      : gt`${{ error: listError.message }} ${plural(
+          { count: otherErrorCount },
+          {
+            one: part`${{ count: otherErrorCount }} more project could not be searched.`,
+            other: part`${{ count: otherErrorCount }} more projects could not be searched.`,
+          },
+        )}`;
+
   if (query.length > 0) {
     return (
       <Empty>
         <BranchMark joined={false} />
         <EmptyHeader>
           <EmptyTitle>
-            <T>
-              nothing matches “<Var>{shownQuery}</Var>”
-            </T>
+            {listError ? (
+              <T>
+                aw, couldn't finish searching for “<Var>{shownQuery}</Var>” 3:
+              </T>
+            ) : (
+              <T>
+                nothing matches “<Var>{shownQuery}</Var>”
+              </T>
+            )}
           </EmptyTitle>
           <EmptyDescription>
-            <T>
-              we asked the hosts and came back empty. try fewer words, or search by number, author
-              or branch ^w^
-            </T>
+            {listError === undefined ? (
+              canLoadMore ? (
+                <T>
+                  nothing loaded so far matches it. load more pull requests to search older ones, or
+                  try fewer words ^w^
+                </T>
+              ) : (
+                <T>
+                  we asked the hosts and came back empty. try fewer words, or search by number,
+                  author or branch ^w^
+                </T>
+              )
+            ) : (
+              errorDetail
+            )}
           </EmptyDescription>
         </EmptyHeader>
         <div className="flex flex-wrap justify-center gap-2">
+          {loadMoreButton}
           <Button size="sm" variant="outline" onClick={onClearQuery}>
             <SearchIcon className="size-3.5" />
             <T>clear search</T>
@@ -151,22 +181,21 @@ export function PullRequestListEmptyState({
       <BranchMark joined={false} />
       <EmptyHeader>
         <EmptyTitle>
-          {filtered
-            ? gt`hmm, nothing under these filters 3:`
-            : gt`no pull requests yet, it's quiet in here :3`}
+          {listError
+            ? gt`aw, couldn't load pull requests 3:`
+            : filtered
+              ? gt`hmm, nothing under these filters 3:`
+              : gt`no pull requests yet, it's quiet in here :3`}
         </EmptyTitle>
         <EmptyDescription>
-          {filtered
-            ? gt`widen the state, involvement or project filter and more will show up ;3`
-            : gt`pull requests from every project in this workspace will gather here :3`}
+          {errorDetail ??
+            (filtered
+              ? gt`widen the state, involvement or project filter and more will show up ;3`
+              : gt`pull requests from every project in this workspace will gather here :3`)}
         </EmptyDescription>
       </EmptyHeader>
       <div className="flex flex-wrap justify-center gap-2">
-        {canLoadMore ? (
-          <Button size="sm" variant="outline" disabled={loadingMore} onClick={onLoadMore}>
-            {loadingMore ? gt`loading…` : gt`load more pull requests`}
-          </Button>
-        ) : null}
+        {loadMoreButton}
         <Button size="sm" variant="outline" disabled={refreshing} onClick={onRefresh}>
           <RefreshIcon size="sm" refreshing={refreshing} />
           {refreshing ? gt`checking…` : gt`check again`}

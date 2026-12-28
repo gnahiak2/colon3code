@@ -1,4 +1,4 @@
-import type { DevicePlatformAvailability } from "@t3tools/contracts";
+import type { DevicePlatformAvailability } from "@t3tools/contracts/device";
 import { useGT } from "gt-react";
 import { CheckIcon, MinusIcon } from "~/icons";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";

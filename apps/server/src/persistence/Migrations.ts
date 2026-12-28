@@ -501,7 +501,53 @@ const migrationEntries = [
     "PullRequestWatchCandidateIndex",
     () => import("./Migrations/172_PullRequestWatchCandidateIndex.ts"),
   ],
-  [173, "TokenMetrics", () => import("./Migrations/173_TokenMetrics.ts")],
+  [173, "RemoteResultIndex", () => import("./Migrations/173_RemoteResultIndex.ts")],
+  [174, "DeletedThreadIndex", () => import("./Migrations/174_DeletedThreadIndex.ts")],
+  [175, "RunProviderInstanceIndex", () => import("./Migrations/175_RunProviderInstanceIndex.ts")],
+  [176, "WorkflowStepThreadIndexes", () => import("./Migrations/176_WorkflowStepThreadIndexes.ts")],
+  [
+    177,
+    "ProviderAutoUpdateReleases",
+    () => import("./Migrations/177_ProviderAutoUpdateReleases.ts"),
+  ],
+  [178, "ScheduledTaskCreatedFrom", () => import("./Migrations/178_ScheduledTaskCreatedFrom.ts")],
+  [179, "ContextHandoffWindowIndex", () => import("./Migrations/179_ContextHandoffWindowIndex.ts")],
+  [
+    180,
+    "ScopedMessageSearchThreadTriggers",
+    () => import("./Migrations/180_ScopedMessageSearchThreadTriggers.ts"),
+  ],
+  [181, "RefreshEscapeSearchText", () => import("./Migrations/181_RefreshEscapeSearchText.ts")],
+  [182, "WorkflowStepMessage", () => import("./Migrations/182_WorkflowStepMessage.ts")],
+  [
+    183,
+    "DeletedThreadCleanupClaims",
+    () => import("./Migrations/183_DeletedThreadCleanupClaims.ts"),
+  ],
+  [
+    184,
+    "LatestAuthoredMessageIndex",
+    () => import("./Migrations/184_LatestAuthoredMessageIndex.ts"),
+  ],
+  [185, "FewerEventIndexWrites", () => import("./Migrations/185_FewerEventIndexWrites.ts")],
+  [186, "ResumingMessageIndex", () => import("./Migrations/186_ResumingMessageIndex.ts")],
+  [
+    187,
+    "RunningNativeSubagentIndex",
+    () => import("./Migrations/187_RunningNativeSubagentIndex.ts"),
+  ],
+  [
+    188,
+    "RefreshMultilineInlineCodeSearchText",
+    () => import("./Migrations/188_RefreshMultilineInlineCodeSearchText.ts"),
+  ],
+  [
+    189,
+    "SharedSessionSubagentIndexes",
+    () => import("./Migrations/189_SharedSessionSubagentIndexes.ts"),
+  ],
+  [190, "LaunchNotices", () => import("./Migrations/190_LaunchNotices.ts")],
+  [191, "TokenMetrics", () => import("./Migrations/191_TokenMetrics.ts")],
 ] as const;
 
 export const migrationManifest = migrationEntries.map(([id, name]) => [id, name] as const);
@@ -509,7 +555,7 @@ export const migrationManifest = migrationEntries.map(([id, name]) => [id, name]
 // Startup screens warn before steps that scan or rewrite every turn item, event, or message.
 const LONG_MIGRATION_IDS: ReadonlySet<number> = new Set([
   60, 62, 64, 66, 68, 69, 72, 73, 81, 82, 85, 86, 88, 92, 94, 95, 99, 130, 133, 134, 139, 149, 153,
-  161, 163, 165, 168,
+  161, 163, 165, 168, 181, 184, 185, 186, 188,
 ]);
 
 // The newest migration that can outlast the fixed 30-minute deadline of older service launchers on
@@ -585,10 +631,10 @@ const manifestNames = new Map<number, string>(migrationManifest);
 export const BUILD_MIGRATION_HEAD = Math.max(...migrationManifest.map(([id]) => id));
 type MigrationRow = { readonly id: number; readonly name: string };
 
-// :3 Code shipped TokenMetrics as migration 137, then 161, before upstream took each id; it now
-// runs as 173. Forgetting the old row lets upstream's migrations from that id onward run, and 173
-// is idempotent on those databases.
-const FORK_LEGACY_TOKEN_METRICS_IDS = [137, 161];
+// :3 Code shipped TokenMetrics as migration 137, then 161, then 173, before upstream took each id;
+// it now runs as 191. Forgetting the old row lets upstream's migrations from that id onward run, and
+// 191 is idempotent on those databases.
+const FORK_LEGACY_TOKEN_METRICS_IDS = [137, 161, 173];
 const isForkLegacyMigration = ({ id, name }: MigrationRow) =>
   name === "TokenMetrics" && FORK_LEGACY_TOKEN_METRICS_IDS.includes(id);
 
@@ -601,11 +647,11 @@ const forgetForkLegacyMigrations = Effect.fn("forgetForkLegacyMigrations")(funct
   // Only write when a row is there, so a read-only recheck of an up-to-date database stays read-only.
   const legacy = yield* sql`
     SELECT 1 FROM effect_sql_migrations
-    WHERE name = 'TokenMetrics' AND migration_id IN (137, 161)
+    WHERE name = 'TokenMetrics' AND migration_id IN (137, 161, 173)
   `;
   if (legacy.length === 0) return;
   yield* sql`
-    DELETE FROM effect_sql_migrations WHERE name = 'TokenMetrics' AND migration_id IN (137, 161)
+    DELETE FROM effect_sql_migrations WHERE name = 'TokenMetrics' AND migration_id IN (137, 161, 173)
   `;
 });
 
@@ -722,7 +768,8 @@ export const runMigrations = Effect.fn("runMigrations")(function* ({
   const executedMigrations: Array<readonly [id: number, name: string]> = [...previewMigrations];
   yield* Effect.gen(function* () {
     const prefetch =
-      latestRecordedId > 0 && pending.some(([id]) => id === 139 || id === 149 || id === 153)
+      latestRecordedId > 0 &&
+      pending.some(([id]) => id === 139 || id === 149 || id === 153 || id === 185)
         ? yield* migrationPrefetch()
         : undefined;
     for (const [index, [id, name]] of pending.entries()) {

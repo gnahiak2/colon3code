@@ -1,4 +1,5 @@
-import type { ProviderDriverKind, ServerProvider } from "@t3tools/contracts";
+import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import type { ServerProvider } from "@t3tools/contracts/server";
 import { mSource, msg } from "gt-react";
 import { BotIcon, type IconComponent } from "~/icons";
 import type { MessageResolver } from "../../i18n/messages";

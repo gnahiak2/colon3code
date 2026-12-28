@@ -1,8 +1,5 @@
-import type {
-  ModelSelection,
-  ProviderOptionChoice,
-  ProviderOptionDescriptor,
-} from "@t3tools/contracts";
+import type { ProviderOptionChoice, ProviderOptionDescriptor } from "@t3tools/contracts/model";
+import type { ModelSelection } from "@t3tools/contracts/modelSelection";
 import {
   buildProviderOptionSelectionsFromDescriptors,
   getProviderOptionCurrentLabel,
@@ -13,6 +10,8 @@ import { cuteOptionLabel } from "./cuteTraits.ts";
 import { REASONING_EFFORT_OPTION_IDS } from "./state/threadExecution.ts";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
+
+export { selectableProviderOptionChoices } from "@t3tools/shared/model";
 
 /** The model's reasoning control: a known effort id, or a select its agent marked as reasoning. */
 export function isReasoningControl(descriptor: ProviderOptionDescriptor): boolean {
@@ -58,15 +57,6 @@ export function getDescriptorStringValue(
   }
   const value = getProviderOptionCurrentValue(descriptor, selection, reportedSelection);
   return typeof value === "string" ? value : null;
-}
-
-// Prompt-injected levels such as Ultrathink still work when typed, but pickers do not offer them.
-export function selectableProviderOptionChoices(
-  descriptor: Extract<ProviderOptionDescriptor, { type: "select" }>,
-) {
-  return descriptor.options.filter(
-    (option) => !descriptor.promptInjectedValues?.includes(option.id),
-  );
 }
 
 export function getPromptControlledTraits(

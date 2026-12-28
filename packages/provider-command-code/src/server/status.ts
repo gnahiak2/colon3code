@@ -1,25 +1,21 @@
 import { loadProviderModule } from "@t3tools/provider-core/server/lazyAdapter";
 import { resolveProviderProbeTimeoutMs } from "@t3tools/provider-core/server/snapshotProbe";
-import {
-  type ModelCapabilities,
-  ProviderDriverKind,
-  type ProviderOptionDescriptor,
-  type RuntimeMode,
-  type ServerProviderAuth,
-  type ServerProviderModel,
-} from "@t3tools/contracts";
+import type { ModelCapabilities, ProviderOptionDescriptor } from "@t3tools/contracts/model";
+import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import type { ServerProviderAuth, ServerProviderModel } from "@t3tools/contracts/server";
 import type { CommandCodeSettings } from "../settings.ts";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { createModelCapabilities } from "@t3tools/shared/model";
 import { resolveSpawnCommand } from "@t3tools/shared/shell";
-import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
-import { ChildProcess, type ChildProcessSpawner } from "effect/process";
+import * as ChildProcess from "effect/process/ChildProcess";
+import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import { commandCodeCliEnvironment, resolveCommandCodeBinary } from "./constants.ts";
 import {
@@ -223,11 +219,7 @@ export const checkCommandCodeProviderStatus = Effect.fn("checkCommandCodeProvide
     settings: CommandCodeSettings,
     environment: NodeJS.ProcessEnv,
     probedModels?: CommandCodeProbedModels,
-  ): Effect.fn.Return<
-    ServerProviderDraft,
-    never,
-    ChildProcessSpawner.ChildProcessSpawner | SecureRandom.SecureRandom
-  > {
+  ): Effect.fn.Return<ServerProviderDraft, never, ChildProcessSpawner.ChildProcessSpawner> {
     const checkedAt = DateTime.formatIso(yield* DateTime.now);
     const command = resolveCommandCodeBinary(settings.binaryPath, yield* HostProcess.Platform);
     if (!settings.enabled) {

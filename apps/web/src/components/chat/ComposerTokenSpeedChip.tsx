@@ -3,7 +3,8 @@ import {
   selectSettledTurnMetricSample,
   type TokenMetricsHistoryWindow,
 } from "@t3tools/client-runtime/state/token-metrics";
-import type { OrchestrationV2ThreadProjection, ScopedThreadRef } from "@t3tools/contracts";
+import type { OrchestrationV2ThreadProjection } from "@t3tools/contracts/orchestrationV2";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { memo } from "react";
 
 import { useStableCallback } from "~/hooks/useStableCallback";

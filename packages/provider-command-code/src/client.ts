@@ -1,4 +1,4 @@
-import { ProviderDriverKind } from "@t3tools/contracts";
+import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 import { defineProviderClient } from "@t3tools/provider-core/client";
 
 import { CommandCodeSettings } from "./settings.ts";
@@ -16,15 +16,13 @@ export const commandCodeClient = defineProviderClient({
   featured: false,
   badgeLabel: "Early Access",
   settingsSchema: CommandCodeSettings,
-  environmentFields: [
-    {
-      name: "COMMAND_CODE_API_KEY",
-      label: "Command Code API key",
-      description: "Optional. Signs in without `cmd login`.",
-      placeholder: "Paste API key",
-      sensitive: true,
-    },
-  ],
+  signInKey: {
+    name: "COMMAND_CODE_API_KEY",
+    label: "API key",
+    placeholder: "Paste API key",
+    action: "Use API key",
+    choice: "Sign in, or use an API key.",
+  },
   icon: {
     viewBox: "0 0 137 137",
     fill: { light: "#000000", dark: "#000000" },
