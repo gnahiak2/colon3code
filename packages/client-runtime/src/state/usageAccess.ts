@@ -83,6 +83,8 @@ export function usageAccessReadsLabel(driver: string, resolve: M = mSource): str
       return resolve(msg("Usage database and Go key"));
     case "command-code":
       return resolve(msg("API key for usage limits"));
+    case "omp":
+      return resolve(msg("Usage limits for omp accounts"));
     case "cursor":
       return resolve(msg("Account usage from Cursor"));
     default:

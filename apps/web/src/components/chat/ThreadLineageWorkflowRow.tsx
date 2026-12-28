@@ -100,6 +100,7 @@ function WorkflowMemberRow({
           <ThreadRelationshipIcon
             driver={driver}
             provider={provider}
+            model={member.model}
             providerEntries={providerEntries}
             status={member.status}
           />

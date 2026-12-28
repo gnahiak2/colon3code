@@ -184,6 +184,15 @@ describe("ClientSettings quit confirmation", () => {
   });
 });
 
+describe("ClientSettings model provider logos", () => {
+  it("shows model logos by default and keeps an explicit off", () => {
+    expect(decodeClientSettings({}).modelProviderLogosEnabled).toBe(true);
+    expect(
+      decodeClientSettings({ modelProviderLogosEnabled: false }).modelProviderLogosEnabled,
+    ).toBe(false);
+  });
+});
+
 describe("provider enabled defaults", () => {
   it("resolves instance enabled state with explicit false winning", () => {
     const cursor = ProviderDriverKind.make("cursor");

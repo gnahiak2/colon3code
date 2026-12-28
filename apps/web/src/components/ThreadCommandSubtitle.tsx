@@ -3,6 +3,7 @@ import { T } from "gt-react";
 import { FolderGit2Icon, FolderIcon, GitBranchIcon } from "~/icons";
 import { ProjectFavicon, type ProjectFaviconProject } from "./ProjectFavicon";
 import { ProviderInstanceIcon } from "./chat/ProviderInstanceIcon";
+import type { ModelBrandInput } from "./chat/modelBrandLogos";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
 
@@ -40,6 +41,7 @@ export function ThreadCommandSubtitle(props: {
   isCurrent: boolean;
   driverKind?: ProviderDriverKind | null;
   providerDisplayName?: string | null;
+  model?: ModelBrandInput;
   acpRegistryAgentId?: string | undefined;
   acpRegistryIconUrl?: string | undefined;
   variant?: ThreadCommandSubtitleVariant;
@@ -94,6 +96,7 @@ export function ThreadCommandSubtitle(props: {
           <ProviderInstanceIcon
             driverKind={props.driverKind}
             displayName={props.providerDisplayName ?? props.driverKind}
+            model={props.model}
             acpRegistryAgentId={props.acpRegistryAgentId}
             acpRegistryIconUrl={props.acpRegistryIconUrl}
             iconClassName="size-3 shrink-0 opacity-70"

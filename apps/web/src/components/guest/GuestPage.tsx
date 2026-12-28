@@ -577,6 +577,7 @@ function GuestModelLabel({ model }: { readonly model: GuestThreadModel }) {
         <ProviderInstanceIcon
           driverKind={model.driver}
           displayName={label}
+          model={model.name}
           className="size-4"
           iconClassName="size-4"
         />

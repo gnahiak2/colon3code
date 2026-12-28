@@ -158,6 +158,7 @@ function WorkflowMemberRow(props: {
             environmentId={props.environmentId}
             providerInstanceId={props.providerInstanceId}
             driver={props.driver}
+            model={member.model}
             status={member.status}
           />
           <span className="min-w-0 flex-1">

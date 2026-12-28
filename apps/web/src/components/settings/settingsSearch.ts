@@ -458,6 +458,19 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("tokens per second tps tok/s speed time to first token ttft throughput")],
   },
   {
+    id: "model-provider-logos",
+    title: msg("Model logos"),
+    to: "/settings/appearance",
+    searchTerms: [
+      msg("model logos"),
+      msg("provider logos"),
+      msg("brand logos"),
+      msg("deepseek"),
+      msg("claude"),
+      msg("openai"),
+    ],
+  },
+  {
     id: "panel-animations",
     title: msg("panel animations"),
     to: "/settings/appearance",

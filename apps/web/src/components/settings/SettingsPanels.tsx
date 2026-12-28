@@ -514,6 +514,9 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.tokenMetricsEnabled !== DEFAULT_UNIFIED_SETTINGS.tokenMetricsEnabled
       ? [gt`show token speed`]
       : []),
+    ...(settings.modelProviderLogosEnabled !== DEFAULT_UNIFIED_SETTINGS.modelProviderLogosEnabled
+      ? [gt`model logos`]
+      : []),
     ...(settings.panelAnimationDurationMs !== DEFAULT_UNIFIED_SETTINGS.panelAnimationDurationMs
       ? [gt`panel animations`]
       : []),
@@ -722,6 +725,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       effortDisplay: DEFAULT_UNIFIED_SETTINGS.effortDisplay,
       mathRenderingEnabled: DEFAULT_UNIFIED_SETTINGS.mathRenderingEnabled,
       tokenMetricsEnabled: DEFAULT_UNIFIED_SETTINGS.tokenMetricsEnabled,
+      modelProviderLogosEnabled: DEFAULT_UNIFIED_SETTINGS.modelProviderLogosEnabled,
       language: DEFAULT_UNIFIED_SETTINGS.language,
       usageLimitsShowUsed: DEFAULT_UNIFIED_SETTINGS.usageLimitsShowUsed,
       timestampFormat: DEFAULT_UNIFIED_SETTINGS.timestampFormat,
