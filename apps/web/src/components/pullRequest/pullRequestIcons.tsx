@@ -5,10 +5,10 @@ import {
   GitPullRequestDraftIcon,
   LayersIcon,
   Link2Icon,
-  TriangleAlertIcon,
   Unlink2Icon,
+  TriangleAlertIcon,
 } from "~/icons";
-import type { PullRequestState } from "@t3tools/contracts";
+import type { PullRequestState } from "@t3tools/contracts/pullRequest";
 import { msg } from "gt-react";
 import type { Unresolved } from "~/i18n/messages";
 

@@ -13,6 +13,8 @@ import cursorLight from "./cursor-light.svg";
 import cursorDark from "./cursor-dark.svg";
 import fxLight from "./fx-light.svg";
 import fxDark from "./fx-dark.svg";
+import githubCopilotLight from "./githubCopilot-light.svg";
+import githubCopilotDark from "./githubCopilot-dark.svg";
 import grokLight from "./grok-light.svg";
 import grokDark from "./grok-dark.svg";
 import kiroLight from "./kiro-light.svg";
@@ -34,6 +36,7 @@ export const providerIcons: Record<string, { light: ImageLoader; dark: ImageLoad
   "command-code": { light: commandcodeLight, dark: commandcodeDark },
   cursor: { light: cursorLight, dark: cursorDark },
   fx: { light: fxLight, dark: fxDark },
+  githubCopilot: { light: githubCopilotLight, dark: githubCopilotDark },
   grok: { light: grokLight, dark: grokDark },
   kiro: { light: kiroLight, dark: kiroDark },
   muse: { light: museLight, dark: museDark },

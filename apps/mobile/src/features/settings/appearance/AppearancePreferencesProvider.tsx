@@ -9,7 +9,8 @@ import {
 
 import { useAtomValue } from "@effect/atom-react";
 import { reportAtomCommandResult } from "@t3tools/client-runtime/state/runtime";
-import { Atom, AsyncResult } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import { ScopedTheme, ScopedVariables, Uniwind } from "uniwind";
 

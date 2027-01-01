@@ -1,21 +1,11 @@
 {
   "eb7a98801da6a8d7": "Este T3 home não está disponível",
   "a296e790f9a214aa": ["Mudar para ", ["requestedApp"], "?"],
-  "0ce4afa127b42905": [
-    "Ao mudar, ",
-    ["runningApp"],
-    " será fechado. Os comandos nos terminais locais vão parar, e os agentes em execução podem ser interrompidos."
-  ],
+  "0ce4afa127b42905": ["Ao mudar, ", ["runningApp"], " será fechado. Os comandos nos terminais locais vão parar, e os agentes em execução podem ser interrompidos."],
   "ca6445ddae9080f7": ["Mudar para ", ["requestedApp"]],
   "a1f25b9eb19f653d": ["Não é possível mudar para ", ["requestedApp"]],
   "e596d72661bcd5cc": "Verifique se o aplicativo ainda está instalado e se você tem permissão para abri-lo.",
-  "bc6141a0927f0417": [
-    "Depois desta mensagem, ",
-    ["runningApp"],
-    " será fechado. Abra ",
-    ["requestedApp"],
-    " manualmente para continuar."
-  ],
+  "bc6141a0927f0417": ["Depois desta mensagem, ", ["runningApp"], " será fechado. Abra ", ["requestedApp"], " manualmente para continuar."],
   "be9c862bf6362cf6": "Digite o caminho completo de uma pasta de compilação com index.html.",
   "2fcf62b16083c240": "Não foi possível salvar a preferência da interface",
   "e65bbe9fcd576a10": "OK",
@@ -29,9 +19,13 @@
   "2a1bb6d6e945a5e9": "Copiar detalhes",
   "36376190a4b2e0fa": "Sair",
   "8ac85f6f6b935f15": "O servidor não gerou saída.",
+  "7ac6c5e098aabe51": "O tempo de espera do wslpath pela resposta do WSL se esgotou.",
   "4b99117c06a10209": ["Versão ", ["version"], ". Logs: ", ["logDir"]],
   "4f12f349194f1c68": "O backend do WSL continua indisponível",
   "1d2cdba7f33a334f": "O backend do WSL não pôde iniciar",
+  "98f22d2462790e6b": "Desativar o ambiente local?",
+  "3c013867efe25d00": "The background service is already running, so :3 Code can't start its own server. The service keeps running, and you can connect to it in Settings → Environments.",
+  "ef38662af2745542": "Desativar e abrir",
   "8d0e24a49eef1cd1": "Verifique o servidor de desenvolvimento e tente novamente.",
   "84da4a267b180590": "Compile o app web nesta pasta. A janela recarrega quando o index.html aparecer.",
   "248cca9d2ff58753": "Frontend personalizado indisponível",
@@ -62,10 +56,7 @@
   "68efd8afc5acda41": "Permitir",
   "b99b41c2bbd45a69": "Bloquear",
   "50f30c68d9047924": [["origin"], " quer saber sua localização"],
-  "d2531b5fc19c58b3": [
-    ["origin"],
-    " quer ver textos e imagens copiados para a área de transferência"
-  ],
+  "d2531b5fc19c58b3": [["origin"], " quer ver textos e imagens copiados para a área de transferência"],
   "3dc72d36f773ee32": "Sair",
   "21da1557b49dac2b": "Permanecer",
   "91e43e48467582a4": "Sair desta página?",
@@ -86,17 +77,7 @@
   "2a756fa33474e953": "Reiniciar",
   "ff98238d55935e08": "Falha ao verificar atualizações",
   "fd5639b545281ae6": "Não foi possível verificar atualizações.",
-  "e370358afa225f8f": [
-    "Esta build ",
-    ["build"],
-    " não consegue se atualizar sozinha pelo canal ",
-    ["saved"],
-    ". Volte o canal de atualização para ",
-    ["build"],
-    " ou use Revisar ao lado de Canal de atualização para tentar de novo a mudança para ",
-    ["saved"],
-    "."
-  ],
+  "e370358afa225f8f": ["Esta build ", ["build"], " não consegue se atualizar sozinha pelo canal ", ["saved"], ". Volte o canal de atualização para ", ["build"], " ou use Revisar ao lado de Canal de atualização para tentar de novo a mudança para ", ["saved"], "."],
   "1f5f812f6dfbddce": "Ocorreu um erro desconhecido. Tente novamente mais tarde.",
   "21f3082feec7a4a3": "Atualizações indisponíveis",
   "f50c240922fc42a6": "As atualizações automáticas não estão disponíveis no momento.",
@@ -108,6 +89,7 @@
   "ed6261c81e85b1be": "Ocultar outros",
   "683ee862a8f20cb3": "Mostrar tudo",
   "3b81d07d6c446645": ["Sair do ", ["appName"]],
+  "e7526290d42a763c": ["Abrir ", ["appName"]],
   "0d91c5bf1f88e860": "Arquivo",
   "3d4f5cfdfbc1ee83": "Fechar ferramentas do desenvolvedor",
   "2fc9e196cf9b50a6": "Fechar janela",
@@ -167,12 +149,7 @@
   "8e888df42ebedf0a": ":3 Code failed to start",
   "7e707c588e584dbf": "Enter the root URL of a running :3 Code development server on this device, your LAN or your tailnet.",
   "a30686175e6b1220": "Your organization's managed policy stopped :3 Code from starting. Send the details below to your IT administrator.",
-  "61253991243e7f0a": [
-    "Version ",
-    ["version"],
-    ". :3 Code tries again in the background. Logs: ",
-    ["logDir"]
-  ],
+  "61253991243e7f0a": ["Version ", ["version"], ". :3 Code tries again in the background. Logs: ", ["logDir"]],
   "bbc1ccb56b39de1b": ":3 Code could not start",
   "bd9b734c71f774ac": "This version of :3 Code does not support the database’s migration history. Use the build that last wrote to the database or install a compatible update.",
   "df482ea0d9331d1e": ":3 Code will use the Windows backend for this launch and retry WSL the next time the app starts.",
@@ -183,26 +160,8 @@
     ["flag"],
     "` to each command. Then reopen :3 Code. You can also set a separate COLON3CODE_HOME and pair with the running server."
   ],
-  "8e1d7803809e256c": [
-    "The :3 Code background service is using this T3 home (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    ", version ",
-    ["version"],
-    "). Stop it with `",
-    ["command"],
-    "` and reopen :3 Code. You can also set a separate COLON3CODE_HOME and pair with the running server."
-  ],
-  "dcc2ea8b60535352": [
-    "The :3 Code background service is using this T3 home (PID ",
-    ["pid"],
-    ", port ",
-    ["port"],
-    "). Stop it with `",
-    ["command"],
-    "` and reopen :3 Code. You can also set a separate COLON3CODE_HOME and pair with the running server."
-  ],
+  "8e1d7803809e256c": ["The :3 Code background service is using this T3 home (PID ", ["pid"], ", port ", ["port"], ", version ", ["version"], "). Stop it with `", ["command"], "` and reopen :3 Code. You can also set a separate COLON3CODE_HOME and pair with the running server."],
+  "dcc2ea8b60535352": ["The :3 Code background service is using this T3 home (PID ", ["pid"], ", port ", ["port"], "). Stop it with `", ["command"], "` and reopen :3 Code. You can also set a separate COLON3CODE_HOME and pair with the running server."],
   "5931f525779827dc": [
     "Another :3 Code server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",
     ["pid"],

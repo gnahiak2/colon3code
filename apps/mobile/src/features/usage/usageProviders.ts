@@ -1,4 +1,4 @@
-import type { UsageProviderKind } from "@t3tools/contracts";
+import type { UsageProviderKind } from "@t3tools/contracts/usage";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
 import { providerColors } from "./providerColors";
 
@@ -10,6 +10,7 @@ export const PROVIDER_ORDER: readonly UsageProviderKind[] = [
   "opencode",
   "antigravity",
   "pi",
+  "githubCopilot",
   "muse",
 ];
 
@@ -27,6 +28,7 @@ export const PROVIDER_LABEL: Record<UsageProviderKind, string> = {
   opencode: "opencode owo",
   antigravity: "antigravity >w<",
   pi: "pi",
+  githubCopilot: "github copilot",
   muse: "muse code",
 };
 

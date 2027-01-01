@@ -3,11 +3,9 @@ import {
   providerRuntimeModeLimitMessage,
 } from "@t3tools/client-runtime/contract-labels";
 import { cuteOptionLabel } from "@t3tools/client-runtime/cuteTraits";
-import type {
-  ManagedPolicySummary,
-  ProviderRuntimeModeLimit,
-  RuntimeMode,
-} from "@t3tools/contracts";
+import type { ManagedPolicySummary } from "@t3tools/contracts/managedPolicy";
+import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import type { ProviderRuntimeModeLimit } from "@t3tools/contracts/server";
 import { getProviderOptionCurrentLabel } from "@t3tools/shared/model";
 import { mSource, msg } from "gt-react-native";
 

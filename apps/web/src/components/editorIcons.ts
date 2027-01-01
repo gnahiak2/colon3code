@@ -1,4 +1,4 @@
-import type { EditorId } from "@t3tools/contracts";
+import type { EditorId } from "@t3tools/contracts/editor";
 import { FolderClosedIcon, type IconComponent } from "~/icons";
 
 import { isMacPlatform, isWindowsPlatform } from "~/lib/utils";

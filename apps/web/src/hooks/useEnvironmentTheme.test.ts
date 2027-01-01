@@ -1,4 +1,4 @@
-import type { EnvironmentTheme } from "@t3tools/contracts";
+import type { EnvironmentTheme } from "@t3tools/contracts/server";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 const publishedThemes = vi.hoisted(() => ({
@@ -13,7 +13,13 @@ const refreshTheme = vi.hoisted(() => vi.fn());
 vi.mock(import("./useTheme"), () => ({ refreshTheme }) as never);
 
 import { appAtomRegistry } from "../rpc/atomRegistry";
-import { getThemeDefinition, publishedThemeDefinitions } from "../themePalette";
+import {
+  createVividThemeColors,
+  getStandardThemeColors,
+  getThemeDefinition,
+  publishedThemeDefinitions,
+  toCanonicalThemeColor,
+} from "../themePalette";
 
 const NIGHTFALL_THEME = {
   id: "nightfall",
@@ -50,6 +56,33 @@ describe("environment themes", () => {
       "partial",
       "light-variant",
     ]);
+    const [nightfall, partial, lightVariant] = definitions;
+    expect(nightfall?.colors).toEqual(
+      createVividThemeColors("dark", NIGHTFALL_THEME.canvas, NIGHTFALL_THEME.accent),
+    );
+    expect(partial?.colors).toEqual({
+      ...getStandardThemeColors("dark"),
+      // The fork paints a plum dark default rather than upstream's true black.
+      canvas: "#231521",
+      chrome: "#231521",
+      toolbar: "#231521",
+      terminalBackground: "#231521",
+      surface: "#2b1e2a",
+      surfaceRaised: "#2b1e2a",
+      messageSurface: "#402737",
+      text: toCanonicalThemeColor("#ffffff"),
+    });
+    expect(lightVariant?.variants?.light).toEqual({
+      ...getStandardThemeColors("light"),
+      // The fork's blush light default.
+      chrome: "#fff3f2",
+      toolbar: "#fff3f2",
+      terminalBackground: "#fff3f2",
+      surface: "#fffcfc",
+      surfaceRaised: "#fff5f4",
+      messageSurface: "#fddddd",
+      canvas: toCanonicalThemeColor("#eff1f5"),
+    });
   });
 
   // Routes without the old root sync component (/connect, prompt-link landings) never saw them.

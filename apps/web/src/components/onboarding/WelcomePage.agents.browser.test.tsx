@@ -4,16 +4,15 @@ import {
   AuthOrchestrationReadScope,
   AuthProvidersManageScope,
   AuthTerminalOperateScope,
-  EnvironmentId,
-  ProviderDriverKind,
-  ProviderInstanceId,
   type AuthSessionState,
-  type ProviderAuthState,
-  type ProviderInstallState,
-  type ServerProvider,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/auth";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ProviderAuthState, ProviderInstallState } from "@t3tools/contracts/providerSetup";
+import type { ServerProvider } from "@t3tools/contracts/server";
 import * as Cause from "effect/Cause";
-import { AsyncResult, Atom } from "effect/reactivity";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
+import * as Atom from "effect/reactivity/Atom";
 import { userEvent } from "vite-plus/test/browser";
 import { expect, it, vi } from "vite-plus/test";
 
@@ -642,12 +641,12 @@ it("keeps a sign-in handed to a terminal from starting again by itself", async (
     input: { instanceId: "claudeAgent", flowId: "claudeAgent-flow" },
   });
   await act(async () => setAuth("claudeAgent", signIn("claudeAgent", { phase: "cancelled" })));
-  await vi.waitFor(() => expect(pageText()).toContain("Sign-in stopped."));
+  await vi.waitFor(() => expect(pageText()).toContain("sign-in stopped."));
   expect(state.startProviderAuth).not.toHaveBeenCalled();
   button("start again");
   // Set up all queues Codex behind it; Claude Code's sign-in still waits for a click.
   await click("set up all");
-  expect(pageText()).toContain("Sign-in stopped.");
+  expect(pageText()).toContain("sign-in stopped.");
   expect(state.startProviderAuth).not.toHaveBeenCalled();
 });
 

@@ -101,16 +101,18 @@ function bundledPath(viewBox) {
   return path;
 }
 const packageClients = await Promise.all(
-  ["command-code", "cursor", "fx", "kiro", "muse", "opencode", "pi"].map(async (name) => {
-    const module = await import(
-      NodeURL.pathToFileURL(
-        NodePath.join(repositoryRoot, `packages/provider-${name}/src/client.ts`),
-      ).href
-    );
-    const client = Object.values(module).find((value) => value?.icon && value?.driverKind);
-    if (!client) throw new Error(`packages/provider-${name} exports no client with an icon`);
-    return client;
-  }),
+  ["command-code", "copilot", "cursor", "fx", "kiro", "muse", "opencode", "pi"].map(
+    async (name) => {
+      const module = await import(
+        NodeURL.pathToFileURL(
+          NodePath.join(repositoryRoot, `packages/provider-${name}/src/client.ts`),
+        ).href
+      );
+      const client = Object.values(module).find((value) => value?.icon && value?.driverKind);
+      if (!client) throw new Error(`packages/provider-${name} exports no client with an icon`);
+      return client;
+    },
+  ),
 );
 const providerSvg = (viewBox, paths) =>
   `<svg viewBox="${viewBox}" fill="none">${paths

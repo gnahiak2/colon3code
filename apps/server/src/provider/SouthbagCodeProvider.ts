@@ -5,11 +5,10 @@
 import {
   type CustomModelSetting,
   type ModelCapabilities,
-  type ServerProvider,
-  type ServerProviderModel,
   SOUTHBAG_CODE_DEFAULT_MODEL,
-  type SouthbagCodeSettings,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/model";
+import { type ServerProvider, type ServerProviderModel } from "@t3tools/contracts/server";
+import { type SouthbagCodeSettings } from "@t3tools/contracts/settings";
 import { causeErrorTag } from "@t3tools/shared/observability";
 import { createModelCapabilities } from "@t3tools/shared/model";
 import { resolveSpawnCommand } from "@t3tools/shared/shell";
@@ -20,7 +19,8 @@ import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
-import { ChildProcess, ChildProcessSpawner } from "effect/process";
+import * as ChildProcess from "effect/process/ChildProcess";
+import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import {
   buildSelectOptionDescriptor,

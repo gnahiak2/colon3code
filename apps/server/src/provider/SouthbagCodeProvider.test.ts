@@ -7,7 +7,8 @@ import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
-import { SOUTHBAG_CODE_DEFAULT_MODEL, SouthbagCodeSettings } from "@t3tools/contracts";
+import { SOUTHBAG_CODE_DEFAULT_MODEL } from "@t3tools/contracts/model";
+import { SouthbagCodeSettings } from "@t3tools/contracts/settings";
 
 import { execScriptSource, writeFakeCli } from "@t3tools/provider-testing/fakeCli";
 import {

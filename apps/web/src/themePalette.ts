@@ -1,8 +1,8 @@
-import type { EnvironmentTheme } from "@t3tools/contracts";
+import type { EnvironmentTheme } from "@t3tools/contracts/server";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { Atom } from "effect/reactivity";
+import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-react";
 
 import type { MessageResolver } from "./i18n/messages";
@@ -313,7 +313,7 @@ function publishedThemeColors(
   const base =
     appearance === theme.appearance && theme.canvas !== undefined && theme.accent !== undefined
       ? createVividThemeColors(appearance, theme.canvas, theme.accent)
-      : getDefaultThemeColors(appearance);
+      : getStandardPaintedThemeColors(appearance);
   return { ...base, ...lenientThemeColorOverrides(colors ?? {}) };
 }
 
@@ -476,23 +476,30 @@ function legacyThemeMode(theme: ThemePreference): ThemeAppearance | null {
 
 // index.css paints the fork's blush (light) and plum (dark) default look rather than the
 // shared neutral palette mobile uses, so solves that measure the page start from those.
-// surfaceRaised is index.css's 20% card wash composited over the canvas.
+// surfaceRaised is index.css's 20% card wash composited over the canvas. The chrome, toolbar and
+// terminal follow the canvas there.
 const STANDARD_WEB_PAINTED_COLORS: Record<ThemeAppearance, Partial<ThemeColors>> = {
   light: {
     canvas: "#fff3f2",
+    chrome: "#fff3f2",
+    toolbar: "#fff3f2",
+    terminalBackground: "#fff3f2",
     surface: "#fffcfc",
     surfaceRaised: "#fff5f4",
     messageSurface: "#fddddd",
   },
   dark: {
     canvas: "#231521",
+    chrome: "#231521",
+    toolbar: "#231521",
+    terminalBackground: "#231521",
     surface: "#2b1e2a",
     surfaceRaised: "#2b1e2a",
     messageSurface: "#402737",
   },
 };
 
-/** The standard theme as index.css paints it, for solves that measure the page. */
+/** Close to what index.css paints with no theme selected; other roles, like muted text, differ. */
 function getStandardPaintedThemeColors(appearance: ThemeAppearance): ThemeColors {
   return { ...getStandardThemeColors(appearance), ...STANDARD_WEB_PAINTED_COLORS[appearance] };
 }

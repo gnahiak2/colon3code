@@ -3,13 +3,15 @@ import {
   type ProviderTurnId,
   type RunAttemptId,
   type ThreadId,
+} from "@t3tools/contracts/baseSchemas";
+import {
   TokenMetricsError,
   type TokenMetricsAggregate,
   type TokenMetricsModelAggregate,
   type TokenMetricsReport,
   type TokenMetricsResetInput,
   type TokenMetricsSample,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/tokenMetrics";
 import type { TurnMetricItemSpan } from "@t3tools/shared/tokenMetrics";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

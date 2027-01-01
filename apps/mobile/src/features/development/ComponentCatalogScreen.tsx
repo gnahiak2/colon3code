@@ -12,6 +12,7 @@ import { Chip } from "../../components/ui/Chip";
 import { Menu } from "../../components/ui/Menu";
 import { ListActionRow } from "../../components/ui/ListActionRow";
 import { ListChoiceRow } from "../../components/ui/ListChoiceRow";
+import { ListInputRow } from "../../components/ui/ListInputRow";
 import { ListRow } from "../../components/ui/ListRow";
 import { ListSection } from "../../components/ui/ListSection";
 import { ListToggleRow } from "../../components/ui/ListToggleRow";
@@ -103,6 +104,10 @@ export function ComponentCatalogScreen() {
           <>
             <View className="gap-3">
               <AppText className="text-lg font-t3-semibold">lists and selection</AppText>
+              <ListSection separated footer="input rows of a form">
+                <ListInputRow label="name" value={text} onChangeText={setText} />
+                <ListInputRow label="token" value={text} onChangeText={setText} secret stored />
+              </ListSection>
               <ListSection>
                 <View className="p-4">
                   <SegmentedControl

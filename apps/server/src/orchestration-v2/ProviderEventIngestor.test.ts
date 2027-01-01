@@ -6,24 +6,28 @@ import {
   NodeId,
   PlanId,
   ProjectId,
-  ProviderDriverKind,
-  ProviderInstanceId,
   ProviderSessionId,
   ProviderThreadId,
   ProviderTurnId,
   RunAttemptId,
   RunId,
   ThreadId,
-  TokenMetricsError,
   TurnItemId,
+} from "@t3tools/contracts/baseSchemas";
+import {
+  OrchestrationV2DomainEventJson,
+  type OrchestrationV2ConversationMessage,
   type OrchestrationV2DomainEvent,
+  type OrchestrationV2ExecutionNode,
   type OrchestrationV2PlanArtifact,
   type OrchestrationV2ProviderTurn,
   type OrchestrationV2Run,
   type OrchestrationV2RunAttempt,
   type OrchestrationV2TurnItem,
-  type TurnTokenUsage,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/orchestrationV2";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { TurnTokenUsage } from "@t3tools/contracts/providerRuntime";
+import { TokenMetricsError } from "@t3tools/contracts/tokenMetrics";
 import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
 import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
 import * as DateTime from "effect/DateTime";
@@ -33,6 +37,9 @@ import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
+import * as Schema from "effect/Schema";
+import * as Stream from "effect/Stream";
+import * as SqlClient from "effect/sql/SqlClient";
 
 import * as ServerConfig from "../config.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
@@ -74,6 +81,7 @@ const makeLayer = <E = never>(customTokenMetrics?: Layer.Layer<TokenMetrics.Toke
   return ProviderEventIngestor.layer.pipe(
     Layer.provideMerge(
       Layer.mergeAll(
+        database,
         stores,
         EventSink.layer.pipe(Layer.provide(Layer.mergeAll(stores, database))),
         IdAllocator.layer,
@@ -526,5 +534,113 @@ describe("ProviderEventIngestor token metrics", () => {
         assert.isTrue(Exit.hasInterrupts(yield* Fiber.await(recording)));
       }).pipe(Effect.provide(testLayer));
     }),
+  );
+});
+
+describe("ProviderEventIngestor progress writes", () => {
+  it.effect(
+    "stores tool nodes, command items and messages exactly as the JSON event codec encodes them",
+    () =>
+      Effect.gen(function* () {
+        yield* createThread;
+        const ingestor = yield* ProviderEventIngestor.ProviderEventIngestorV2;
+        const eventStore = yield* EventStore.EventStoreV2;
+        const sql = yield* SqlClient.SqlClient;
+        const driver = ProviderDriverKind.make("acp");
+        const startedAt = DateTime.makeUnsafe("2026-03-01T10:00:00.123Z");
+        const nativeItemRef = { driver, nativeId: "  call-1  ", strength: "strong" as const };
+        const node: OrchestrationV2ExecutionNode = {
+          id: NodeId.make("node:ingest-tool"),
+          threadId,
+          runId: null,
+          parentNodeId: null,
+          rootNodeId: NodeId.make("node:ingest-root"),
+          kind: "tool_call",
+          status: "running",
+          countsForRun: true,
+          providerThreadId: null,
+          providerTurnId: null,
+          nativeItemRef,
+          runtimeRequestId: null,
+          checkpointScopeId: null,
+          startedAt,
+          completedAt: null,
+        };
+        const item: OrchestrationV2TurnItem = {
+          type: "command_execution",
+          id: TurnItemId.make("item:ingest-tool"),
+          threadId,
+          runId: null,
+          nodeId: node.id,
+          providerThreadId: null,
+          providerTurnId: null,
+          nativeItemRef,
+          parentItemId: null,
+          ordinal: 4,
+          status: "completed",
+          title: null,
+          toolSource: { key: " shell ", name: "Shell", kind: "integration" },
+          input: "ls",
+          output: "a\nb",
+          exitCode: 0,
+          startedAt,
+          completedAt: DateTime.makeUnsafe("2026-03-01T10:00:01Z"),
+          updatedAt: startedAt,
+        };
+        const message: OrchestrationV2ConversationMessage = {
+          createdBy: "agent",
+          creationSource: "provider",
+          id: MessageId.make("message:ingest-tool"),
+          threadId,
+          runId: null,
+          nodeId: node.id,
+          role: "assistant",
+          text: "  partial  ",
+          attachments: [],
+          streaming: true,
+          createdAt: startedAt,
+          updatedAt: startedAt,
+        };
+        // Its notification source encodes to a legacy shape, so it cannot be stringified as decoded.
+        const notice: OrchestrationV2ConversationMessage = {
+          ...message,
+          id: MessageId.make("message:ingest-notice"),
+          notification: { source: { kind: "subagent" }, outcome: "completed", summary: "Done" },
+        };
+        const extraNode = { ...node, extra: "dropped" };
+        const ingest = (event: ProviderEventIngestor.ProviderEventIngestInput["event"]) =>
+          ingestor.ingestNormalized({
+            providerSessionId: ProviderSessionId.make("provider-session:ingest-tool"),
+            providerInstanceId: instanceId,
+            threadId,
+            event,
+          });
+        const stored = [
+          ...(yield* ingest({ type: "node.updated", driver, node: extraNode })),
+          ...(yield* ingest({ type: "turn_item.updated", driver, turnItem: item })),
+          ...(yield* ingest({ type: "message.updated", driver, message })),
+          ...(yield* ingest({ type: "message.updated", driver, message: notice })),
+        ];
+        assert.deepEqual(yield* ingest({ type: "node.updated", driver, node: extraNode }), []);
+        assert.equal(stored.length, 4);
+        const encode = Schema.encodeEffect(OrchestrationV2DomainEventJson);
+        for (const { event, sequence } of stored) {
+          const [row] = yield* sql<{
+            readonly event_type: string;
+            readonly occurred_at: string;
+            readonly payload_json: string;
+          }>`SELECT event_type, occurred_at, payload_json FROM orchestration_events WHERE sequence = ${sequence}`;
+          const encoded = yield* encode(event);
+          assert.deepEqual(row, {
+            event_type: encoded.type,
+            occurred_at: encoded.occurredAt,
+            payload_json: JSON.stringify(encoded.payload),
+          });
+        }
+        const replayed = yield* eventStore
+          .read({ threadId, afterSequence: stored[0]!.sequence - 1 })
+          .pipe(Stream.runCollect);
+        assert.deepEqual(replayed, stored);
+      }).pipe(Effect.provide(layer)),
   );
 });

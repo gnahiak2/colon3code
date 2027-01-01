@@ -1,7 +1,7 @@
-import { ProviderDriverKind, TextGenerationError } from "@t3tools/contracts";
+import { TextGenerationError } from "@t3tools/contracts/git";
+import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 import { CommandCodeSettings } from "../settings.ts";
 import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -71,7 +71,6 @@ const unsupportedTextGeneration: ProviderTextGeneration = (() => {
 export type CommandCodeDriverEnv =
   | CommandCodeAdapterDriverEnv
   | ChildProcessSpawner.ChildProcessSpawner
-  | SecureRandom.SecureRandom
   | ProviderHost.ProviderHost
   | HttpClient.HttpClient
   | Digest.Digest;
@@ -94,7 +93,6 @@ export const CommandCodeDriver: ProviderDriver<CommandCodeSettings, CommandCodeD
     config,
   }) {
     const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-    const crypto = yield* SecureRandom.SecureRandom;
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const httpClient = yield* HttpClient.HttpClient;
@@ -143,7 +141,6 @@ export const CommandCodeDriver: ProviderDriver<CommandCodeSettings, CommandCodeD
       // Limits ride on the check so a full refresh never erases what the last one loaded.
       checkProvider: checkCommandCodeProviderStatus(effectiveConfig, processEnv, probedModels).pipe(
         Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
-        Effect.provideService(SecureRandom.SecureRandom, crypto),
         Effect.filterOrElse(
           (provider) =>
             !(provider.enabled && provider.installed && provider.auth.status === "authenticated"),
