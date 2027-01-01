@@ -398,6 +398,7 @@ function RemoteSubagentRow(props: {
             environmentId={ctx.threadRef.environmentId}
             providerInstanceId={subagent.providerInstanceId}
             driver={provider?.driver}
+            model={subagent.model ?? childShell?.modelSelection.model}
             remote={remoteChild}
             status={row.status}
           />
@@ -565,6 +566,7 @@ function SubagentRowItem(props: {
                       environmentId={ctx.threadRef.environmentId}
                       providerInstanceId={providerInstanceId}
                       driver={driver}
+                      model={member.model}
                       status={member.status}
                     />
                   ) : null
@@ -656,6 +658,7 @@ function SubagentRowItem(props: {
               environmentId={ctx.threadRef.environmentId}
               providerInstanceId={providerInstanceId}
               driver={driver}
+              model={metadata.modelSlug}
               status={status}
             />
           ) : (
@@ -663,6 +666,7 @@ function SubagentRowItem(props: {
               <ThreadRelationshipIcon
                 driver={driver}
                 provider={provider}
+                model={metadata.modelSlug}
                 fallbackIcon={BotIcon}
                 status={status}
               />

@@ -3828,6 +3828,7 @@
   "ef9d3e7f01b1a88c": "Räknar sessionshistoriken och kontrollerar gränser via inloggningen.",
   "371e4a822142132d": "Räknar användningshistoriken och kontrollerar gränser med Go-nyckeln.",
   "db1312e215cb2709": "Använder API-nyckeln för att kontrollera gränser.",
+  "14b6bac7dc59468a": "Frågar omp om gränserna för dess konton.",
   "f4cc28be882ffae9": "Hämtar din användning och dina gränser från Grok Build.",
   "03e35fd2806ede07": "Räknar sessionshistoriken på din sida Användning.",
   "e47bff1f4fec4e62": ["Versionshanteringsåtgärden ”", ["operation"], "” är inte tillgänglig."],
@@ -9895,5 +9896,6 @@
   "be71d8123b1965a2": "zen",
   "d0980ffda303d7a4": "tool calls in chat",
   "4b5f6b83008aaeec": "machine overloaded",
-  "fcce84055bdb8b06": "API-nyckel för användningsgränser"
+  "fcce84055bdb8b06": "API-nyckel för användningsgränser",
+  "769512fbacb67466": "Användningsgränser för omp-konton"
 }

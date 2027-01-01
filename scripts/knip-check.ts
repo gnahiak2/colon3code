@@ -42,6 +42,7 @@ const EXPORT_WORKSPACES = [
   "packages/provider-fx",
   "packages/provider-kiro",
   "packages/provider-command-code",
+  "packages/provider-omp",
   "packages/secret-provider-core",
   "packages/secret-provider-definitions",
   "packages/secret-provider-onepassword",

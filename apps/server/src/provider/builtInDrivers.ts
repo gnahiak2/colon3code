@@ -20,6 +20,7 @@ import {
   CommandCodeDriver,
   type CommandCodeDriverEnv,
 } from "@t3tools/provider-command-code/server";
+import { OmpDriver, type OmpDriverEnv } from "@t3tools/provider-omp/server";
 import { SouthbagCodeDriver, type SouthbagCodeDriverEnv } from "./Drivers/SouthbagCodeDriver.ts";
 
 export type BuiltInDriversEnv =
@@ -33,6 +34,7 @@ export type BuiltInDriversEnv =
   | FxDriverEnv
   | KiroDriverEnv
   | CommandCodeDriverEnv
+  | OmpDriverEnv
   | OpenCodeDriverEnv
   | PiDriverEnv
   | MuseDriverEnv;
@@ -52,6 +54,7 @@ export const BUILT_IN_DRIVERS: ReadonlyArray<AnyProviderDriver<BuiltInDriversEnv
   AntigravityDriver,
   KiroDriver,
   CommandCodeDriver,
+  OmpDriver,
   PiDriver,
   MuseDriver,
   AcpRegistryDriver,

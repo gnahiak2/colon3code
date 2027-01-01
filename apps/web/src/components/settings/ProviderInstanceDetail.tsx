@@ -291,6 +291,7 @@ export function ProviderInstanceDetail({
   );
   const readsUsage =
     instance.driver === "command-code" ||
+    instance.driver === "omp" ||
     Object.values(PROVIDER_PRESENTATION).some(
       (presentation) => presentation.driverKind === instance.driver,
     );

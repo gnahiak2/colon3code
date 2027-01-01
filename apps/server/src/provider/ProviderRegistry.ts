@@ -296,8 +296,11 @@ const shouldRetainMissingProviderModels = (provider: ServerProvider): boolean =>
     return true;
   }
 
-  if (provider.driver === ProviderDriverKind.make("command-code")) {
-    // Command Code's model list comes from an ACP session probe that can time out; keep the
+  if (
+    provider.driver === ProviderDriverKind.make("command-code") ||
+    provider.driver === ProviderDriverKind.make("omp")
+  ) {
+    // Their model list comes from an ACP session probe that can time out; keep the
     // cached list instead of collapsing to "default".
     return true;
   }

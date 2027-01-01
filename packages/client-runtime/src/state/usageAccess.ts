@@ -109,6 +109,8 @@ export function usageAccessReadsLabel(driver: string, resolve: M = mSource): str
       return resolve(msg("Usage database and Go key"));
     case "command-code":
       return resolve(msg("API key for usage limits"));
+    case "omp":
+      return resolve(msg("Usage limits for omp accounts"));
     case "cursor":
       return resolve(msg("Account usage from Grok Build"));
     default:
@@ -127,6 +129,8 @@ export function usageAccessReadsSentence(driver: string, resolve: M = mSource): 
       return resolve(msg("Counts its usage history, and uses its Go key to check limits."));
     case "command-code":
       return resolve(msg("Uses its API key to check limits."));
+    case "omp":
+      return resolve(msg("Asks omp for the limits of its accounts."));
     case "cursor":
       return resolve(msg("Gets your usage and limits from Grok Build."));
     case "codex":
